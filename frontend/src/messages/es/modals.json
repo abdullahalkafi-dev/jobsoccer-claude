@@ -37,8 +37,7 @@
     "addTitle": "Añadir experiencia",
     "editTitle": "Editar experiencia",
     "title": "Puesto",
-    "titlePh": "Ej.: Jugador de defensa",
-    "titlePhPlayer": "Ej.: Jugador del primer equipo",
+    "titlePh": "Ej.: Jugador profesional",
     "employmentType": "Tipo de empleo",
     "fullTime": "Jornada completa",
     "partTime": "Media jornada",
@@ -58,6 +57,7 @@
     "updateFailed": "No se pudo actualizar la experiencia. Inténtalo de nuevo."
   },
   "certificate": {
+    "issueDate": "Fecha de emisión",
     "addTitle": "Licencias o certificaciones",
     "editTitle": "Editar licencia o certificación",
     "name": "Nombre",
@@ -207,7 +207,7 @@
     "satOrActPh": "Ej.: 1450",
     "category": "Categoría",
     "categoryPh": "Ej.: Equipo universitario",
-    "languages": "Idiomas",
+    "languages": "Idiomas hablados",
     "languagesPh": "Ej.: inglés, español, francés",
     "categoryStaffPh": "Ej.: Entrenador principal",
     "categoryIfApplicable": "Categoría (si aplica)",

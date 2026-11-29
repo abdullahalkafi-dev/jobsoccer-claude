@@ -40,6 +40,7 @@ import {
   fieldStaffPositionOptions,
   amaturePlayerNationalTeamCategoryOptions,
   staffCategoryOptions,
+  schoolPlayerCategoryOptions,
   professionalPlayerNationalTeamCategoryOptions,
 } from "@/constants/selectOptions";
 
@@ -579,10 +580,11 @@ export default function EditProfileModal({
                       label={t("profile.contractExpires")}
                       error={errors.contractExpires?.message}
                     >
-                      <Input
-                        {...register("contractExpires")}
-                        placeholder={t("profile.contractExpiresPh")}
-                        className="bg-gray-50 border-0"
+                      <DatePicker
+                        value={watch("contractExpires")}
+                        onChange={(v) => setValue("contractExpires", v, { shouldValidate: true, shouldDirty: true })}
+                        aria-invalid={!!errors.contractExpires}
+                        className="bg-gray-50 border-0 hover:bg-gray-50"
                       />
                     </FormField>
 
@@ -636,10 +638,12 @@ export default function EditProfileModal({
                       label={t("profile.teamsJoined")}
                       error={errors.teamsJoined?.message}
                     >
-                      <Input
-                        {...register("teamsJoined")}
-                        placeholder={t("profile.teamsJoinedPh")}
-                        className="bg-gray-50 border-0"
+                      <DatePicker
+                        value={watch("teamsJoined")}
+                        onChange={(v) => setValue("teamsJoined", v, { shouldValidate: true, shouldDirty: true })}
+                        aria-invalid={!!errors.teamsJoined}
+                        toDate={new Date()}
+                        className="bg-gray-50 border-0 hover:bg-gray-50"
                       />
                     </FormField>
                   </>
@@ -687,13 +691,16 @@ export default function EditProfileModal({
                       </FormField>
                     )}
 
-                    <FormField label={t("profile.diploma")} error={errors.diploma?.message}>
-                      <Input
-                        {...register("diploma")}
-                        placeholder={t("profile.diplomaPh")}
-                        className="bg-gray-50 border-0"
-                      />
-                    </FormField>
+                    {/* High School players have no diploma (client, round 4) */}
+                    {isCollegeUniversity && (
+                      <FormField label={t("profile.diploma")} error={errors.diploma?.message}>
+                        <Input
+                          {...register("diploma")}
+                          placeholder={t("profile.diplomaPh")}
+                          className="bg-gray-50 border-0"
+                        />
+                      </FormField>
+                    )}
 
                     <FormField label={t("profile.gpa")} error={errors.gpa?.message}>
                       <Input
@@ -718,11 +725,21 @@ export default function EditProfileModal({
                       label={t("profile.category")}
                       error={errors.category?.message}
                     >
-                      <Input
-                        {...register("category")}
-                        placeholder={t("profile.categoryPh")}
-                        className="bg-gray-50 border-0"
-                      />
+                      <Select
+                        defaultValue={initialData?.category}
+                        onValueChange={(value) => setValue("category", value, { shouldValidate: true, shouldDirty: true })}
+                      >
+                        <SelectTrigger className="bg-gray-50 border-0 w-full">
+                          <SelectValue placeholder={t("profile.selectCategory")} />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {schoolPlayerCategoryOptions.map((item) => (
+                            <SelectItem key={item} value={item}>
+                              {label("category", item)}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     </FormField>
                   </>
                 )}

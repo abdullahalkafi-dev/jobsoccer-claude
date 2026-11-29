@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { formatProfileDate } from "@/utils/formatProfileDate";
 import { useOptionLabel } from "@/i18n/options";
 import { useFormats } from "@/i18n/format";
 import {
@@ -46,6 +47,7 @@ import { useGetMyAssessmentQuery } from "@/redux/features/aiEvaluation/aiEvaluat
 
 export default function MyProfilePage() {
   const t = useTranslations("profile");
+  const locale = useLocale();
   const label = useOptionLabel();
   const f = useFormats();
   // Live updates: videos, assessment progress and the score refresh by themselves
@@ -505,7 +507,7 @@ export default function MyProfilePage() {
                   {t("fields.contractExpires")}
                 </label>
                 <p className="text-gray-900 font-medium">
-                  {currentUser.profile.contractExpires}
+                  {formatProfileDate(currentUser.profile.contractExpires, locale)}
                 </p>
               </div>
             )}
@@ -549,7 +551,7 @@ export default function MyProfilePage() {
                   {t("fields.teamsJoined")}
                 </label>
                 <p className="text-gray-900 font-medium">
-                  {currentUser.profile.teamsJoined}
+                  {formatProfileDate(currentUser.profile.teamsJoined, locale)}
                 </p>
               </div>
             )}
@@ -657,7 +659,7 @@ export default function MyProfilePage() {
           <ExperienceSection userId={currentUser?._id || ""} candidateRole={currentUser?.role} />
         </div>
         <div id={QUALITY_SECTION_IDS.certificates} className="scroll-mt-24">
-          <CertificateSection userId={currentUser?._id || ""} candidateRole={currentUser?.role} />
+          <CertificateSection userId={currentUser?._id || ""} />
         </div>
         <div id={QUALITY_SECTION_IDS.education} className="scroll-mt-24">
           <EducationSection userId={currentUser?._id || ""} candidateRole={currentUser?.role} />

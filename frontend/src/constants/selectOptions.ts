@@ -302,3 +302,7 @@ export type TWeightUnit = (typeof weightUnitOptions)[number];
 // Division Level options
 export const divisionLevelOptions = ["1", "2", "3", "4"] as const;
 export type TDivisionLevel = (typeof divisionLevelOptions)[number];
+
+// High School and College/University player category: the age group (client, round 4)
+export const schoolPlayerCategoryOptions = ["U15", "U16", "U17", "U18"] as const;
+export type TSchoolPlayerCategory = (typeof schoolPlayerCategoryOptions)[number];

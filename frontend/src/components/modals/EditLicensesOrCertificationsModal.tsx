@@ -27,7 +27,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { months, years } from "@/constants/profile";
 import { useUpdateCertificateMutation } from "@/redux/features/certificate/certificateApi";
@@ -44,9 +43,6 @@ const getFormSchema = (t: (key: string) => string) =>
   credentialUrl: z.string().optional(),
   startMonth: z.string().min(1, t("certificate.startMonthRequired")),
   startYear: z.string().min(1, t("certificate.startYearRequired")),
-  endMonth: z.string().optional(),
-  endYear: z.string().optional(),
-  description: z.string().optional(),
 });
 
 export type FormData = z.infer<ReturnType<typeof getFormSchema>>;
@@ -55,15 +51,12 @@ interface EditLicenseOrCertificationsModalProps {
   isOpen: boolean;
   onClose: () => void;
   certificationData: CertificateData | null;
-  /** Players have simpler forms. */
-  isPlayer?: boolean;
 }
 
 export default function EditLicenseOrCertificationsModal({
   isOpen,
   onClose,
   certificationData,
-  isPlayer = false,
 }: EditLicenseOrCertificationsModalProps) {
   const t = useTranslations("modals");
   const label = useOptionLabel();
@@ -78,9 +71,6 @@ export default function EditLicenseOrCertificationsModal({
       credentialUrl: "",
       startMonth: "",
       startYear: "",
-      endMonth: "",
-      endYear: "",
-      description: "",
     },
   });
 
@@ -106,9 +96,6 @@ export default function EditLicenseOrCertificationsModal({
         credentialUrl: certificationData.credentialUrl || "",
         startMonth: normalizeMonth(certificationData.startMonth),
         startYear: certificationData.startYear.toString(),
-        endMonth: normalizeMonth(certificationData.endMonth),
-        endYear: certificationData.endYear?.toString() || "",
-        description: certificationData.description || "",
       });
     }
   }, [certificationData, isOpen, form]);
@@ -125,11 +112,8 @@ export default function EditLicenseOrCertificationsModal({
         issuingOrganization: data.issuingOrganization,
         startMonth: data.startMonth,
         startYear: parseInt(data.startYear),
-        ...(data.endMonth && { endMonth: data.endMonth }),
-        ...(data.endYear && { endYear: parseInt(data.endYear) }),
         ...(data.credentialId && { credentialId: data.credentialId }),
         ...(data.credentialUrl && { credentialUrl: data.credentialUrl }),
-        ...(data.description && { description: data.description }),
       };
 
       const result = await updateCertificate({
@@ -209,7 +193,7 @@ export default function EditLicenseOrCertificationsModal({
             {/* Start Date */}
             <div>
               <FormLabel className="text-sm font-medium text-gray-700 mb-2 block">
-                {t("common.startDate")}
+                {t("certificate.issueDate")}
               </FormLabel>
               <div className="grid grid-cols-2 gap-4">
                 <FormField
@@ -242,69 +226,6 @@ export default function EditLicenseOrCertificationsModal({
                 <FormField
                   control={form.control}
                   name="startYear"
-                  render={({ field }) => (
-                    <FormItem>
-                      <Select
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                        value={field.value}
-                      >
-                        <FormControl className="w-full">
-                          <SelectTrigger>
-                            <SelectValue placeholder={t("common.year")} />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {years.map((year) => (
-                            <SelectItem key={year} value={year}>
-                              {year}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-            </div>
-
-            {/* End Date */}
-            <div>
-              <FormLabel className="text-sm font-medium text-gray-700 mb-2 block">
-                {t("common.endDate")}
-              </FormLabel>
-              <div className="grid grid-cols-2 gap-4">
-                <FormField
-                  control={form.control}
-                  name="endMonth"
-                  render={({ field }) => (
-                    <FormItem>
-                      <Select
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                        value={field.value}
-                      >
-                        <FormControl className="w-full">
-                          <SelectTrigger>
-                            <SelectValue placeholder={t("common.month")} />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {months.map((month) => (
-                            <SelectItem key={month} value={month}>
-                              {label("month", month)}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="endYear"
                   render={({ field }) => (
                     <FormItem>
                       <Select
@@ -373,29 +294,6 @@ export default function EditLicenseOrCertificationsModal({
                 </FormItem>
               )}
             />
-
-            {/* Description */} (hidden for players)
-            {!isPlayer && (
-              <FormField
-                control={form.control}
-                name="description"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-sm font-medium text-gray-700">
-                      {t("certificate.description")}
-                    </FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder={t("certificate.descriptionEditPh")}
-                        className="mt-1 min-h-[100px] resize-none"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            )}
 
             {/* Action Buttons */}
             <div className="flex justify-end space-x-3 pt-4">

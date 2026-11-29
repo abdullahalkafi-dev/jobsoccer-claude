@@ -26,7 +26,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { months, years } from "@/constants/profile";
 import { useCreateCertificateMutation } from "@/redux/features/certificate/certificateApi";
@@ -42,9 +41,6 @@ const getFormSchema = (t: (key: string) => string) =>
   credentialUrl: z.string().optional(),
   startMonth: z.string().min(1, t("certificate.startMonthRequired")),
   startYear: z.string().min(1, t("certificate.startYearRequired")),
-  endMonth: z.string().optional(),
-  endYear: z.string().optional(),
-  description: z.string().optional(),
 });
 
 export type FormData = z.infer<ReturnType<typeof getFormSchema>>;
@@ -52,14 +48,11 @@ export type FormData = z.infer<ReturnType<typeof getFormSchema>>;
 interface AddExperienceModalProps {
   isOpen: boolean;
   onClose: () => void;
-  /** Players have simpler forms. */
-  isPlayer?: boolean;
 }
 
 export default function AddExperienceOrCertificationsModal({
   isOpen,
   onClose,
-  isPlayer = false,
 }: AddExperienceModalProps) {
   const t = useTranslations("modals");
   const label = useOptionLabel();
@@ -74,9 +67,6 @@ export default function AddExperienceOrCertificationsModal({
       credentialUrl: "",
       startMonth: "",
       startYear: "",
-      endMonth: "",
-      endYear: "",
-      description: "",
     },
   });
 
@@ -87,11 +77,8 @@ export default function AddExperienceOrCertificationsModal({
         issuingOrganization: data.issuingOrganization,
         startMonth: data.startMonth,
         startYear: parseInt(data.startYear),
-        ...(data.endMonth && { endMonth: data.endMonth }),
-        ...(data.endYear && { endYear: parseInt(data.endYear) }),
         ...(data.credentialId && { credentialId: data.credentialId }),
         ...(data.credentialUrl && { credentialUrl: data.credentialUrl }),
-        ...(data.description && { description: data.description }),
       };
 
       const result = await createCertificate(certificateData).unwrap();
@@ -168,7 +155,7 @@ export default function AddExperienceOrCertificationsModal({
             {/* Start Date */}
             <div>
               <FormLabel className="text-sm font-medium text-gray-700 mb-2 block">
-                {t("common.startDate")}
+                {t("certificate.issueDate")}
               </FormLabel>
               <div className="grid grid-cols-2 gap-4">
                 <FormField
@@ -200,67 +187,6 @@ export default function AddExperienceOrCertificationsModal({
                 <FormField
                   control={form.control}
                   name="startYear"
-                  render={({ field }) => (
-                    <FormItem>
-                      <Select
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                      >
-                        <FormControl className="w-full">
-                          <SelectTrigger>
-                            <SelectValue placeholder={t("common.year")} />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {years.map((year) => (
-                            <SelectItem key={year} value={year}>
-                              {year}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-            </div>
-
-            {/* End Date */}
-            <div>
-              <FormLabel className="text-sm font-medium text-gray-700 mb-2 block">
-                {t("common.endDate")}
-              </FormLabel>
-              <div className="grid grid-cols-2 gap-4">
-                <FormField
-                  control={form.control}
-                  name="endMonth"
-                  render={({ field }) => (
-                    <FormItem>
-                      <Select
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                      >
-                        <FormControl className="w-full">
-                          <SelectTrigger>
-                            <SelectValue placeholder={t("common.month")} />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {months.map((month) => (
-                            <SelectItem key={month} value={month}>
-                              {label("month", month)}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="endYear"
                   render={({ field }) => (
                     <FormItem>
                       <Select
@@ -328,29 +254,6 @@ export default function AddExperienceOrCertificationsModal({
                 </FormItem>
               )}
             />
-
-            {/* Description */} (hidden for players)
-            {!isPlayer && (
-              <FormField
-                control={form.control}
-                name="description"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-sm font-medium text-gray-700">
-                      {t("certificate.description")}
-                    </FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder={t("certificate.descriptionPh")}
-                        className="mt-1 min-h-[100px] resize-none"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            )}
 
             {/* Action Buttons */}
             <div className="flex justify-end space-x-3 pt-4">

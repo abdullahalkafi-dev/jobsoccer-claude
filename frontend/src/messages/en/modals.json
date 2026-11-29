@@ -37,8 +37,7 @@
     "addTitle": "Add Experience",
     "editTitle": "Edit Experience",
     "title": "Title",
-    "titlePh": "Ex: Defence Player",
-    "titlePhPlayer": "Ex: First-team player",
+    "titlePh": "Ex: Professional Player",
     "employmentType": "Employment Type",
     "fullTime": "Full Time",
     "partTime": "Part Time",
@@ -58,6 +57,7 @@
     "updateFailed": "Failed to update experience. Please try again."
   },
   "certificate": {
+    "issueDate": "Issue date",
     "addTitle": "Licenses or Certifications",
     "editTitle": "Edit License or Certification",
     "name": "Name",
@@ -207,7 +207,7 @@
     "satOrActPh": "Ex. 1450",
     "category": "Category",
     "categoryPh": "Ex. Varsity",
-    "languages": "Languages",
+    "languages": "Spoken Languages",
     "languagesPh": "Ex. English, Spanish, French",
     "categoryStaffPh": "Ex. Head Coach",
     "categoryIfApplicable": "Category (if applicable)",

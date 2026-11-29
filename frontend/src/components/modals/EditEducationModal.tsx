@@ -46,6 +46,8 @@ interface EditEducationModalProps {
   educationData: EducationData;
   /** Players have simpler forms. */
   isPlayer?: boolean;
+  /** Grade is hidden for High School and College/University players. */
+  showGrade?: boolean;
 }
 
 export default function EditEducationModal({
@@ -53,6 +55,7 @@ export default function EditEducationModal({
   onClose,
   educationData,
   isPlayer = false,
+  showGrade = true,
 }: EditEducationModalProps) {
   const t = useTranslations("modals");
   const tv = useTranslations("validation");
@@ -357,27 +360,29 @@ export default function EditEducationModal({
             )}
 
             {/* Grade (Optional) */}
-            <FormField
-              control={form.control}
-              name="grade"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-sm font-medium text-gray-700">
-                    {t("education.grade")}
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder={t("education.gradePh")}
-                      {...field}
-                      className="mt-1"
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            {showGrade && (
+              <FormField
+                control={form.control}
+                name="grade"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-sm font-medium text-gray-700">
+                      {t("education.grade")}
+                    </FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={t("education.gradePh")}
+                        {...field}
+                        className="mt-1"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
 
-            {/* Description (Optional) */} (hidden for players)
+            {/* Description (Optional) */}
             {!isPlayer && (
               <FormField
                 control={form.control}

@@ -11,6 +11,7 @@ import { FormLayout } from "@/components/form/FormLayout";
 import { FormSection } from "@/components/form/FormSection";
 import { FormField } from "@/components/form/fields/FormField";
 import { Input } from "@/components/ui/input";
+import { DatePicker } from "@/components/ui/date-picker";
 import {
   Select,
   SelectContent,
@@ -58,6 +59,7 @@ export function ProfessionalPlayerProfessionalInfoForm({
     register,
     handleSubmit,
     setValue: rawSetValue,
+    watch,
     formState: { errors, isValid },
   } = useForm<TProfessionalPlayerProfessionalInfo>({
     resolver: zodResolver(schema),
@@ -353,10 +355,12 @@ export function ProfessionalPlayerProfessionalInfoForm({
               label={t("label.teamSJoined")}
               error={errors.teamsJoined?.message}
             >
-              <Input
-                {...register("teamsJoined")}
-                placeholder={t("placeholder.yourJoinedDetails")}
-                className="bg-gray-50 border-0"
+              <DatePicker
+                value={watch("teamsJoined")}
+                onChange={(v) => setValue("teamsJoined", v, { shouldValidate: true, shouldDirty: true })}
+                aria-invalid={!!errors.teamsJoined}
+                toDate={new Date()}
+                className="bg-gray-50 border-0 hover:bg-gray-50"
               />
             </FormField>
 
@@ -377,10 +381,11 @@ export function ProfessionalPlayerProfessionalInfoForm({
               label={t("label.contractExpires")}
               error={errors.contractExpires?.message}
             >
-              <Input
-                {...register("contractExpires")}
-                placeholder={t("placeholder.contractExpires")}
-                className="bg-gray-50 border-0"
+              <DatePicker
+                value={watch("contractExpires")}
+                onChange={(v) => setValue("contractExpires", v, { shouldValidate: true, shouldDirty: true })}
+                aria-invalid={!!errors.contractExpires}
+                className="bg-gray-50 border-0 hover:bg-gray-50"
               />
             </FormField>
           </div>

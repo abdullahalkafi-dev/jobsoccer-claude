@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { isPlayerRole } from "@/utils/playerRole";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DocumentProof } from "@/features/verification/DocumentProof";
 import { Button } from "@/components/ui/button";
@@ -31,16 +30,12 @@ import EditLicenseOrCertificationsModal from "@/components/modals/EditLicensesOr
 interface CertificateSectionProps {
   userId: string;
   readOnly?: boolean;
-  /** Role of the profile owner (players get no description). */
-  candidateRole?: string;
 }
 
 export default function CertificateSection({
   userId,
   readOnly = false,
-  candidateRole,
 }: CertificateSectionProps) {
-  const isPlayer = isPlayerRole(candidateRole);
   const t = useTranslations("profile");
   const [deleteCertificate] = useDeleteCertificateMutation();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -147,13 +142,11 @@ export default function CertificateSection({
       <AddLicensesOrCertificationsModal
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
-        isPlayer={isPlayer}
       />
 
       {editCertificateData && (
         <EditLicenseOrCertificationsModal
           isOpen={isEditModalOpen}
-          isPlayer={isPlayer}
           onClose={() => {
             setIsEditModalOpen(false);
             setEditCertificateData(null);
@@ -309,16 +302,7 @@ function CertificateItem({
 
   const formatDate = () => {
     const startMonth = getMonthName(certificate.startMonth);
-    const endMonth = certificate.endMonth
-      ? getMonthName(certificate.endMonth)
-      : null;
-
-    return t("common.dateRange", {
-      start: `${label("month", String(startMonth))} ${certificate.startYear}`,
-      end: endMonth
-        ? `${label("month", String(endMonth))} ${certificate.endYear}`
-        : t("common.present"),
-    });
+    return `${label("month", String(startMonth))} ${certificate.startYear}`;
   };
 
   return (
@@ -388,11 +372,6 @@ function CertificateItem({
           )}
         </div>
 
-        {certificate.description && (
-          <p className="mt-2 lg:mt-3 text-xs lg:text-sm text-gray-700">
-            {certificate.description}
-          </p>
-        )}
         <DocumentProof type="license" record={certificate} readOnly={readOnly} />
       </div>
     </div>

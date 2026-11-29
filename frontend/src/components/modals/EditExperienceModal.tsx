@@ -163,7 +163,7 @@ export default function EditExperienceModal({
                   </FormLabel>
                   <FormControl>
                     <Input
-                      placeholder={isPlayer ? t("experience.titlePhPlayer") : t("experience.titlePh")}
+                      placeholder={t("experience.titlePh")}
                       {...field}
                       className="mt-1"
                     />
@@ -191,8 +191,8 @@ export default function EditExperienceModal({
                     <SelectContent>
                       <SelectItem value="FullTime">{t("experience.fullTime")}</SelectItem>
                       <SelectItem value="PartTime">{t("experience.partTime")}</SelectItem>
-                      {/* Players have no contract (client, 2026-11-23) */}
-                      {!isPlayer && <SelectItem value="Contract">{t("experience.contract")}</SelectItem>}
+                      {/* "Contract" is no longer offered (client, round 4); an old saved value is still shown */}
+                      {field.value === "Contract" && <SelectItem value="Contract">{t("experience.contract")}</SelectItem>}
                     </SelectContent>
                   </Select>
                   <FormMessage />

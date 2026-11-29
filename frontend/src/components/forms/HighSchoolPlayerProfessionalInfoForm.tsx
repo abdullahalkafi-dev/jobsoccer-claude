@@ -26,6 +26,7 @@ import {
   heightUnitOptions,
   playerPositionOptions,
   weightUnitOptions,
+  schoolPlayerCategoryOptions,
 } from "@/constants/selectOptions";
 
 interface IHighSchoolPlayerProfessionalInfoFormProps {
@@ -315,11 +316,21 @@ export function HighSchoolPlayerProfessionalInfoForm({
               label={t("label.categoryIfApplicable")}
               error={errors.category?.message}
             >
-              <Input
-                {...register("category")}
-                placeholder={t("placeholder.exForward")}
-                className="bg-gray-50 border-0"
-              />
+              <Select
+                defaultValue={initialData?.category as string | undefined}
+                onValueChange={(value) => setValue("category", value, { shouldValidate: true, shouldDirty: true })}
+              >
+                <SelectTrigger className="bg-gray-50 border-0 w-full">
+                  <SelectValue placeholder={t("placeholder.selectCategory")} />
+                </SelectTrigger>
+                <SelectContent>
+                  {schoolPlayerCategoryOptions.map((item) => (
+                    <SelectItem key={item} value={item}>
+                      {label("category", item)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </FormField>
 
             {/* school name */}
@@ -327,13 +338,6 @@ export function HighSchoolPlayerProfessionalInfoForm({
               <Input
                 {...register("schoolName")}
                 placeholder={t("placeholder.writeYourSchoolName")}
-                className="bg-gray-50 border-0"
-              />
-            </FormField>
-            <FormField label={t("label.diploma")} error={errors.diploma?.message}>
-              <Input
-                {...register("diploma")}
-                placeholder={t("placeholder.writeYourDiploma")}
                 className="bg-gray-50 border-0"
               />
             </FormField>

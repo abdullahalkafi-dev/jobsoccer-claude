@@ -132,7 +132,7 @@ export default function AddExperienceModal({
                   </FormLabel>
                   <FormControl>
                     <Input
-                      placeholder={isPlayer ? t("experience.titlePhPlayer") : t("experience.titlePh")}
+                      placeholder={t("experience.titlePh")}
                       {...field}
                       className="mt-1"
                     />
@@ -163,8 +163,6 @@ export default function AddExperienceModal({
                     <SelectContent>
                       <SelectItem value="FullTime">{t("experience.fullTime")}</SelectItem>
                       <SelectItem value="PartTime">{t("experience.partTime")}</SelectItem>
-                      {/* Players have no contract (client, 2026-11-23) */}
-                      {!isPlayer && <SelectItem value="Contract">{t("experience.contract")}</SelectItem>}
                     </SelectContent>
                   </Select>
                   <FormMessage />

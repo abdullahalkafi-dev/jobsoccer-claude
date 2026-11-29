@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { isPlayerRole } from "@/utils/playerRole";
+import { isPlayerRole, showsEducationGrade } from "@/utils/playerRole";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DocumentProof } from "@/features/verification/DocumentProof";
 import { Button } from "@/components/ui/button";
@@ -41,6 +41,7 @@ export default function EducationSection({
   candidateRole,
 }: EducationSectionProps) {
   const isPlayer = isPlayerRole(candidateRole);
+  const showGrade = showsEducationGrade(candidateRole);
   const t = useTranslations("profile");
   const [deleteEducation] = useDeleteEducationMutation();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -137,6 +138,7 @@ export default function EducationSection({
               onDeleteClick={handleDeleteClick}
               readOnly={readOnly}
               isPlayer={isPlayer}
+              showGrade={showGrade}
             />
           )}
         </CardContent>
@@ -147,6 +149,7 @@ export default function EducationSection({
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
         isPlayer={isPlayer}
+        showGrade={showGrade}
       />
 
       {editEducationData && (
@@ -158,6 +161,7 @@ export default function EducationSection({
           }}
           educationData={editEducationData}
           isPlayer={isPlayer}
+          showGrade={showGrade}
         />
       )}
 
@@ -230,6 +234,7 @@ interface EducationListProps {
   onDeleteClick: (educationId: string, instituteName: string) => void;
   readOnly?: boolean;
   isPlayer?: boolean;
+  showGrade?: boolean;
 }
 
 function EducationList({
@@ -238,6 +243,7 @@ function EducationList({
   onDeleteClick,
   readOnly = false,
   isPlayer = false,
+  showGrade = true,
 }: EducationListProps) {
   return (
     <div className="space-y-6">
@@ -249,6 +255,7 @@ function EducationList({
           onDeleteClick={onDeleteClick}
           readOnly={readOnly}
           isPlayer={isPlayer}
+          showGrade={showGrade}
         />
       ))}
     </div>
@@ -261,6 +268,7 @@ interface EducationItemProps {
   onDeleteClick: (educationId: string, instituteName: string) => void;
   readOnly?: boolean;
   isPlayer?: boolean;
+  showGrade?: boolean;
 }
 
 function EducationItem({
@@ -269,6 +277,7 @@ function EducationItem({
   onDeleteClick,
   readOnly = false,
   isPlayer = false,
+  showGrade = true,
 }: EducationItemProps) {
   const t = useTranslations("profile");
   const label = useOptionLabel();
@@ -298,7 +307,7 @@ function EducationItem({
             <p className="text-sm text-gray-600">
               {t("education.fieldOfStudy", { value: education.fieldOfStudy })}
             </p>
-            {education.grade && (
+            {showGrade && education.grade && (
               <p className="text-sm text-gray-600">{t("education.grade", { value: education.grade })}</p>
             )}
             <p className="text-sm text-gray-500">

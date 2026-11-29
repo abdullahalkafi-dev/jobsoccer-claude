@@ -138,7 +138,6 @@ export const getHighSchoolPlayerProfessionalInfoSchema = (t: Translator) =>
     league: reqRaw(t, "league"),
     agent: optional(),
     schoolName: reqRaw(t, "schoolName"),
-    diploma: reqRaw(t, "diploma"),
     satOrAct: optional(),
     gpa: optional(),
     country: countryRule(t),

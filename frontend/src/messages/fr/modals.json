@@ -37,8 +37,7 @@
     "addTitle": "Ajouter une expérience",
     "editTitle": "Modifier l'expérience",
     "title": "Intitulé du poste",
-    "titlePh": "Ex. : Joueur défenseur",
-    "titlePhPlayer": "Ex. : Joueur de l'équipe première",
+    "titlePh": "Ex. : Joueur professionnel",
     "employmentType": "Type de contrat",
     "fullTime": "Temps plein",
     "partTime": "Temps partiel",
@@ -58,6 +57,7 @@
     "updateFailed": "Échec de la mise à jour de l'expérience. Veuillez réessayer."
   },
   "certificate": {
+    "issueDate": "Date d'émission",
     "addTitle": "Licences ou certifications",
     "editTitle": "Modifier la licence ou la certification",
     "name": "Nom",
@@ -207,7 +207,7 @@
     "satOrActPh": "Ex. : 1450",
     "category": "Catégorie",
     "categoryPh": "Ex. : Équipe universitaire",
-    "languages": "Langues",
+    "languages": "Langues parlées",
     "languagesPh": "Ex. : anglais, espagnol, français",
     "categoryStaffPh": "Ex. : Entraîneur principal",
     "categoryIfApplicable": "Catégorie (le cas échéant)",

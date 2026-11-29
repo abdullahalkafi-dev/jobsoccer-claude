@@ -533,6 +533,7 @@ export default function UserProfilePage() {
             <EducationSection
               userId={user?._id || ""}
               readOnly={!isOwnProfile}
+              candidateRole={user?.role}
             />
             <VideoSection
               videos={user?.profile?.videos || []}
