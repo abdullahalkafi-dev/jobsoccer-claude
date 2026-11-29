@@ -111,7 +111,7 @@ const ON_FIELD_METHODOLOGY: Record<OnFieldStaffPosition, TMethodologyGuide> = {
     headline:
       "Showcase your approach to identifying, observing, and evaluating players. Demonstrate your scouting criteria, analysis methods, and how you assess player potential and suitability for a club's playing philosophy and recruitment objectives.",
     details:
-      "Explain your scouting process from start to finish: how you find players, what you assess, how many times you watch them, how you write a report, and how you make a recommendation. A sample report (without real names) is welcome.",
+      "Explain your scouting process from start to finish: how you find players, what you assess, how many times you watch them, how you write a report, and how you make a recommendation. A sample report (without real names) or a board presentation would also be welcome.",
   },
   // One methodology video for the Technical Director, covering both topics from the client's text.
   [OnFieldStaffPosition.TECHNICAL_DIRECTOR]: {
