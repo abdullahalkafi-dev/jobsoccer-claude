@@ -442,8 +442,8 @@ export const fr: Record<string, string> = {
   "Super Admin user creation failed": "Impossible de créer le super administrateur.",
   "You don't have permission to access this api": "Vous n'avez pas l'autorisation d'accéder à cette ressource.",
   "File is not supported": "Ce fichier n'est pas pris en charge.",
-  "This picture type is not supported. Please upload a JPG, PNG, WebP or AVIF image (iPhone HEIC photos are not supported).":
-    "Ce type d'image n'est pas pris en charge. Téléversez une image JPG, PNG, WebP ou AVIF (les photos HEIC de l'iPhone ne sont pas prises en charge).",
+  "This picture type is not supported. Please upload a JPG, PNG, WebP, AVIF or HEIC image.":
+    "Ce type d'image n'est pas pris en charge. Téléversez une image JPG, PNG, WebP, AVIF ou HEIC.",
   "Only .mp4, .mp3, file supported": "Seuls les fichiers .mp4 et .mp3 sont pris en charge.",
   "Only pdf supported": "Seuls les fichiers PDF sont pris en charge.",
   "Only .mp4, .mov, .avi, .webm video files supported": "Seules les vidéos .mp4, .mov, .avi et .webm sont prises en charge.",

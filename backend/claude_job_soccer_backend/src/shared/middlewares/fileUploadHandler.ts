@@ -3,11 +3,11 @@ import fs from "fs";
 import { StatusCodes } from "http-status-codes";
 import multer, { FileFilterCallback } from "multer";
 import path from "path";
-import sharp from "sharp";
 import newFileName from "../util/filenameGenerator";
 import AppError from "../../errors/AppError";
 import { logger } from "../logger/logger";
 import { persistUploadedFiles } from "../storage";
+import { convertPictureToWebp } from "../util/pictureToWebp";
 
 const fileUploadHandler = (req: Request, res: Response, next: NextFunction) => {
   // Create upload folder
@@ -76,6 +76,12 @@ const fileUploadHandler = (req: Request, res: Response, next: NextFunction) => {
         file.mimetype === "image/jpeg" ||
         file.mimetype === "image/png" ||
         file.mimetype === "image/jpg" ||
+        file.mimetype === "image/heic" ||
+        file.mimetype === "image/heif" ||
+        file.mimetype === "image/heic-sequence" ||
+        file.mimetype === "image/heif-sequence" ||
+        // some browsers send no type for .heic files
+        (file.mimetype === "application/octet-stream" && /.(heic|heif)$/i.test(file.originalname)) ||
         file.mimetype === "image/tiff" ||
         file.mimetype === "image/webp" ||
         file.mimetype === "image/avif"
@@ -85,7 +91,7 @@ const fileUploadHandler = (req: Request, res: Response, next: NextFunction) => {
         cb(
           new AppError(
             StatusCodes.BAD_REQUEST,
-            "This picture type is not supported. Please upload a JPG, PNG, WebP or AVIF image (iPhone HEIC photos are not supported)."
+            "This picture type is not supported. Please upload a JPG, PNG, WebP, AVIF or HEIC image."
           )
         );
       }
@@ -161,22 +167,8 @@ const fileUploadHandler = (req: Request, res: Response, next: NextFunction) => {
             const newFilePath = inputFilePath.replace(/\.tmp$/, ".webp");
 
             try {
-              const sharpInstance = sharp(inputFilePath);
-              const metadata = await sharpInstance.metadata();
-
-              const pipeline =
-                (metadata.width ?? 0) > 1024
-                  ? sharp(inputFilePath).resize({ width: 1024 })
-                  : sharp(inputFilePath);
-
-              // Convert to WebP with optimized settings
-              await pipeline
-                .webp({
-                  quality: 40,
-                  effort: 2,
-                  nearLossless: false,
-                })
-                .toFile(newFilePath);
+              // Resize to 1024 px wide at most and save as WebP (HEIC photos are converted first)
+              await convertPictureToWebp(inputFilePath, newFilePath);
 
               // Delete temporary file asynchronously
               await fs.promises.unlink(inputFilePath);
@@ -216,22 +208,8 @@ const fileUploadHandler = (req: Request, res: Response, next: NextFunction) => {
             const newFilePath = inputFilePath.replace(/\.tmp$/, ".webp");
 
             try {
-              const sharpInstance = sharp(inputFilePath);
-              const metadata = await sharpInstance.metadata();
-
-              const pipeline =
-                (metadata.width ?? 0) > 1024
-                  ? sharp(inputFilePath).resize({ width: 1024 })
-                  : sharp(inputFilePath);
-
-              // Convert to WebP with optimized settings
-              await pipeline
-                .webp({
-                  quality: 40,
-                  effort: 2,
-                  nearLossless: false,
-                })
-                .toFile(newFilePath);
+              // Resize to 1024 px wide at most and save as WebP (HEIC photos are converted first)
+              await convertPictureToWebp(inputFilePath, newFilePath);
 
               // Delete temporary file asynchronously
               await fs.promises.unlink(inputFilePath);
