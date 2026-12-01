@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Edit, Plus } from "lucide-react";
 import { toast } from "sonner";
+import { isImageFile } from "@/utils/imageFile";
 import { useTranslations } from "next-intl";
 
 interface ProfileBannerProps {
@@ -39,7 +40,7 @@ export default function ProfileBanner({
     if (!file) return;
 
     // Validate file type
-    if (!file.type.startsWith("image/")) {
+    if (!isImageFile(file)) {
       toast.error(t("notImage"));
       return;
     }

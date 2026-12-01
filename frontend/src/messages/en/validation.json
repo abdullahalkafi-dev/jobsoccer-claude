@@ -48,7 +48,7 @@
   "weight": "Weight is required",
   "logo": "Please upload a logo",
   "image": "Please upload your photo",
-  "imageType": "Please use a JPG, PNG or WebP picture (iPhone HEIC photos are not supported).",
+  "imageType": "Please use a JPG, PNG, WebP or HEIC picture.",
   "imageTooLarge": "The picture is too large (maximum 10 MB).",
   "placeOfBirth": "Place of birth is required",
   "nationality": "Nationality is required",

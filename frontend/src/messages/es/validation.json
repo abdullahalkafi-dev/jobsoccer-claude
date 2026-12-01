@@ -48,7 +48,7 @@
   "weight": "El peso es obligatorio",
   "logo": "Sube un logotipo",
   "image": "Sube tu foto",
-  "imageType": "Usa una imagen JPG, PNG o WebP (las fotos HEIC del iPhone no son compatibles).",
+  "imageType": "Usa una imagen JPG, PNG, WebP o HEIC.",
   "imageTooLarge": "La imagen es demasiado grande (máximo 10 MB).",
   "placeOfBirth": "El lugar de nacimiento es obligatorio",
   "nationality": "La nacionalidad es obligatoria",

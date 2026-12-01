@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { Edit } from "lucide-react";
 import { toast } from "sonner";
+import { isImageFile } from "@/utils/imageFile";
 import { useTranslations } from "next-intl";
 
 interface ProfileAvatarProps {
@@ -40,7 +41,7 @@ export default function ProfileAvatar({
     if (!file) return;
 
     // Validate file type
-    if (!file.type.startsWith("image/")) {
+    if (!isImageFile(file)) {
       toast.error(t("notImage"));
       return;
     }

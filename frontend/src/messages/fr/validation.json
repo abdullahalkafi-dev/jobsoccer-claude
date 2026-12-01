@@ -48,7 +48,7 @@
   "weight": "Le poids est obligatoire",
   "logo": "Veuillez téléverser un logo",
   "image": "Veuillez téléverser votre photo",
-  "imageType": "Veuillez utiliser une image JPG, PNG ou WebP (les photos HEIC de l'iPhone ne sont pas prises en charge).",
+  "imageType": "Veuillez utiliser une image JPG, PNG, WebP ou HEIC.",
   "imageTooLarge": "L'image est trop volumineuse (10 Mo maximum).",
   "placeOfBirth": "Le lieu de naissance est obligatoire",
   "nationality": "La nationalité est obligatoire",

@@ -60,10 +60,10 @@ const weightRule = (t: Translator) =>
     unit: z.enum(["kg", "lb"], { error: t("selectUnit") }),
   });
 
-const IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp", "image/avif", "image/gif"];
+const IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp", "image/avif", "image/gif", "image/heic", "image/heif", "image/heic-sequence", "image/heif-sequence"];
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 
-/** A picture the server can read (JPG, PNG, WebP, AVIF, GIF) and not larger than 10 MB. iPhone HEIC photos are refused here with a clear message. */
+/** A picture the server can read (JPG, PNG, WebP, AVIF, GIF, and iPhone HEIC which the server converts) and not larger than 10 MB. */
 const pictureFile = (t: Translator, emptyKey: "logo" | "image") =>
   z
     .instanceof(File, { error: t(emptyKey) })
