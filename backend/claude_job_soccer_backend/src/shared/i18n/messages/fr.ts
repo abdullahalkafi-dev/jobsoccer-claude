@@ -442,14 +442,14 @@ export const fr: Record<string, string> = {
   "Super Admin user creation failed": "Impossible de créer le super administrateur.",
   "You don't have permission to access this api": "Vous n'avez pas l'autorisation d'accéder à cette ressource.",
   "File is not supported": "Ce fichier n'est pas pris en charge.",
-  "Only .jpeg, .png, .jpg, .heif, .heic, .tiff, .webp, .avif files supported":
-    "Seuls les fichiers .jpeg, .png, .jpg, .heif, .heic, .tiff, .webp et .avif sont pris en charge.",
+  "This picture type is not supported. Please upload a JPG, PNG, WebP or AVIF image (iPhone HEIC photos are not supported).":
+    "Ce type d'image n'est pas pris en charge. Téléversez une image JPG, PNG, WebP ou AVIF (les photos HEIC de l'iPhone ne sont pas prises en charge).",
   "Only .mp4, .mp3, file supported": "Seuls les fichiers .mp4 et .mp3 sont pris en charge.",
   "Only pdf supported": "Seuls les fichiers PDF sont pris en charge.",
   "Only .mp4, .mov, .avi, .webm video files supported": "Seules les vidéos .mp4, .mov, .avi et .webm sont prises en charge.",
   "This file is not supported": "Ce fichier n'est pas pris en charge.",
-  "Image processing failed": "Impossible de traiter l'image.",
-  "Banner image processing failed": "Impossible de traiter l'image de la bannière.",
+  "This picture could not be read. Please upload a JPG, PNG or WebP image.": "Cette image n'a pas pu être lue. Téléversez une image JPG, PNG ou WebP.",
+  "This banner picture could not be read. Please upload a JPG, PNG or WebP image.": "L'image de la bannière n'a pas pu être lue. Téléversez une image JPG, PNG ou WebP.",
   "Invalid candidate role": "Rôle de candidat non valide.",
 
   // ---- errors produced by the error handler itself (see messages/system.ts)

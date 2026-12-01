@@ -76,8 +76,6 @@ const fileUploadHandler = (req: Request, res: Response, next: NextFunction) => {
         file.mimetype === "image/jpeg" ||
         file.mimetype === "image/png" ||
         file.mimetype === "image/jpg" ||
-        file.mimetype === "image/heif" ||
-        file.mimetype === "image/heic" ||
         file.mimetype === "image/tiff" ||
         file.mimetype === "image/webp" ||
         file.mimetype === "image/avif"
@@ -87,7 +85,7 @@ const fileUploadHandler = (req: Request, res: Response, next: NextFunction) => {
         cb(
           new AppError(
             StatusCodes.BAD_REQUEST,
-            "Only .jpeg, .png, .jpg, .heif, .heic, .tiff, .webp, .avif files supported"
+            "This picture type is not supported. Please upload a JPG, PNG, WebP or AVIF image (iPhone HEIC photos are not supported)."
           )
         );
       }
@@ -199,8 +197,8 @@ const fileUploadHandler = (req: Request, res: Response, next: NextFunction) => {
         logger.error("Error processing image files", { error });
         return next(
           new AppError(
-            StatusCodes.INTERNAL_SERVER_ERROR,
-            "Image processing failed"
+            StatusCodes.BAD_REQUEST,
+            "This picture could not be read. Please upload a JPG, PNG or WebP image."
           )
         );
       }
@@ -253,8 +251,8 @@ const fileUploadHandler = (req: Request, res: Response, next: NextFunction) => {
       } catch (error) {
         return next(
           new AppError(
-            StatusCodes.INTERNAL_SERVER_ERROR,
-            "Banner image processing failed"
+            StatusCodes.BAD_REQUEST,
+            "This banner picture could not be read. Please upload a JPG, PNG or WebP image."
           )
         );
       }

@@ -117,12 +117,17 @@ export default function EmployerProfilePage() {
       formDataToSend.append("image", logoFile);
     }
 
-    const { data: userProfile } = await createUserProfile(formDataToSend);
+    const response = await createUserProfile(formDataToSend);
+    const userProfile = "data" in response ? response.data : undefined;
     if (userProfile?.data.profileId) {
       toast.success(t("profile.completed"));
       router.push("/");
     } else {
-      toast.error(t("profile.createFailed"));
+      // Show the server's own reason (for example an unreadable logo) instead of one generic sentence
+      const errorData = "error" in response
+        ? (response.error as { data?: { message?: string; errorSources?: { message?: string }[] } })?.data
+        : undefined;
+      toast.error(errorData?.errorSources?.[0]?.message ?? errorData?.message ?? t("profile.createFailed"));
     }
   };
 
