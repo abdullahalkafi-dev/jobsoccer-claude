@@ -6,7 +6,7 @@ export type TAmateurClubEmployerProfile = {
   country: (typeof countryList)[number];
   address: string;
   founded: string;
-  nationality: string;
+  nationality?: string;
   location: string;
   level: string;
   website: string;
@@ -35,7 +35,7 @@ const amateurClubEmployerProfileSchema = new Schema<TAmateurClubEmployerProfile>
   },
   nationality: {
     type: String,
-    required: true,
+    required: false,
   },
   location: {
     type: String,

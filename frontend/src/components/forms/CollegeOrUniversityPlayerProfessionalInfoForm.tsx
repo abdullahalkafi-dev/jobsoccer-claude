@@ -120,18 +120,6 @@ export function CollegeOrUniversityPlayerProfessionalInfoForm({
               </Select>
             </FormField>
 
-            {/* Availability */}
-            <FormField
-              label={t("label.availableFromOptional")}
-              error={errors.availability?.message}
-            >
-              <Input
-                {...register("availability")}
-                placeholder={t("placeholder.exImmediatelyOrJanuary2027")}
-                className="bg-gray-50 border-0"
-              />
-            </FormField>
-
             {/* Height */}
             <FormField label={t("label.height")} error={errors.height?.size?.message}>
               <div className="flex space-x-2">
@@ -333,15 +321,6 @@ export function CollegeOrUniversityPlayerProfessionalInfoForm({
               </Select>
             </FormField>
 
-            {/* school name */}
-            <FormField label={t("label.schoolName")} error={errors.schoolName?.message}>
-              <Input
-                {...register("schoolName")}
-                placeholder={t("placeholder.writeYourSchoolName")}
-                className="bg-gray-50 border-0"
-              />
-            </FormField>
-
             {/* College or University Name */}
             <FormField
               label={t("label.collegeOrUniversity")}
@@ -357,17 +336,6 @@ export function CollegeOrUniversityPlayerProfessionalInfoForm({
               <Input
                 {...register("diploma")}
                 placeholder={t("placeholder.writeYourDiploma")}
-                className="bg-gray-50 border-0"
-              />
-            </FormField>
-
-            <FormField
-              label={t("label.satActIfApplicable")}
-              error={errors.satOrAct?.message}
-            >
-              <Input
-                {...register("satOrAct")}
-                placeholder={t("placeholder.satActScore")}
                 className="bg-gray-50 border-0"
               />
             </FormField>

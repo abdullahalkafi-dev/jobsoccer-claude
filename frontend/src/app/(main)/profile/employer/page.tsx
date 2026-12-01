@@ -400,8 +400,8 @@ export default function EmployerProfilePage() {
               );
             })()}
 
-            {/* Nationality (not asked from professional clubs any more) */}
-            {currentUser?.role !== "Professional Club" && currentUser?.profile?.nationality && (
+            {/* Nationality (not asked from professional clubs, academies and amateur clubs any more) */}
+            {!["Professional Club", "Academy", "Amateur Club"].includes(currentUser?.role ?? "") && currentUser?.profile?.nationality && (
               <div>
                 <label className="text-sm text-gray-500 mb-1 block">
                   {t("fields.nationality")}

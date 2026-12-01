@@ -34,6 +34,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import ResumeDownloadButton from "@/components/profile/ResumeDownloadButton";
 import { QualityStars } from "@/features/profileQuality/QualityStars";
+import { isSchoolPlayerRole } from "@/utils/playerRole";
 
 export default function UserProfilePage() {
   const t = useTranslations("candidates.detail");
@@ -81,6 +82,7 @@ export default function UserProfilePage() {
   >(null);
 
   const user = userData?.data;
+  const isSchoolPlayer = isSchoolPlayerRole(user?.role);
 
   // Use local state if available, otherwise use API data
   const isFollowing = localIsFollowing ?? user?.isFollowing ?? false;
@@ -125,9 +127,10 @@ export default function UserProfilePage() {
     }
   };
   // Full profile and interview assessment only for the candidate, admins and
-  // connections the candidate accepted (access request). The temporary bypass
-  // used during the client review is switched off.
-  const TEMPORARY_BYPASS_ACCESS = false;
+  // connections the candidate accepted (access request).
+  // The temporary bypass for the client review is ON again (client round 5, no 45), like on the live site.
+  // To restore the production restriction, set TEMPORARY_BYPASS_ACCESS to false.
+  const TEMPORARY_BYPASS_ACCESS = true;
 
   const areFriends = friendshipData?.data?.areFriends || false;
   const isAdmin = (currentUser?.userType as string) === "admin" || currentUser?.role === "admin";
@@ -389,7 +392,7 @@ export default function UserProfilePage() {
                   </div>
                 )}
 
-                {user?.profile?.availability && (
+                {user?.profile?.availability && !isSchoolPlayer && (
                   <div>
                     <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
                       {t("availableFrom")}
@@ -455,7 +458,7 @@ export default function UserProfilePage() {
                   </div>
                 )}
 
-                {user?.profile?.schoolName && (
+                {user?.profile?.schoolName && user?.role !== "College/University Player" && (
                   <div>
                     <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
                       {t("schoolName")}

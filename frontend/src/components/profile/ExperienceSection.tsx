@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { isPlayerRole } from "@/utils/playerRole";
+import { isPlayerRole, allowsContractEmployment } from "@/utils/playerRole";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DocumentProof } from "@/features/verification/DocumentProof";
 import { Button } from "@/components/ui/button";
@@ -41,6 +41,7 @@ export default function ExperienceSection({
   candidateRole,
 }: ExperienceSectionProps) {
   const isPlayer = isPlayerRole(candidateRole);
+  const allowContract = allowsContractEmployment(candidateRole);
   const t = useTranslations("profile");
   const [deleteExperience] = useDeleteExperienceMutation();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -147,6 +148,7 @@ export default function ExperienceSection({
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
         isPlayer={isPlayer}
+        allowContract={allowContract}
       />
 
       {editExperienceData && (
@@ -158,6 +160,7 @@ export default function ExperienceSection({
           }}
           experienceData={editExperienceData}
           isPlayer={isPlayer}
+          allowContract={allowContract}
         />
       )}
 

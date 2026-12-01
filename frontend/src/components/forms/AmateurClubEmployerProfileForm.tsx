@@ -187,7 +187,7 @@ export function AmateurClubEmployerProfileForm({
                 </Select>
               </FormField>
 
-              <FormField label={t("label.location")} error={errors.location?.message}>
+              <FormField label={t("label.locationTown")} error={errors.location?.message}>
                 <Input
                   {...register("location")}
                   placeholder={t("placeholder.writeYourLocation")}
@@ -214,17 +214,6 @@ export function AmateurClubEmployerProfileForm({
               </FormField>
 
               <FormField
-                label={t("label.nationality")}
-                error={errors.nationality?.message}
-              >
-                <Input
-                  {...register("nationality")}
-                  placeholder={t("placeholder.enterNationality")}
-                  className="bg-gray-50 border-0"
-                />
-              </FormField>
-
-              <FormField
                 label={t("label.phoneNumber")}
                 error={errors.phoneNumber?.message}
               >
@@ -239,6 +228,7 @@ export function AmateurClubEmployerProfileForm({
               <FormField
                 label={t("label.clubSContactNameAndPosition")}
                 error={errors.clubContact?.message}
+                className="md:col-span-2"
               >
                 <Input
                   {...register("clubContact")}

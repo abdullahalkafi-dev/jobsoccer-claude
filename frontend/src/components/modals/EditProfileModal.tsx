@@ -482,17 +482,19 @@ export default function EditProfileModal({
                   />
                 </FormField>
 
-                {/* Availability */}
-                <FormField
-                  label={t("profile.availableFrom")}
-                  error={errors.availability?.message}
-                >
-                  <Input
-                    {...register("availability")}
-                    placeholder={t("profile.availableFromPh")}
-                    className="bg-gray-50 border-0"
-                  />
-                </FormField>
+                {/* Availability: not asked from school players (client, round 5) */}
+                {!(isHighSchool || isCollegeUniversity) && (
+                  <FormField
+                    label={t("profile.availableFrom")}
+                    error={errors.availability?.message}
+                  >
+                    <Input
+                      {...register("availability")}
+                      placeholder={t("profile.availableFromPh")}
+                      className="bg-gray-50 border-0"
+                    />
+                  </FormField>
+                )}
 
                 {/* Foot - Only for players */}
                 {isPlayer && (
@@ -667,16 +669,19 @@ export default function EditProfileModal({
                 {/* School/College specific fields */}
                 {(isHighSchool || isCollegeUniversity) && (
                   <>
-                    <FormField
-                      label={t("profile.schoolName")}
-                      error={errors.schoolName?.message}
-                    >
-                      <Input
-                        {...register("schoolName")}
-                        placeholder={t("profile.schoolNamePh")}
-                        className="bg-gray-50 border-0"
-                      />
-                    </FormField>
+                    {/* College players give the college name only (client, round 5) */}
+                    {isHighSchool && (
+                      <FormField
+                        label={t("profile.schoolName")}
+                        error={errors.schoolName?.message}
+                      >
+                        <Input
+                          {...register("schoolName")}
+                          placeholder={t("profile.schoolNamePh")}
+                          className="bg-gray-50 border-0"
+                        />
+                      </FormField>
+                    )}
 
                     {isCollegeUniversity && (
                       <FormField
@@ -702,24 +707,16 @@ export default function EditProfileModal({
                       </FormField>
                     )}
 
-                    <FormField label={t("profile.gpa")} error={errors.gpa?.message}>
-                      <Input
-                        {...register("gpa")}
-                        placeholder={t("profile.gpaPh")}
-                        className="bg-gray-50 border-0"
-                      />
-                    </FormField>
-
-                    <FormField
-                      label={t("profile.satOrAct")}
-                      error={errors.satOrAct?.message}
-                    >
-                      <Input
-                        {...register("satOrAct")}
-                        placeholder={t("profile.satOrActPh")}
-                        className="bg-gray-50 border-0"
-                      />
-                    </FormField>
+                    {/* GPA: College only. SAT/ACT: removed for both school roles (client, round 5) */}
+                    {isCollegeUniversity && (
+                      <FormField label={t("profile.gpa")} error={errors.gpa?.message}>
+                        <Input
+                          {...register("gpa")}
+                          placeholder={t("profile.gpaPh")}
+                          className="bg-gray-50 border-0"
+                        />
+                      </FormField>
+                    )}
 
                     <FormField
                       label={t("profile.category")}

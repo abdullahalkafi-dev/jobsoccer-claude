@@ -46,7 +46,8 @@ const createCollegeUniversityPlayerProfileDto = z.object({
     collegeOrUniversity: z.string().trim().min(1, "College or university is required"),
     foot: z.enum(["Right", "Left", "Both"]),
     league: z.string().trim().min(1, "League is required"),
-    schoolName: z.string().trim().min(1, "School name is required"),
+    // College players give the college name only; the school name is optional (client, round 5)
+    schoolName: z.string().trim().min(1, "School name is required").optional(),
     diploma: z.string().trim().min(1, "Diploma is required"),
     gpa: z.string().trim().min(1, "GPA is required").optional(),
     country: z.string().min(1, "Country is required"),

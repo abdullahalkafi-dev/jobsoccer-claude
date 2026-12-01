@@ -345,7 +345,8 @@
     "division_1": "Division 1",
     "division_2": "Division 2",
     "division_3": "Division 3",
-    "division_4": "Division 4"
+    "division_4": "Division 4",
+    "amateur": "Amateur"
   },
   "jobType": {
     "fulltime": "Full Time",

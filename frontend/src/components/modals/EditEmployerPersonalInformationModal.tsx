@@ -51,7 +51,7 @@ interface EditEmployerPersonalInformationModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialData: Partial<EmployerProfileFormData>;
-  /** Professional clubs are no longer asked for a location or a nationality. */
+  /** Professional clubs are not asked for a location or a nationality; Academies and Amateur clubs not for a nationality. */
   role?: string;
 }
 
@@ -62,6 +62,9 @@ export default function EditEmployerPersonalInformationModal({
   role,
 }: EditEmployerPersonalInformationModalProps) {
   const isClub = role === "Professional Club";
+  const hasNoNationality = role === "Professional Club" || role === "Academy" || role === "Amateur Club";
+  const isAcademy = role === "Academy";
+  const isAmateurClub = role === "Amateur Club";
   const t = useTranslations("modals");
   const label = useOptionLabel();
   const [updateProfile, { isLoading }] = useUpdateProfileMutation();
@@ -216,7 +219,7 @@ export default function EditEmployerPersonalInformationModal({
                 </FormField>
 
                 {/* Location (not asked from professional clubs) */}
-                {!isClub && <FormField label={t("employer.location")} error={errors.location?.message}>
+                {!isClub && <FormField label={isAmateurClub ? t("employer.locationTown") : t("employer.location")} error={errors.location?.message}>
                   <Input
                     {...register("location")}
                     placeholder={t("employer.locationPh")}
@@ -250,6 +253,7 @@ export default function EditEmployerPersonalInformationModal({
                       <SelectItem value="Division 2">{label("division", "Division 2")}</SelectItem>
                       <SelectItem value="Division 3">{label("division", "Division 3")}</SelectItem>
                       <SelectItem value="Division 4">{label("division", "Division 4")}</SelectItem>
+                      {isAcademy && <SelectItem value="Amateur">{label("division", "Amateur")}</SelectItem>}
                     </SelectContent>
                   </Select>
                 </FormField>
@@ -264,7 +268,7 @@ export default function EditEmployerPersonalInformationModal({
                 </FormField>
 
                 {/* Nationality (not asked from professional clubs) */}
-                {!isClub && <FormField
+                {!hasNoNationality && <FormField
                   label={t("employer.nationality")}
                   error={errors.nationality?.message}
                 >
@@ -282,7 +286,7 @@ export default function EditEmployerPersonalInformationModal({
                 >
                   <Input
                     {...register("clubContact")}
-                    placeholder={t("employer.clubContactPh")}
+                    placeholder={isAcademy ? t("employer.clubContactPhNamePosition") : t("employer.clubContactPh")}
                     className="bg-gray-50 border-0"
                   />
                 </FormField>

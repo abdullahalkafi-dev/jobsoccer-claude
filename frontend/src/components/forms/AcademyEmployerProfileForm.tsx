@@ -120,20 +120,12 @@ export function AcademyEmployerProfileForm({
               )}
             </div>
 
-            {/* Position and Location */}
+            {/* Club name and Location (the Position box was removed, client round 5) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField label={t("label.clubName")} error={errors.clubName?.message}>
                 <Input
                   {...register("clubName")}
                   placeholder={t("placeholder.nameOfClub")}
-                  className="bg-gray-50 border-0"
-                />
-              </FormField>
-
-              <FormField label={t("label.position")} error={errors.position?.message}>
-                <Input
-                  {...register("position")}
-                  placeholder={t("placeholder.writeYourPosition")}
                   className="bg-gray-50 border-0"
                 />
               </FormField>
@@ -145,8 +137,10 @@ export function AcademyEmployerProfileForm({
                   className="bg-gray-50 border-0"
                 />
               </FormField>
+            </div>
 
-              {/* Country */}
+            {/* Country and Address */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField label={t("label.country")} error={errors.country?.message}>
                 <Select
                   onValueChange={(value) =>
@@ -166,10 +160,7 @@ export function AcademyEmployerProfileForm({
                   </SelectContent>
                 </Select>
               </FormField>
-            </div>
 
-            {/* Address and Level */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField label={t("label.address")} error={errors.address?.message}>
                 <Input
                   {...register("address")}
@@ -177,21 +168,16 @@ export function AcademyEmployerProfileForm({
                   className="bg-gray-50 border-0"
                 />
               </FormField>
+            </div>
 
+            {/* Level and Founded */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField label={t("label.level")} error={errors.level?.message}>
                 <Select
                   onValueChange={(value) =>
-                    setValue(
-                      "level",
-                      value as
-                        | "Division 1"
-                        | "Division 2"
-                        | "Division 3"
-                        | "Division 4",
-                      {
-                        shouldValidate: true,
-                      }
-                    )
+                    setValue("level", value as AcademyEmployerProfileFormData["level"], {
+                      shouldValidate: true,
+                    })
                   }
                   defaultValue={initialData?.level}
                 >
@@ -203,13 +189,11 @@ export function AcademyEmployerProfileForm({
                     <SelectItem value="Division 2">Division 2</SelectItem>
                     <SelectItem value="Division 3">Division 3</SelectItem>
                     <SelectItem value="Division 4">Division 4</SelectItem>
+                    <SelectItem value="Amateur">{label("division", "Amateur")}</SelectItem>
                   </SelectContent>
                 </Select>
               </FormField>
-            </div>
 
-            {/* Founded and Website */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField label={t("label.founded")} error={errors.founded?.message}>
                 <DatePicker
                   value={watch("founded")}
@@ -218,25 +202,14 @@ export function AcademyEmployerProfileForm({
                   className="bg-gray-50 border-0 hover:bg-gray-50"
                 />
               </FormField>
+            </div>
 
+            {/* Website and Phone Number (Nationality was removed, client round 5) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField label={t("label.website")} error={errors.website?.message}>
                 <Input
                   {...register("website")}
                   placeholder={t("placeholder.writeYourWebsite")}
-                  className="bg-gray-50 border-0"
-                />
-              </FormField>
-            </div>
-
-            {/* Nationality and Phone Number */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <FormField
-                label={t("label.nationality")}
-                error={errors.nationality?.message}
-              >
-                <Input
-                  {...register("nationality")}
-                  placeholder={t("placeholder.exNewYork")}
                   className="bg-gray-50 border-0"
                 />
               </FormField>
@@ -262,7 +235,7 @@ export function AcademyEmployerProfileForm({
             >
               <Input
                 {...register("clubContact")}
-                placeholder={t("placeholder.exJohnDoeDirectorOfSoccer")}
+                placeholder={t("placeholder.exNamePosition")}
                 className="bg-gray-50 border-0"
               />
             </FormField>

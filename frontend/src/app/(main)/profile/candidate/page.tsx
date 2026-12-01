@@ -44,6 +44,7 @@ import ProfileAvatar from "@/components/profile/ProfileAvatar";
 import AnalyticsSection from "@/components/profile/AnalyticsSection";
 import InterviewAssessmentCard from "@/components/ai/InterviewAssessmentCard";
 import { useGetMyAssessmentQuery } from "@/redux/features/aiEvaluation/aiEvaluationApi";
+import { isSchoolPlayerRole } from "@/utils/playerRole";
 
 export default function MyProfilePage() {
   const t = useTranslations("profile");
@@ -55,6 +56,8 @@ export default function MyProfilePage() {
   const { connected: liveConnected } = useNotificationContext();
   // Get user data from Redux store
   const currentUser = useAppSelector((state) => state.auth.user);
+  // School players are not asked for Availability any more (client, round 5)
+  const isSchoolPlayer = isSchoolPlayerRole(currentUser?.role);
   // A user who left the create-profile steps has no profile yet: send them back to finish it (editing would fail)
   const router = useRouter();
   useEffect(() => {
@@ -436,7 +439,7 @@ export default function MyProfilePage() {
               </div>
             )}
 
-            {currentUser?.profile?.availability && (
+            {currentUser?.profile?.availability && !isSchoolPlayer && (
               <div>
                 <label className="text-sm text-gray-500 mb-1 block">
                   {t("fields.availableFrom")}
@@ -557,7 +560,7 @@ export default function MyProfilePage() {
             )}
 
             {/* College/High School specific fields */}
-            {currentUser?.profile?.schoolName && (
+            {currentUser?.profile?.schoolName && currentUser?.role !== "College/University Player" && (
               <div>
                 <label className="text-sm text-gray-500 mb-1 block">
                   {t("fields.schoolName")}
@@ -590,22 +593,11 @@ export default function MyProfilePage() {
               </div>
             )}
 
-            {currentUser?.profile?.gpa && (
+            {currentUser?.profile?.gpa && currentUser?.role !== "High School Player" && (
               <div>
                 <label className="text-sm text-gray-500 mb-1 block">{t("fields.gpa")}</label>
                 <p className="text-gray-900 font-medium">
                   {currentUser.profile.gpa}
-                </p>
-              </div>
-            )}
-
-            {currentUser?.profile?.satOrAct && (
-              <div>
-                <label className="text-sm text-gray-500 mb-1 block">
-                  {t("fields.satOrAct")}
-                </label>
-                <p className="text-gray-900 font-medium">
-                  {currentUser.profile.satOrAct}
                 </p>
               </div>
             )}

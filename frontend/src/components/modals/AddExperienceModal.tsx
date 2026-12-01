@@ -43,12 +43,15 @@ interface AddExperienceModalProps {
   onClose: () => void;
   /** Players do not describe their clubs. */
   isPlayer?: boolean;
+  /** Only professional players have contracts, so only they get "Contract" (client, round 5). */
+  allowContract?: boolean;
 }
 
 export default function AddExperienceModal({
   isOpen,
   onClose,
   isPlayer = false,
+  allowContract = false,
 }: AddExperienceModalProps) {
   const t = useTranslations("modals");
   const tv = useTranslations("validation");
@@ -163,6 +166,7 @@ export default function AddExperienceModal({
                     <SelectContent>
                       <SelectItem value="FullTime">{t("experience.fullTime")}</SelectItem>
                       <SelectItem value="PartTime">{t("experience.partTime")}</SelectItem>
+                      {allowContract && <SelectItem value="Contract">{t("experience.contract")}</SelectItem>}
                     </SelectContent>
                   </Select>
                   <FormMessage />

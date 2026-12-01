@@ -210,7 +210,15 @@ const maintenance = (s: TQualitySnapshot, w: TMaintenanceWeights): TItemSpec[] =
 
   return [
     { key: "registered", labelKey: "registered", max: w.registered, fraction: 1 },
-    { key: "availability", labelKey: "availability", max: w.availability, fraction: filled(s.profile.availability) ? 1 : 0, tipKey: "updateAvailability" },
+    // School players are not asked for availability (client, round 5), so it is not part of their score.
+    {
+      key: "availability",
+      labelKey: "availability",
+      max: w.availability,
+      fraction: filled(s.profile.availability) ? 1 : 0,
+      tipKey: "updateAvailability",
+      applicable: s.role !== CandidateRole.HIGH_SCHOOL && s.role !== CandidateRole.COLLEGE_UNIVERSITY,
+    },
     { key: "activity", labelKey: "recentActivity", max: w.activity, fraction: latestItem ? recency(latestItem, s.now) : 0, tipKey: "addSomethingNew" },
     {
       key: "responsiveness",
@@ -228,8 +236,9 @@ const PLAYER_BASIC_FIELDS = ["dateOfBirth", "placeOfBirth", "nationality", "coun
 const PLAYER_BACKGROUND_FIELDS: Partial<Record<CandidateRole, string[]>> = {
   // National team games and category are optional, so they do not count.
   [CandidateRole.PROFESSIONAL_PLAYER]: ["teamsJoined", "contractExpires"],
-  [CandidateRole.HIGH_SCHOOL]: ["schoolName", "gpa", "satOrAct", "category"],
-  [CandidateRole.COLLEGE_UNIVERSITY]: ["collegeOrUniversity", "schoolName", "gpa", "satOrAct"],
+  // Client round 5: no SAT/ACT for school players, no GPA for High School, no School name for College.
+  [CandidateRole.HIGH_SCHOOL]: ["schoolName", "category"],
+  [CandidateRole.COLLEGE_UNIVERSITY]: ["collegeOrUniversity", "gpa"],
 };
 
 const playerCompletion = (s: TQualitySnapshot): TItemSpec[] => {

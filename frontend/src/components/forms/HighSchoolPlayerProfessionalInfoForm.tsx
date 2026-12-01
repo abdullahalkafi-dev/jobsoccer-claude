@@ -120,18 +120,6 @@ export function HighSchoolPlayerProfessionalInfoForm({
               </Select>
             </FormField>
 
-            {/* Availability */}
-            <FormField
-              label={t("label.availableFromOptional")}
-              error={errors.availability?.message}
-            >
-              <Input
-                {...register("availability")}
-                placeholder={t("placeholder.exImmediatelyOrJanuary2027")}
-                className="bg-gray-50 border-0"
-              />
-            </FormField>
-
             {/* Height */}
             <FormField label={t("label.height")} error={errors.height?.size?.message}>
               <div className="flex space-x-2">
@@ -338,28 +326,6 @@ export function HighSchoolPlayerProfessionalInfoForm({
               <Input
                 {...register("schoolName")}
                 placeholder={t("placeholder.writeYourSchoolName")}
-                className="bg-gray-50 border-0"
-              />
-            </FormField>
-
-            <FormField
-              label={t("label.satActIfApplicable")}
-              error={errors.satOrAct?.message}
-            >
-              <Input
-                {...register("satOrAct")}
-                placeholder={t("placeholder.satActScore")}
-                className="bg-gray-50 border-0"
-              />
-            </FormField>
-
-            <FormField
-              label={t("label.gpaIfApplicable")}
-              error={errors.gpa?.message}
-            >
-              <Input
-                {...register("gpa")}
-                placeholder={t("placeholder.writeYourGpa")}
                 className="bg-gray-50 border-0"
               />
             </FormField>

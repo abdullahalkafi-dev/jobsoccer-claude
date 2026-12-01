@@ -6,8 +6,8 @@ export type TAcademyEmployerProfile = {
   country: (typeof countryList)[number];
   address: string;
   founded: string;
-  nationality: string;
-  position: string;
+  nationality?: string;
+  position?: string;
   location: string;
   level: string;
   website: string;
@@ -36,11 +36,11 @@ const academyEmployerProfileSchema = new Schema<TAcademyEmployerProfile>({
     },
     nationality: {
         type: String,
-        required: true,
+        required: false,
     },
     position: {
         type: String,
-        required: true,
+        required: false,
     },
     location: {
         type: String,

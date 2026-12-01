@@ -43,7 +43,7 @@ export type TCollegeUniversityPlayerProfile = {
   collegeOrUniversity: string;
   foot: TFoot;
   league: string;
-  schoolName: string;
+  schoolName?: string;
   diploma: string;
   gpa?: string;
   country: (typeof countryList)[number];
@@ -87,7 +87,7 @@ const collegeOrUniversitySchema = new Schema<TCollegeUniversityPlayerProfile>(
       required: true,
     },
     league: { type: String, required: true, trim: true },
-    schoolName: { type: String, required: true, trim: true },
+    schoolName: { type: String, required: false, trim: true },
     diploma: { type: String, required: true, trim: true },
     gpa: { type: String, required: false, trim: true },
     country: {

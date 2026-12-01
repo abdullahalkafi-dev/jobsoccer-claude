@@ -41,6 +41,10 @@ const pastDateRule = (t: Translator, key: "dobPast" | "foundedPast") =>
 const levelRule = (t: Translator) =>
   z.enum(["Division 1", "Division 2", "Division 3", "Division 4"], { error: t("selectLevel") });
 
+// Academies also have an "Amateur" level (client, round 5)
+const academyLevelRule = (t: Translator) =>
+  z.enum(["Division 1", "Division 2", "Division 3", "Division 4", "Amateur"], { error: t("selectLevel") });
+
 const sizeRule = (t: Translator, key: "height" | "weight") =>
   z.number({ error: t(key) }).min(1, t(key));
 
@@ -56,15 +60,25 @@ const weightRule = (t: Translator) =>
     unit: z.enum(["kg", "lb"], { error: t("selectUnit") }),
   });
 
-const logoRule = (t: Translator) =>
-  z.instanceof(File, { error: t("logo") }).refine((file) => file.size > 0, t("logo"));
+const IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp", "image/avif", "image/gif"];
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+
+/** A picture the server can read (JPG, PNG, WebP, AVIF, GIF) and not larger than 10 MB. iPhone HEIC photos are refused here with a clear message. */
+const pictureFile = (t: Translator, emptyKey: "logo" | "image") =>
+  z
+    .instanceof(File, { error: t(emptyKey) })
+    .refine((file) => file.size > 0, t(emptyKey))
+    .refine((file) => !file.type || IMAGE_TYPES.includes(file.type.toLowerCase()), t("imageType"))
+    .refine((file) => file.size <= MAX_IMAGE_BYTES, t("imageTooLarge"));
+
+const logoRule = (t: Translator) => pictureFile(t, "logo");
 
 // ---------------------Candidate Role Schemas---------------------
 
 // Personal Information Schema
 export const getPersonalInfoSchema = (t: Translator) =>
   z.object({
-    image: z.instanceof(File, { error: t("image") }),
+    image: pictureFile(t, "image"),
     dateOfBirth: pastDateRule(t, "dobPast"),
     placeOfBirth: req(t, "placeOfBirth"),
     nationality: req(t, "nationality"),
@@ -105,7 +119,6 @@ export const getAmateurPlayerProfessionalInfoSchema = (t: Translator) =>
 export const getCollegeOrUniversityPlayerProfessionalInfoSchema = (t: Translator) =>
   z.object({
     gender: reqRaw(t, "gender"),
-    availability: optional(),
     height: heightRule(t),
     weight: weightRule(t),
     currentClub: reqRaw(t, "currentClub"),
@@ -115,10 +128,8 @@ export const getCollegeOrUniversityPlayerProfessionalInfoSchema = (t: Translator
     position: reqRaw(t, "position"),
     league: reqRaw(t, "league"),
     agent: optional(),
-    schoolName: reqRaw(t, "schoolName"),
     collegeOrUniversity: reqRaw(t, "collegeOrUniversity"),
     diploma: reqRaw(t, "diploma"),
-    satOrAct: optional(),
     gpa: optional(),
     country: countryRule(t),
   });
@@ -129,7 +140,6 @@ export const getHighSchoolPlayerProfessionalInfoSchema = (t: Translator) =>
     gender: reqRaw(t, "gender"),
     height: heightRule(t),
     weight: weightRule(t),
-    availability: optional(),
     currentClub: reqRaw(t, "currentClub"),
     socialMedia: optional(),
     category: optional(),
@@ -138,8 +148,6 @@ export const getHighSchoolPlayerProfessionalInfoSchema = (t: Translator) =>
     league: reqRaw(t, "league"),
     agent: optional(),
     schoolName: reqRaw(t, "schoolName"),
-    satOrAct: optional(),
-    gpa: optional(),
     country: countryRule(t),
   });
 
@@ -200,10 +208,8 @@ export const getAcademyEmployerProfileSchema = (t: Translator) =>
     country: countryRule(t),
     address: req(t, "address"),
     founded: pastDateRule(t, "foundedPast"),
-    nationality: req(t, "nationality"),
-    position: req(t, "position"),
     location: req(t, "location"),
-    level: levelRule(t),
+    level: academyLevelRule(t),
     website: websiteRule(t),
     phoneNumber: phoneRule(t),
     clubContact: req(t, "clubContact"),
@@ -231,7 +237,6 @@ export const getAmateurClubEmployerProfileSchema = (t: Translator) =>
     country: countryRule(t),
     address: req(t, "address"),
     founded: pastDateRule(t, "foundedPast"),
-    nationality: req(t, "nationality"),
     location: req(t, "location"),
     level: levelRule(t),
     website: websiteRule(t),

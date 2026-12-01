@@ -46,6 +46,8 @@ interface EditExperienceModalProps {
   experienceData: ExperienceData | null;
   /** Players do not describe their clubs. */
   isPlayer?: boolean;
+  /** Only professional players have contracts, so only they get "Contract" (client, round 5). */
+  allowContract?: boolean;
 }
 
 export default function EditExperienceModal({
@@ -53,6 +55,7 @@ export default function EditExperienceModal({
   onClose,
   experienceData,
   isPlayer = false,
+  allowContract = false,
 }: EditExperienceModalProps) {
   const t = useTranslations("modals");
   const tv = useTranslations("validation");
@@ -191,8 +194,8 @@ export default function EditExperienceModal({
                     <SelectContent>
                       <SelectItem value="FullTime">{t("experience.fullTime")}</SelectItem>
                       <SelectItem value="PartTime">{t("experience.partTime")}</SelectItem>
-                      {/* "Contract" is no longer offered (client, round 4); an old saved value is still shown */}
-                      {field.value === "Contract" && <SelectItem value="Contract">{t("experience.contract")}</SelectItem>}
+                      {/* "Contract" only for professional players (client, round 5); an old saved value is still shown */}
+                      {(allowContract || field.value === "Contract") && <SelectItem value="Contract">{t("experience.contract")}</SelectItem>}
                     </SelectContent>
                   </Select>
                   <FormMessage />
