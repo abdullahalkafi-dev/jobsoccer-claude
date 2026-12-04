@@ -37,13 +37,11 @@ export type THighSchoolPlayerProfile = {
   position: PlayerPosition; 
   agent?: string;
   satOrAct?: string;
-  availability: string;
   weight: { size: number; unit: string };
   socialMedia?: string;
   foot: TFoot;
-  league: string;
+  level?: string;
   schoolName: string;
-  gpa: string;
   country: (typeof countryList)[number];
   videos: TProfileVideo[];
 };
@@ -69,10 +67,6 @@ const highSchoolPlayerProfileSchema = new Schema<THighSchoolPlayerProfile>(
     },
     agent: { type: String, required: false, trim: true },
     satOrAct: { type: String, required: false, trim: true },
-    availability: {
-      type: String,
-      required: false,
-    },
     weight: {
       size: { type: Number, required: true },
       unit: { type: String, required: true, enum: ["kg", "lb"] },
@@ -83,9 +77,9 @@ const highSchoolPlayerProfileSchema = new Schema<THighSchoolPlayerProfile>(
       enum: Object.values(TFoot),
       required: true,
     },
-    league: { type: String, required: true, trim: true },
+    // asked at sign-up (see the DTO); optional here so older profiles can still be saved
+    level: { type: String, required: false, trim: true },
     schoolName: { type: String, required: true, trim: true },
-    gpa: { type: String, required: false, trim: true },
     country: {
       type: String,
       enum: countryList,

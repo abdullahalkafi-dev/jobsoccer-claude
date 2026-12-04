@@ -19,6 +19,7 @@ import {
 } from "@/redux/features/follow/followSlice";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
+import { employerHasField, employerName as organisationName } from "@/utils/employerRole";
 
 export function EmployerCard({ employer }: { employer: IEmployer }) {
   const t = useTranslations("cards.employer");
@@ -135,13 +136,13 @@ export function EmployerCard({ employer }: { employer: IEmployer }) {
           <div className="flex-1 min-w-0">
             <Link href={`/employers/${employer._id}`} className="hover:underline">
               <h3 className="font-semibold text-gray-900 text-lg truncate cursor-pointer">
-                {employer?.profile?.clubName || t("unknownClub")}
+                {organisationName(employer?.role, employer?.profile) || t("unknownClub")}
               </h3>
             </Link>
             <div className="flex items-center gap-1 text-gray-500 text-sm mt-1">
               <MapPin className="w-4 h-4 shrink-0" />
               <span className="truncate">
-                {(employer?.role === "Professional Club" ? employer?.profile?.country : employer?.profile?.location) || t("notAvailable")}
+                {(employerHasField(employer?.role, "location") ? employer?.profile?.location : employer?.profile?.country) || t("notAvailable")}
               </span>
             </div>
           </div>

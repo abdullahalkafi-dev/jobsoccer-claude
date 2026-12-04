@@ -6,11 +6,9 @@ export type TConsultingCompanyEmployerProfile = {
   country: (typeof countryList)[number];
   address: string;
   founded: string;
-  nationality: string;
-  position: string;
   location: string;
-  level: string;
   website: string;
+  socialMedia?: string;
   phoneNumber?: string;
   clubContact: string;
   clubDescription: string;
@@ -34,25 +32,17 @@ const consultingCompanyEmployerProfileSchema = new Schema<TConsultingCompanyEmpl
     type: String,
     required: true,
   },
-  nationality: {
-    type: String,
-    required: true,
-  },
-  position: {
-    type: String,
-    required: true,
-  },
   location: {
-    type: String,
-    required: true,
-  },
-  level: {
     type: String,
     required: true,
   },
   website: {
     type: String,
     required: true,
+  },
+  socialMedia: {
+    type: String,
+    required: false,
   },
   phoneNumber: {
     type: String,

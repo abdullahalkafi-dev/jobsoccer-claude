@@ -14,7 +14,6 @@ export type TCandidateEducation = {
   endMonth?: TMonth;
   endYear?: number;
   grade?: string; // Optional as grading systems vary
-  description?: string;
   createdAt?: Date;
   updatedAt?: Date;
 };

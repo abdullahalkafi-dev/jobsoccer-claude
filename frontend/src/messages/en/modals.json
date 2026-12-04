@@ -26,8 +26,6 @@
     "currentlyStudying": "I'm currently studying here",
     "grade": "Grade (Optional)",
     "gradePh": "Ex: 3.85 CGPA",
-    "description": "Description (Optional)",
-    "descriptionPh": "Describe your education experience...",
     "added": "Education added successfully!",
     "addFailed": "Failed to add education. Please try again.",
     "updated": "Education updated successfully!",
@@ -47,14 +45,12 @@
     "jobLocation": "Job location",
     "jobLocationPh": "Ex: London",
     "currentlyWorking": "I'm currently working in this role",
-    "description": "Description",
-    "descriptionPh": "Write a description of your experience...",
-    "descriptionEditPh": "List your major duties and successes, highlighting specific projects",
     "idMissing": "Experience ID is missing",
     "added": "Experience added successfully!",
     "addFailed": "Failed to add experience. Please try again.",
     "updated": "Experience updated successfully!",
-    "updateFailed": "Failed to update experience. Please try again."
+    "updateFailed": "Failed to update experience. Please try again.",
+    "noContract": "No Contract"
   },
   "certificate": {
     "issueDate": "Issue date",
@@ -129,7 +125,7 @@
     "country": "Country",
     "selectCountry": "Select country",
     "phoneNumber": "Phone Number",
-    "phonePh": "Ex. +1234567890",
+    "phonePh": "Ex. 234 567 8900",
     "website": "Website",
     "websitePh": "https://www.example.com",
     "socialMedia": "Social Media (optional)",
@@ -150,7 +146,15 @@
     "clubDescriptionPh": "Tell us about your club...",
     "saveChanges": "Save Changes",
     "updated": "Profile updated successfully",
-    "updateFailed": "Failed to update profile"
+    "updateFailed": "Failed to update profile",
+    "highSchoolName": "High School Name",
+    "highSchoolNamePh": "Ex. Lincoln High School",
+    "collegeName": "College/University Name",
+    "collegeNamePh": "Ex. University of Miami",
+    "companyName": "Company Name",
+    "companyNamePh": "Ex. Elite Sports Group",
+    "fifaLicenseNumber": "FIFA License Number",
+    "fifaLicenseNumberPh": "Enter FIFA license number"
   },
   "profile": {
     "title": "Edit Profile Information",
@@ -215,6 +219,8 @@
     "categoryIfApplicable": "Category (if applicable)",
     "saveChanges": "Save Changes",
     "updated": "Profile updated successfully",
-    "updateFailed": "Failed to update profile"
+    "updateFailed": "Failed to update profile",
+    "level": "Level",
+    "selectLevel": "Select level"
   }
 }

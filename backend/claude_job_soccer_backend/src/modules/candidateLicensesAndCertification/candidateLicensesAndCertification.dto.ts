@@ -10,7 +10,6 @@ export const addLicenseAndCertificationSchema = z.object({
     endYear: z.number().min(1900).max(new Date().getFullYear() + 10).optional(),
     credentialId: z.string().optional(),
     credentialUrl: z.url().optional().or(z.literal("")),
-    description: z.string().optional(),
   }),
 });
 
@@ -37,7 +36,6 @@ export const updateLicenseAndCertificationSchema = z.object({
       .optional(),
     credentialId: z.string().optional(),
     credentialUrl: z.string().url("Invalid URL format").optional().or(z.literal("")),
-    description: z.string().optional(),
   }),
 });
 

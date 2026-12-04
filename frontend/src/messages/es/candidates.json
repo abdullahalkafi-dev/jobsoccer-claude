@@ -76,7 +76,9 @@
     "collegeUniversity": "Universidad",
     "diploma": "Titulación",
     "profileQuality": "Calidad del perfil",
-    "followers": "Seguidores"
+    "followers": "Seguidores",
+    "level": "Nivel",
+    "category": "Categoría"
   },
   "accessModal": {
     "title": "Solicitud de acceso",

@@ -14,7 +14,6 @@ export type TCandidateLicenseAndCertification = {
   endYear?: number;
   credentialId?: string;
   credentialUrl?: string;
-  description?: string;
   createdAt?: Date;
   updatedAt?: Date;
 };

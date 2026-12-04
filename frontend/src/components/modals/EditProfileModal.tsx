@@ -39,10 +39,9 @@ import {
   officeStaffPositionOptions,
   fieldStaffPositionOptions,
   amaturePlayerNationalTeamCategoryOptions,
-  staffCategoryOptions,
-  schoolPlayerCategoryOptions,
   professionalPlayerNationalTeamCategoryOptions,
 } from "@/constants/selectOptions";
+import { candidateCategoryOptions, candidateHasField, candidateLevelOptions } from "@/utils/playerRole";
 
 const formSchema = z.object({
   dateOfBirth: z.string().optional(),
@@ -72,6 +71,7 @@ const formSchema = z.object({
   diploma: z.string().optional(),
   gpa: z.string().optional(),
   satOrAct: z.string().optional(),
+  level: z.string().optional(),
   category: z.string().optional(),
   languages: z.string().optional(),
 });
@@ -88,6 +88,47 @@ interface PersonalInformationModalProps {
   userRole?: string;
   userType?: string;
 }
+
+type TInitialData = PersonalInformationModalProps["initialData"];
+
+/** The saved values the form starts with. Fields the role does not have, and choices no longer offered, start empty. */
+const toFormValues = (data: TInitialData | undefined, role: string): PersonalInformationFormData => {
+  const text = (key: keyof PersonalInformationFormData): string =>
+    candidateHasField(role, key) ? ((data as Record<string, unknown> | undefined)?.[key] as string) || "" : "";
+  const choice = (key: "level" | "category", options: readonly string[]): string => (options.includes(text(key)) ? text(key) : "");
+  return {
+    dateOfBirth: data?.dateOfBirth ? new Date(data.dateOfBirth).toISOString().split("T")[0] : "",
+    placeOfBirth: text("placeOfBirth"),
+    nationality: text("nationality"),
+    phoneNumber: text("phoneNumber"),
+    gender: text("gender"),
+    position: text("position"),
+    heightSize: data?.height?.size || undefined,
+    heightUnit: data?.height?.unit || "ft",
+    weightSize: data?.weight?.size || undefined,
+    weightUnit: data?.weight?.unit || "kg",
+    currentClub: text("currentClub"),
+    availability: text("availability"),
+    foot: text("foot"),
+    league: text("league"),
+    country: text("country"),
+    agent: text("agent"),
+    socialMedia: text("socialMedia"),
+    contractExpires: text("contractExpires"),
+    division: text("division"),
+    nationalTeamCategory: toList(data?.nationalTeamCategory),
+    nationalTeamGames: text("nationalTeamGames"),
+    teamsJoined: text("teamsJoined"),
+    schoolName: text("schoolName"),
+    collegeOrUniversity: text("collegeOrUniversity"),
+    diploma: text("diploma"),
+    gpa: text("gpa"),
+    satOrAct: text("satOrAct"),
+    level: choice("level", candidateLevelOptions(role)),
+    category: choice("category", candidateCategoryOptions(role)),
+    languages: text("languages"),
+  };
+};
 
 export default function EditProfileModal({
   isOpen,
@@ -108,80 +149,16 @@ export default function EditProfileModal({
     formState: { errors },
   } = useForm<PersonalInformationFormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      dateOfBirth: initialData?.dateOfBirth
-        ? new Date(initialData.dateOfBirth).toISOString().split("T")[0]
-        : "",
-      placeOfBirth: initialData?.placeOfBirth || "",
-      nationality: initialData?.nationality || "",
-      phoneNumber: initialData?.phoneNumber || "",
-      gender: initialData?.gender || "",
-      position: initialData?.position || "",
-      heightSize: initialData?.height?.size || undefined,
-      heightUnit: initialData?.height?.unit || "ft",
-      weightSize: initialData?.weight?.size || undefined,
-      weightUnit: initialData?.weight?.unit || "kg",
-      currentClub: initialData?.currentClub || "",
-      availability: initialData?.availability || "",
-      foot: initialData?.foot || "",
-      league: initialData?.league || "",
-      country: initialData?.country || "",
-      agent: initialData?.agent || "",
-      socialMedia: initialData?.socialMedia || "",
-      contractExpires: initialData?.contractExpires || "",
-      division: initialData?.division || "",
-      nationalTeamCategory: toList(initialData?.nationalTeamCategory),
-      nationalTeamGames: initialData?.nationalTeamGames || "",
-      teamsJoined: initialData?.teamsJoined || "",
-      schoolName: initialData?.schoolName || "",
-      collegeOrUniversity: initialData?.collegeOrUniversity || "",
-      diploma: initialData?.diploma || "",
-      gpa: initialData?.gpa || "",
-      satOrAct: initialData?.satOrAct || "",
-      category: initialData?.category || "",
-      languages: initialData?.languages || "",
-    },
+    defaultValues: toFormValues(initialData, userRole),
     mode: "onChange",
   });
 
   // Reset form when initialData changes
   useEffect(() => {
     if (isOpen && initialData) {
-      reset({
-        dateOfBirth: initialData?.dateOfBirth
-          ? new Date(initialData.dateOfBirth).toISOString().split("T")[0]
-          : "",
-        placeOfBirth: initialData?.placeOfBirth || "",
-        nationality: initialData?.nationality || "",
-        phoneNumber: initialData?.phoneNumber || "",
-        gender: initialData?.gender || "",
-        position: initialData?.position || "",
-        heightSize: initialData?.height?.size || undefined,
-        heightUnit: initialData?.height?.unit || "ft",
-        weightSize: initialData?.weight?.size || undefined,
-        weightUnit: initialData?.weight?.unit || "kg",
-        currentClub: initialData?.currentClub || "",
-        availability: initialData?.availability || "",
-        foot: initialData?.foot || "",
-        league: initialData?.league || "",
-        country: initialData?.country || "",
-        agent: initialData?.agent || "",
-        socialMedia: initialData?.socialMedia || "",
-        contractExpires: initialData?.contractExpires || "",
-        division: initialData?.division || "",
-        nationalTeamCategory: toList(initialData?.nationalTeamCategory),
-        nationalTeamGames: initialData?.nationalTeamGames || "",
-        teamsJoined: initialData?.teamsJoined || "",
-        schoolName: initialData?.schoolName || "",
-        collegeOrUniversity: initialData?.collegeOrUniversity || "",
-        diploma: initialData?.diploma || "",
-        gpa: initialData?.gpa || "",
-        satOrAct: initialData?.satOrAct || "",
-        category: initialData?.category || "",
-        languages: initialData?.languages || "",
-      });
+      reset(toFormValues(initialData, userRole));
     }
-  }, [isOpen, initialData, reset]);
+  }, [isOpen, initialData, userRole, reset]);
 
   const onSubmit = async (data: PersonalInformationFormData) => {
     try {
@@ -482,8 +459,8 @@ export default function EditProfileModal({
                   />
                 </FormField>
 
-                {/* Availability: not asked from school players (client, round 5) */}
-                {!(isHighSchool || isCollegeUniversity) && (
+                {/* Availability */}
+                {candidateHasField(userRole, "availability") && (
                   <FormField
                     label={t("profile.availableFrom")}
                     error={errors.availability?.message}
@@ -519,14 +496,35 @@ export default function EditProfileModal({
                   </FormField>
                 )}
 
-                {/* League - Only for players and field staff */}
-                {(isPlayer || isOnFieldStaff) && (
+                {/* League */}
+                {candidateHasField(userRole, "league") && (
                   <FormField label={t("profile.league")} error={errors.league?.message}>
                     <Input
                       {...register("league")}
                       placeholder={t("profile.leaguePh")}
                       className="bg-gray-50 border-0"
                     />
+                  </FormField>
+                )}
+
+                {/* Level */}
+                {candidateHasField(userRole, "level") && (
+                  <FormField label={t("profile.level")} error={errors.level?.message}>
+                    <Select
+                      value={watch("level")}
+                      onValueChange={(value) => setValue("level", value, { shouldValidate: true, shouldDirty: true })}
+                    >
+                      <SelectTrigger className="bg-gray-50 border-0 w-full">
+                        <SelectValue placeholder={t("profile.selectLevel")} />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {candidateLevelOptions(userRole).map((item) => (
+                          <SelectItem key={item} value={item}>
+                            {label("division", item)}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </FormField>
                 )}
 
@@ -707,7 +705,18 @@ export default function EditProfileModal({
                       </FormField>
                     )}
 
-                    {/* GPA: College only. SAT/ACT: removed for both school roles (client, round 5) */}
+                    {/* SAT / ACT */}
+                    {candidateHasField(userRole, "satOrAct") && (
+                      <FormField label={t("profile.satOrAct")} error={errors.satOrAct?.message}>
+                        <Input
+                          {...register("satOrAct")}
+                          placeholder={t("profile.satOrActPh")}
+                          className="bg-gray-50 border-0"
+                        />
+                      </FormField>
+                    )}
+
+                    {/* GPA */}
                     {isCollegeUniversity && (
                       <FormField label={t("profile.gpa")} error={errors.gpa?.message}>
                         <Input
@@ -717,27 +726,6 @@ export default function EditProfileModal({
                         />
                       </FormField>
                     )}
-
-                    <FormField
-                      label={t("profile.category")}
-                      error={errors.category?.message}
-                    >
-                      <Select
-                        defaultValue={initialData?.category}
-                        onValueChange={(value) => setValue("category", value, { shouldValidate: true, shouldDirty: true })}
-                      >
-                        <SelectTrigger className="bg-gray-50 border-0 w-full">
-                          <SelectValue placeholder={t("profile.selectCategory")} />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {schoolPlayerCategoryOptions.map((item) => (
-                            <SelectItem key={item} value={item}>
-                              {label("category", item)}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </FormField>
                   </>
                 )}
 
@@ -755,18 +743,18 @@ export default function EditProfileModal({
                   </FormField>
                 )}
 
-                {/* Field Staff category */}
-                {isOnFieldStaff && (
-                  <FormField label={t("profile.categoryIfApplicable")} error={errors.category?.message}>
+                {/* Category */}
+                {candidateHasField(userRole, "category") && (
+                  <FormField label={isOnFieldStaff ? t("profile.categoryIfApplicable") : t("profile.category")} error={errors.category?.message}>
                     <Select
-                      defaultValue={initialData?.category}
+                      value={watch("category")}
                       onValueChange={(value) => setValue("category", value, { shouldValidate: true, shouldDirty: true })}
                     >
                       <SelectTrigger className="bg-gray-50 border-0 w-full">
                         <SelectValue placeholder={t("profile.selectCategory")} />
                       </SelectTrigger>
                       <SelectContent>
-                        {staffCategoryOptions.map((item) => (
+                        {candidateCategoryOptions(userRole).map((item) => (
                           <SelectItem key={item} value={item}>
                             {label("category", item)}
                           </SelectItem>

@@ -31,6 +31,7 @@ export interface Profile {
   agent: string;
   socialMedia?: string;
   satOrAct: string;
+  level?: string;
   availability: string;
   weight: Weight;
   collegeOrUniversity: string;
@@ -76,7 +77,11 @@ export interface IEmployer {
   userType: "employer";
   profile: {
     _id: string;
-    highSchoolName: string;
+    highSchoolName?: string;
+    collegeOrUniversityName?: string;
+    companyName?: string;
+    socialMedia?: string;
+    nationality?: string;
     country: string;
     address: string;
     founded: string;

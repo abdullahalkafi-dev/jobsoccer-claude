@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
+import { employerHasField, employerName, employerNameField } from "@/utils/employerRole";
 import { useOptionLabel } from "@/i18n/options";
 import { useFormats } from "@/i18n/format";
 import {
@@ -265,14 +266,14 @@ export default function EmployerProfilePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-            {/* Club Name */}
-            {currentUser?.profile?.clubName && (
+            {/* Name of the club, school or company */}
+            {employerName(currentUser?.role, currentUser?.profile) && (
               <div>
                 <label className="text-sm text-gray-500 mb-1 block">
-                  {t("fields.clubName")}
+                  {t(`fields.${employerNameField(currentUser.role)}`)}
                 </label>
                 <p className="text-gray-900 font-medium">
-                  {currentUser.profile.clubName}
+                  {employerName(currentUser.role, currentUser.profile)}
                 </p>
               </div>
             )}
@@ -347,8 +348,8 @@ export default function EmployerProfilePage() {
               </div>
             )}
 
-            {/* Location (not asked from professional clubs any more) */}
-            {currentUser?.role !== "Professional Club" && currentUser?.profile?.location && (
+            {/* Location */}
+            {employerHasField(currentUser?.role, "location") && currentUser?.profile?.location && (
               <div>
                 <label className="text-sm text-gray-500 mb-1 block">
                   {t("fields.location")}
@@ -372,7 +373,7 @@ export default function EmployerProfilePage() {
             )}
 
             {/* Level */}
-            {currentUser?.profile?.level && (
+            {employerHasField(currentUser?.role, "level") && currentUser?.profile?.level && (
               <div>
                 <label className="text-sm text-gray-500 mb-1 block">
                   {t("fields.level")}
@@ -400,8 +401,8 @@ export default function EmployerProfilePage() {
               );
             })()}
 
-            {/* Nationality (not asked from professional clubs, academies and amateur clubs any more) */}
-            {!["Professional Club", "Academy", "Amateur Club"].includes(currentUser?.role ?? "") && currentUser?.profile?.nationality && (
+            {/* Nationality */}
+            {employerHasField(currentUser?.role, "nationality") && currentUser?.profile?.nationality && (
               <div>
                 <label className="text-sm text-gray-500 mb-1 block">
                   {t("fields.nationality")}

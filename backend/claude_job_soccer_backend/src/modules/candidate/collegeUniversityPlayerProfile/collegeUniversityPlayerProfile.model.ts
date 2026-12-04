@@ -33,17 +33,13 @@ export type TCollegeUniversityPlayerProfile = {
   gender: string;
   height: { size: number; unit: string };
   currentClub: string;
-  category?: string;
   position: PlayerPosition; // need update
   agent?: string;
   socialMedia?: string;
-  satOrAct?: string;
-  availability: string;
   weight: { size: number; unit: string };
   collegeOrUniversity: string;
   foot: TFoot;
-  league: string;
-  schoolName?: string;
+  level?: string;
   diploma: string;
   gpa?: string;
   country: (typeof countryList)[number];
@@ -63,7 +59,6 @@ const collegeOrUniversitySchema = new Schema<TCollegeUniversityPlayerProfile>(
       unit: { type: String, required: true, enum: ["cm", "m", "in", "ft"] },
     },
     currentClub: { type: String, required: true, trim: true },
-    category: { type: String, required: false, trim: true },
     position: {
       type: String,
       enum: Object.values(PlayerPosition),
@@ -71,11 +66,6 @@ const collegeOrUniversitySchema = new Schema<TCollegeUniversityPlayerProfile>(
     },
     agent: { type: String, required: false, trim: true },
     socialMedia: { type: String, required: false, trim: true },
-    satOrAct: { type: String, required:false, trim: true },
-    availability: {
-      type: String,
-      required: false,
-    },
     weight: {
       size: { type: Number, required: true },
       unit: { type: String, required: true, enum: ["kg", "lb"] },
@@ -86,8 +76,8 @@ const collegeOrUniversitySchema = new Schema<TCollegeUniversityPlayerProfile>(
       enum: Object.values(TFoot),
       required: true,
     },
-    league: { type: String, required: true, trim: true },
-    schoolName: { type: String, required: false, trim: true },
+    // asked at sign-up (see the DTO); optional here so older profiles can still be saved
+    level: { type: String, required: false, trim: true },
     diploma: { type: String, required: true, trim: true },
     gpa: { type: String, required: false, trim: true },
     country: {

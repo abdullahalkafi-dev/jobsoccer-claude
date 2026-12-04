@@ -9,7 +9,6 @@
   "employmentType": "El tipo de empleo es obligatorio",
   "club": "El club es obligatorio",
   "jobLocation": "La ubicación del empleo es obligatoria",
-  "description": "La descripción es obligatoria",
   "passwordMin": "La contraseña debe tener al menos {min} caracteres",
   "confirmPassword": "Confirma tu contraseña",
   "passwordsMismatch": "Las contraseñas no coinciden",

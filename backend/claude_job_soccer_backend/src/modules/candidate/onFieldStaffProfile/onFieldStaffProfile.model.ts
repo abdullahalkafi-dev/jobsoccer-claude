@@ -17,6 +17,7 @@ export type TOnFieldStaffProfile = {
   availability: string;
   gender: "Male" | "Female"|"Other";
   league: string;
+  level?: string;
   category?: string;
   country: (typeof countryList)[number];
   socialMedia?: string;
@@ -42,7 +43,9 @@ const onFieldStaffProfileSchema = new Schema<TOnFieldStaffProfile>(
     socialMedia: { type: String, required: false, trim: true },
     agent: { type: String, required: false, trim: true },
     league: { type: String, required: true, trim: true },
-     category: { type: String, required: false, trim: true },
+    // asked at sign-up (see the DTO); optional here so older profiles can still be saved
+    level: { type: String, required: false, trim: true },
+    category: { type: String, required: false, trim: true },
     position: {
       type: String,
       enum: Object.values(OnFieldStaffPosition),

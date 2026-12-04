@@ -3,8 +3,8 @@ import { z } from "zod";
 export const addExperienceSchema = z.object({
   body: z.object({
     title: z.string().min(1, "Title is required"),
-    employmentType: z.enum(["FullTime", "PartTime","Contract"], {
-      message: "Employment type must be FullTime or PartTime or Contract",
+    employmentType: z.enum(["FullTime", "PartTime", "Contract", "NoContract"], {
+      message: "Employment type must be FullTime, PartTime, Contract or NoContract",
     }),
     club: z.string().min(1, "Club name is required"),
     location: z.string().min(1, "Location is required"),
@@ -13,7 +13,6 @@ export const addExperienceSchema = z.object({
     startYear: z.number().min(1900).max(new Date().getFullYear() + 1),
     endMonth: z.string().optional(),
     endYear: z.number().min(1900).max(new Date().getFullYear() + 1).optional(),
-    description: z.string().optional(),
   }).refine(
     (data) => {
       // If currently working, endMonth and endYear should not be provided
@@ -37,8 +36,8 @@ export const updateExperienceSchema = z.object({
   }),
   body: z.object({
     title: z.string().min(1, "Title is required").optional(),
-    employmentType: z.enum(["FullTime", "PartTime","Contract"], {
-      message: "Employment type must be FullTime or PartTime or Contract",
+    employmentType: z.enum(["FullTime", "PartTime", "Contract", "NoContract"], {
+      message: "Employment type must be FullTime, PartTime, Contract or NoContract",
     }).optional(),
     club: z.string().min(1, "Club name is required").optional(),
     location: z.string().min(1, "Location is required").optional(),
@@ -55,7 +54,6 @@ export const updateExperienceSchema = z.object({
       .min(1900)
       .max(new Date().getFullYear() + 1)
       .optional(),
-    description: z.string().optional(),
   }).refine(
     (data) => {
       // If currently working is set to true, endMonth and endYear should not be provided

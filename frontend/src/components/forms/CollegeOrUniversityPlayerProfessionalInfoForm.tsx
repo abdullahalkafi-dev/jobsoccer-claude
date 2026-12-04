@@ -26,7 +26,7 @@ import {
   heightUnitOptions,
   playerPositionOptions,
   weightUnitOptions,
-  schoolPlayerCategoryOptions,
+  collegeLevelOptions,
 } from "@/constants/selectOptions";
 
 interface ICollegeOrUniversityPlayerProfessionalInfoFormProps {
@@ -278,13 +278,23 @@ export function CollegeOrUniversityPlayerProfessionalInfoForm({
               </Select>
             </FormField>
 
-            {/* League */}
-            <FormField label={t("label.league")} error={errors.league?.message}>
-              <Input
-                {...register("league")}
-                placeholder={t("placeholder.exPremierLeague")}
-                className="bg-gray-50 border-0"
-              />
+            {/* Level */}
+            <FormField label={t("label.level")} error={errors.level?.message}>
+              <Select
+                defaultValue={initialData?.level as string | undefined}
+                onValueChange={(value) => setValue("level", value, { shouldValidate: true, shouldDirty: true })}
+              >
+                <SelectTrigger className="bg-gray-50 border-0 w-full">
+                  <SelectValue placeholder={t("placeholder.selectLevel")} />
+                </SelectTrigger>
+                <SelectContent>
+                  {collegeLevelOptions.map((item) => (
+                    <SelectItem key={item} value={item}>
+                      {label("division", item)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </FormField>
 
             {/* Agent */}
@@ -297,28 +307,6 @@ export function CollegeOrUniversityPlayerProfessionalInfoForm({
                 placeholder={t("placeholder.exSumanBarman")}
                 className="bg-gray-50 border-0"
               />
-            </FormField>
-
-            {/* Category */}
-            <FormField
-              label={t("label.categoryIfApplicable")}
-              error={errors.category?.message}
-            >
-              <Select
-                defaultValue={initialData?.category as string | undefined}
-                onValueChange={(value) => setValue("category", value, { shouldValidate: true, shouldDirty: true })}
-              >
-                <SelectTrigger className="bg-gray-50 border-0 w-full">
-                  <SelectValue placeholder={t("placeholder.selectCategory")} />
-                </SelectTrigger>
-                <SelectContent>
-                  {schoolPlayerCategoryOptions.map((item) => (
-                    <SelectItem key={item} value={item}>
-                      {label("category", item)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
             </FormField>
 
             {/* College or University Name */}

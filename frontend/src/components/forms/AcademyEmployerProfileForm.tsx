@@ -12,6 +12,8 @@ import { FormLayout } from "@/components/form/FormLayout";
 import { FormSection } from "@/components/form/FormSection";
 import { FormField } from "@/components/form/fields/FormField";
 import { Input } from "@/components/ui/input";
+import { PhoneInput } from "@/components/ui/phone-input";
+import { SocialMediaInput } from "@/components/shared/SocialMediaInput";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -24,6 +26,7 @@ import {
 import { getAcademyEmployerProfileSchema } from "@/schemas/profileValidation";
 import { TAcademyEmployerProfile } from "@/types/profile";
 import { countryList } from "@/constants/selectOptions";
+import { employerLevelOptions } from "@/utils/employerRole";
 import { z } from "zod";
 
 type AcademyEmployerProfileFormData = z.input<
@@ -185,11 +188,11 @@ export function AcademyEmployerProfileForm({
                     <SelectValue placeholder={t("placeholder.selectDivision")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Division 1">Division 1</SelectItem>
-                    <SelectItem value="Division 2">Division 2</SelectItem>
-                    <SelectItem value="Division 3">Division 3</SelectItem>
-                    <SelectItem value="Division 4">Division 4</SelectItem>
-                    <SelectItem value="Amateur">{label("division", "Amateur")}</SelectItem>
+                    {employerLevelOptions("Academy").map((level) => (
+                      <SelectItem key={level} value={level}>
+                        {label("division", level)}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </FormField>
@@ -218,13 +221,21 @@ export function AcademyEmployerProfileForm({
                 label={t("label.phoneNumber")}
                 error={errors.phoneNumber?.message}
               >
-                <div className="flex">
-                  <Input
-                    {...register("phoneNumber")}
-                    placeholder={t("placeholder.0000000000")}
-                    className="flex-1 bg-gray-50 border-0 ml-2"
-                  />
-                </div>
+                <PhoneInput
+                  value={watch("phoneNumber") ?? ""}
+                  onChange={(v) => setValue("phoneNumber", v, { shouldValidate: !!errors.phoneNumber })}
+                  placeholder={t("placeholder.0000000000")}
+                />
+              </FormField>
+            </div>
+
+            {/* Social Media */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <FormField label={t("label.socialMediaOptional")} error={errors.socialMedia?.message}>
+                <SocialMediaInput
+                  register={register("socialMedia")}
+                  value={watch("socialMedia") || ""}
+                />
               </FormField>
             </div>
 

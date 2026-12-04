@@ -34,7 +34,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import ResumeDownloadButton from "@/components/profile/ResumeDownloadButton";
 import { QualityStars } from "@/features/profileQuality/QualityStars";
-import { isSchoolPlayerRole } from "@/utils/playerRole";
+import { candidateHasField } from "@/utils/playerRole";
 
 export default function UserProfilePage() {
   const t = useTranslations("candidates.detail");
@@ -82,7 +82,6 @@ export default function UserProfilePage() {
   >(null);
 
   const user = userData?.data;
-  const isSchoolPlayer = isSchoolPlayerRole(user?.role);
 
   // Use local state if available, otherwise use API data
   const isFollowing = localIsFollowing ?? user?.isFollowing ?? false;
@@ -392,7 +391,7 @@ export default function UserProfilePage() {
                   </div>
                 )}
 
-                {user?.profile?.availability && !isSchoolPlayer && (
+                {candidateHasField(user?.role, "availability") && user?.profile?.availability && (
                   <div>
                     <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
                       {t("availableFrom")}
@@ -414,13 +413,35 @@ export default function UserProfilePage() {
                   </div>
                 )}
 
-                {user?.profile?.league && (
+                {candidateHasField(user?.role, "league") && user?.profile?.league && (
                   <div>
                     <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
                       {t("league")}
                     </label>
                     <p className="text-gray-900 font-medium text-sm sm:text-base">
                       {user.profile.league}
+                    </p>
+                  </div>
+                )}
+
+                {candidateHasField(user?.role, "level") && user?.profile?.level && (
+                  <div>
+                    <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
+                      {t("level")}
+                    </label>
+                    <p className="text-gray-900 font-medium text-sm sm:text-base">
+                      {label("division", user.profile.level)}
+                    </p>
+                  </div>
+                )}
+
+                {candidateHasField(user?.role, "category") && user?.profile?.category && (
+                  <div>
+                    <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
+                      {t("category")}
+                    </label>
+                    <p className="text-gray-900 font-medium text-sm sm:text-base">
+                      {label("category", user.profile.category)}
                     </p>
                   </div>
                 )}
@@ -458,7 +479,7 @@ export default function UserProfilePage() {
                   </div>
                 )}
 
-                {user?.profile?.schoolName && user?.role !== "College/University Player" && (
+                {candidateHasField(user?.role, "schoolName") && user?.profile?.schoolName && (
                   <div>
                     <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
                       {t("schoolName")}
@@ -469,7 +490,7 @@ export default function UserProfilePage() {
                   </div>
                 )}
 
-                {user?.profile?.collegeOrUniversity && (
+                {candidateHasField(user?.role, "collegeOrUniversity") && user?.profile?.collegeOrUniversity && (
                   <div>
                     <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
                       {t("collegeUniversity")}
@@ -480,7 +501,7 @@ export default function UserProfilePage() {
                   </div>
                 )}
 
-                {user?.profile?.diploma && (
+                {candidateHasField(user?.role, "diploma") && user?.profile?.diploma && (
                   <div>
                     <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
                       {t("diploma")}
@@ -528,6 +549,7 @@ export default function UserProfilePage() {
             <ExperienceSection
               userId={user?._id || ""}
               readOnly={!isOwnProfile}
+              candidateRole={user?.role}
             />
             <CertificateSection
               userId={user?._id || ""}

@@ -123,7 +123,7 @@ const personas: Persona[] = [
     profileExtras: {
       phoneNumber: "+447700900102",
       availability: "Available from January",
-      category: "Senior",
+      category: "Amateur Adult",
       socialMedia: "https://instagram.com/e2e_good_coach",
     },
     answers: good,
@@ -137,7 +137,7 @@ const personas: Persona[] = [
     profileExtras: {
       phoneNumber: "+447700900103",
       availability: "Available immediately",
-      category: "Senior",
+      category: "Amateur Adult",
       socialMedia: "https://instagram.com/e2e_best_coach",
       agent: "E2E Sports Agency",
     },
@@ -152,7 +152,7 @@ const personas: Persona[] = [
     profileExtras: {
       phoneNumber: "+447700900104",
       availability: "Available from January",
-      category: "Senior",
+      category: "Amateur Adult",
       socialMedia: "https://instagram.com/e2e_incomplete_coach",
     },
     answers: incomplete,
@@ -175,6 +175,7 @@ export const headCoachScenario: RoleScenario = {
     currentClub: "Northfield FC",
     country: "United Kingdom",
     league: "Northern Amateur League",
+    level: "Amateur",
     gender: "Male",
     position: "Head Coach",
     // The API validation and the form say "optional", but the database model requires it

@@ -12,7 +12,6 @@ export const getEducationFormSchema = (t: Translator) =>
     endYear: z.string().optional(),
     grade: z.string().optional(),
     isCurrentlyStudying: z.boolean(t("invalid")),
-    description: z.string().optional(),
   });
 
 export type EducationFormData = z.infer<ReturnType<typeof getEducationFormSchema>>;

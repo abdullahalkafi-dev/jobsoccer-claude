@@ -53,10 +53,6 @@ const candidateLicensesAndCertificationSchema = new Schema<TCandidateLicenseAndC
       type: String,
       required: false,
     },
-    description: {
-      type: String,
-      required: false,
-    },
   },
   { timestamps: true, versionKey: false }
 );

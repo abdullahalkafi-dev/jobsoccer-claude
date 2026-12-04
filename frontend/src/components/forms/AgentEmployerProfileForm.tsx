@@ -12,6 +12,7 @@ import { FormLayout } from "@/components/form/FormLayout";
 import { FormSection } from "@/components/form/FormSection";
 import { FormField } from "@/components/form/fields/FormField";
 import { Input } from "@/components/ui/input";
+import { PhoneInput } from "@/components/ui/phone-input";
 import {
   Select,
   SelectContent,
@@ -47,6 +48,7 @@ export function AgentEmployerProfileForm({
     register,
     handleSubmit,
     setValue,
+    watch,
     formState: { errors },
   } = useForm<TAgentEmployerProfile>({
     resolver: zodResolver(schema) as any,
@@ -128,10 +130,10 @@ export function AgentEmployerProfileForm({
                 label={t("label.phoneNumber")}
                 error={errors.phoneNumber?.message}
               >
-                <Input
-                  {...register("phoneNumber")}
+                <PhoneInput
+                  value={watch("phoneNumber") ?? ""}
+                  onChange={(v) => setValue("phoneNumber", v, { shouldValidate: !!errors.phoneNumber })}
                   placeholder={t("placeholder.0000000000")}
-                  className="bg-gray-50 border-0"
                 />
               </FormField>
             </div>

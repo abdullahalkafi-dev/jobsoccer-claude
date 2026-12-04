@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { isPlayerRole, allowsContractEmployment } from "@/utils/playerRole";
+import { isPlayerRole } from "@/utils/playerRole";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DocumentProof } from "@/features/verification/DocumentProof";
 import { Button } from "@/components/ui/button";
@@ -31,7 +31,7 @@ import EditExperienceModal from "@/components/modals/EditExperienceModal";
 interface ExperienceSectionProps {
   userId: string;
   readOnly?: boolean;
-  /** Role of the profile owner (used to hide the description for players). */
+  /** Role of the profile owner: decides the employment types and whether a reference letter can be added. */
   candidateRole?: string;
 }
 
@@ -41,7 +41,6 @@ export default function ExperienceSection({
   candidateRole,
 }: ExperienceSectionProps) {
   const isPlayer = isPlayerRole(candidateRole);
-  const allowContract = allowsContractEmployment(candidateRole);
   const t = useTranslations("profile");
   const [deleteExperience] = useDeleteExperienceMutation();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -147,8 +146,7 @@ export default function ExperienceSection({
       <AddExperienceModal
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
-        isPlayer={isPlayer}
-        allowContract={allowContract}
+        candidateRole={candidateRole}
       />
 
       {editExperienceData && (
@@ -159,8 +157,7 @@ export default function ExperienceSection({
             setEditExperienceData(null);
           }}
           experienceData={editExperienceData}
-          isPlayer={isPlayer}
-          allowContract={allowContract}
+          candidateRole={candidateRole}
         />
       )}
 
@@ -347,7 +344,6 @@ function ExperienceItem({
           )}
         </div>
 
-        <p className="mt-3 text-sm text-gray-700">{experience.description}</p>
         {/* Players need no reference letter */}
         {!isPlayer && <DocumentProof type="experience" record={experience} readOnly={readOnly} />}
       </div>

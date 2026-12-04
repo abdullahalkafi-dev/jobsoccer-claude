@@ -330,7 +330,14 @@
     "adult": "Adulto",
     "senior": "Absoluta",
     "professional": "Profesional",
-    "amateur": "Amateur"
+    "amateur": "Amateur",
+    "u8": "U8",
+    "u9": "U9",
+    "u10": "U10",
+    "u11": "U11",
+    "u12": "U12",
+    "u13": "U13",
+    "amateur_adult": "Adulto aficionado"
   },
   "foot": {
     "right": "Derecho",
@@ -346,7 +353,15 @@
     "division_2": "División 2",
     "division_3": "División 3",
     "division_4": "División 4",
-    "amateur": "Amateur"
+    "amateur": "Amateur",
+    "professional": "Profesional",
+    "varsity": "Varsity",
+    "junior_varsity": "Junior Varsity",
+    "ncaa_d1": "NCAA D1",
+    "ncaa_d2": "NCAA D2",
+    "ncaa_d3": "NCAA D3",
+    "naia": "NAIA",
+    "junior_college": "Junior College"
   },
   "jobType": {
     "fulltime": "Tiempo completo",

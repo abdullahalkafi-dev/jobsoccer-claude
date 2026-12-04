@@ -24,6 +24,7 @@ import {
   fieldStaffPositionOptions,
   genderOptions,
   staffCategoryOptions,
+  staffLevelOptions,
 } from "@/constants/selectOptions";
 
 interface IFieldStaffProfessionalInfoFormProps {
@@ -187,12 +188,31 @@ export function FieldStaffProfessionalInfoForm({
               />
             </FormField>
 
-            {/* Category (Professional or Amateur) */}
-            <FormField
-              label={t("label.categoryIfApplicable")}
-              error={errors.category?.message}
-            >
-              <Select defaultValue={initialData?.category as string | undefined} onValueChange={(value) => setValue("category", value)}>
+            {/* Level */}
+            <FormField label={t("label.level")} error={errors.level?.message}>
+              <Select
+                defaultValue={initialData?.level as string | undefined}
+                onValueChange={(value) => setValue("level", value)}
+              >
+                <SelectTrigger className="bg-gray-50 border-0 w-full">
+                  <SelectValue placeholder={t("placeholder.selectLevel")} />
+                </SelectTrigger>
+                <SelectContent>
+                  {staffLevelOptions.map((item) => (
+                    <SelectItem key={item} value={item}>
+                      {label("division", item)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </FormField>
+
+            {/* Category */}
+            <FormField label={t("label.categoryIfApplicable")} error={errors.category?.message}>
+              <Select
+                defaultValue={initialData?.category as string | undefined}
+                onValueChange={(value) => setValue("category", value)}
+              >
                 <SelectTrigger className="bg-gray-50 border-0 w-full">
                   <SelectValue placeholder={t("placeholder.selectCategory")} />
                 </SelectTrigger>

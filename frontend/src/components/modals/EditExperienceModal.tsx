@@ -26,7 +26,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { months, years } from "@/constants/profile";
@@ -38,32 +37,32 @@ import {
   getExperienceFormSchema,
   ExperienceFormData,
 } from "@/schemas/experienceValidation";
+import { employmentTypesFor } from "@/utils/playerRole";
+import { EMPLOYMENT_TYPE_LABELS } from "@/constants/employmentTypes";
 import { ExperienceData } from "@/types/experience";
 
 interface EditExperienceModalProps {
   isOpen: boolean;
   onClose: () => void;
   experienceData: ExperienceData | null;
-  /** Players do not describe their clubs. */
-  isPlayer?: boolean;
-  /** Only professional players have contracts, so only they get "Contract" (client, round 5). */
-  allowContract?: boolean;
+  /** Role of the profile owner: decides the employment types. */
+  candidateRole?: string;
 }
 
 export default function EditExperienceModal({
   isOpen,
   onClose,
   experienceData,
-  isPlayer = false,
-  allowContract = false,
+  candidateRole,
 }: EditExperienceModalProps) {
   const t = useTranslations("modals");
+  const employmentTypes = employmentTypesFor(candidateRole);
   const tv = useTranslations("validation");
   const label = useOptionLabel();
   const [updateExperience, { isLoading }] = useUpdateExperienceMutation();
 
   const form = useForm<ExperienceFormData>({
-    resolver: zodResolver(getExperienceFormSchema(tv, !isPlayer)),
+    resolver: zodResolver(getExperienceFormSchema(tv)),
     defaultValues: {
       title: "",
       employmentType: "",
@@ -74,7 +73,6 @@ export default function EditExperienceModal({
       startYear: "",
       endMonth: "",
       endYear: "",
-      description: "",
     },
   });
 
@@ -85,7 +83,8 @@ export default function EditExperienceModal({
     if (experienceData && isOpen) {
       form.reset({
         title: experienceData.title,
-        employmentType: experienceData.employmentType,
+        // a saved type the role no longer has starts empty, so the owner picks a current one
+        employmentType: employmentTypesFor(candidateRole).includes(experienceData.employmentType) ? experienceData.employmentType : "",
         club: experienceData.club,
         location: experienceData.location,
         isCurrentlyWorking: experienceData.isCurrentlyWorking,
@@ -93,10 +92,9 @@ export default function EditExperienceModal({
         startYear: String(experienceData.startYear),
         endMonth: experienceData.endMonth || "",
         endYear: experienceData.endYear ? String(experienceData.endYear) : "",
-        description: experienceData.description,
       });
     }
-  }, [experienceData, isOpen, form]);
+  }, [experienceData, isOpen, form, candidateRole]);
 
   const onSubmit = async (data: ExperienceFormData) => {
     if (!experienceData?._id && !experienceData?.id) {
@@ -114,7 +112,6 @@ export default function EditExperienceModal({
         startMonth: data.startMonth,
         startYear: parseInt(data.startYear),
         isCurrentlyWorking: data.isCurrentlyWorking,
-        ...(!isPlayer && { description: data.description }),
         ...(data.endMonth && { endMonth: data.endMonth }),
         ...(data.endYear && { endYear: parseInt(data.endYear) }),
       };
@@ -192,10 +189,11 @@ export default function EditExperienceModal({
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="FullTime">{t("experience.fullTime")}</SelectItem>
-                      <SelectItem value="PartTime">{t("experience.partTime")}</SelectItem>
-                      {/* "Contract" only for professional players (client, round 5); an old saved value is still shown */}
-                      {(allowContract || field.value === "Contract") && <SelectItem value="Contract">{t("experience.contract")}</SelectItem>}
+                      {employmentTypes.map((type) => (
+                        <SelectItem key={type} value={type}>
+                          {t(EMPLOYMENT_TYPE_LABELS[type])}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -388,29 +386,6 @@ export default function EditExperienceModal({
                   />
                 </div>
               </div>
-            )}
-
-            {/* Description (staff only) */}
-            {!isPlayer && (
-              <FormField
-                control={form.control}
-                name="description"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-sm font-medium text-gray-700">
-                      {t("experience.description")}
-                    </FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder={t("experience.descriptionEditPh")}
-                        className="mt-1 min-h-[100px] resize-none"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
             )}
 
             {/* Action Buttons */}

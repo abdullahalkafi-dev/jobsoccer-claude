@@ -10,5 +10,4 @@ export interface ExperienceData {
   startYear: string | number;
   endMonth?: string;
   endYear?: string | number;
-  description: string;
 }

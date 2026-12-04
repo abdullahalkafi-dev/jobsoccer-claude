@@ -12,6 +12,7 @@ import { FormLayout } from "@/components/form/FormLayout";
 import { FormSection } from "@/components/form/FormSection";
 import { FormField } from "@/components/form/fields/FormField";
 import { Input } from "@/components/ui/input";
+import { PhoneInput } from "@/components/ui/phone-input";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -24,6 +25,7 @@ import {
 import { getProfessionalClubEmployerProfileSchema } from "@/schemas/profileValidation";
 import { TProfessionalClubEmployerProfile } from "@/types/profile";
 import { countryList } from "@/constants/selectOptions";
+import { employerLevelOptions } from "@/utils/employerRole";
 import { z } from "zod";
 
 type ProfessionalClubEmployerProfileFormData = z.input<
@@ -166,17 +168,9 @@ export function ProfessionalClubEmployerProfileForm({
               <FormField label={t("label.level")} error={errors.level?.message}>
                 <Select
                   onValueChange={(value) =>
-                    setValue(
-                      "level",
-                      value as
-                        | "Division 1"
-                        | "Division 2"
-                        | "Division 3"
-                        | "Division 4",
-                      {
-                        shouldValidate: true,
-                      }
-                    )
+                    setValue("level", value as ProfessionalClubEmployerProfileFormData["level"], {
+                      shouldValidate: true,
+                    })
                   }
                   defaultValue={initialData?.level}
                 >
@@ -184,10 +178,11 @@ export function ProfessionalClubEmployerProfileForm({
                     <SelectValue placeholder={t("placeholder.selectDivision")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Division 1">Division 1</SelectItem>
-                    <SelectItem value="Division 2">Division 2</SelectItem>
-                    <SelectItem value="Division 3">Division 3</SelectItem>
-                    <SelectItem value="Division 4">Division 4</SelectItem>
+                    {employerLevelOptions("Professional Club").map((level) => (
+                      <SelectItem key={level} value={level}>
+                        {label("division", level)}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </FormField>
@@ -229,10 +224,10 @@ export function ProfessionalClubEmployerProfileForm({
                 label={t("label.phoneNumber")}
                 error={errors.phoneNumber?.message}
               >
-                <Input
-                  {...register("phoneNumber")}
+                <PhoneInput
+                  value={watch("phoneNumber") ?? ""}
+                  onChange={(v) => setValue("phoneNumber", v, { shouldValidate: !!errors.phoneNumber })}
                   placeholder={t("placeholder.0000000000")}
-                  className="bg-gray-50 border-0"
                 />
               </FormField>
 

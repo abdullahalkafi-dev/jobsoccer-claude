@@ -31,7 +31,7 @@ import EditEducationModal from "@/components/modals/EditEducationModal";
 interface EducationSectionProps {
   userId: string;
   readOnly?: boolean;
-  /** Role of the profile owner (players get a Diploma and no description). */
+  /** Role of the profile owner (players get a Diploma). */
   candidateRole?: string;
 }
 
@@ -349,9 +349,6 @@ function EducationItem({
           )}
         </div>
 
-        {education.description && (
-          <p className="mt-3 text-sm text-gray-700">{education.description}</p>
-        )}
         <DocumentProof type="education" record={education} readOnly={readOnly} />
       </div>
     </div>

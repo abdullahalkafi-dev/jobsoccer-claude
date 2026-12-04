@@ -9,7 +9,6 @@ export interface EducationData {
   endYear?: number;
   grade?: string;
   isCurrentlyStudying?: boolean;
-  description?: string;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -24,5 +23,4 @@ export interface CreateEducationRequest {
   endYear?: number;
   grade?: string;
   isCurrentlyStudying?: boolean;
-  description?: string;
 }

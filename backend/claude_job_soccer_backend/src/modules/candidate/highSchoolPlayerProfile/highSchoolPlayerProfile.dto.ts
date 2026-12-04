@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { HIGH_SCHOOL_LEVELS } from "../../../shared/constant/level.constant";
 
 const createHighSchoolPlayerProfileDto = z.object({
     dateOfBirth: z
@@ -37,16 +38,14 @@ const createHighSchoolPlayerProfileDto = z.object({
     ]),
     agent: z.string().trim().min(1, "Agent is required").optional(),
     satOrAct: z.string().trim().min(1, "SAT or ACT is required").optional(),
-    availability: z.string().trim().max(200).optional(),
     weight: z.object({
         size: z.number().positive("Weight must be positive"),
         unit: z.enum(["kg", "lb"]),
     }),
     socialMedia: z.string().trim().min(1, "Social media is required").optional(),
     foot: z.enum(["Right", "Left", "Both"]),
-    league: z.string().trim().min(1, "League is required"),
+    level: z.enum(HIGH_SCHOOL_LEVELS, { error: "Level is required" }),
     schoolName: z.string().trim().min(1, "School name is required"),
-    gpa: z.string().trim().min(1, "GPA is required").optional(),
     country: z.string().min(1, "Country is required"),
 });
 

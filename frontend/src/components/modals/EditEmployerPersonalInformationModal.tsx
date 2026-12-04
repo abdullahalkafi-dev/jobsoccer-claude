@@ -29,9 +29,15 @@ import { FormSection } from "@/components/form/FormSection";
 import { FormField } from "@/components/form/fields/FormField";
 import { countryList } from "@/constants/selectOptions";
 import { SocialMediaInput } from "@/components/shared/SocialMediaInput";
+import { PhoneInput } from "@/components/ui/phone-input";
+import { employerHasField, employerLevelOptions, employerNameField, type TEmployerField } from "@/utils/employerRole";
 
 const formSchema = z.object({
   clubName: z.string().optional(),
+  highSchoolName: z.string().optional(),
+  collegeOrUniversityName: z.string().optional(),
+  companyName: z.string().optional(),
+  fifaLicenseNumber: z.string().optional(),
   country: z.string().optional(),
   phoneNumber: z.string().optional(),
   website: z.string().optional(),
@@ -47,11 +53,28 @@ const formSchema = z.object({
 
 export type EmployerProfileFormData = z.infer<typeof formSchema>;
 
+const NAME_LABELS = {
+  clubName: ["employer.clubName", "employer.clubNamePh"],
+  highSchoolName: ["employer.highSchoolName", "employer.highSchoolNamePh"],
+  collegeOrUniversityName: ["employer.collegeName", "employer.collegeNamePh"],
+  companyName: ["employer.companyName", "employer.companyNamePh"],
+} as const;
+
+/** The saved values of the fields the form shows. A level that is no longer offered to the role starts empty. */
+const toFormValues = (data: Partial<EmployerProfileFormData> | undefined, role?: string): EmployerProfileFormData => {
+  const values = Object.fromEntries(
+    (Object.keys(formSchema.shape) as TEmployerField[]).map((key) => [key, (employerHasField(role, key) && data?.[key]) || ""]),
+  ) as EmployerProfileFormData;
+  if (values.founded) values.founded = new Date(values.founded).toISOString().split("T")[0];
+  if (values.level && !employerLevelOptions(role).includes(values.level)) values.level = "";
+  return values;
+};
+
 interface EditEmployerPersonalInformationModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialData: Partial<EmployerProfileFormData>;
-  /** Professional clubs are not asked for a location or a nationality; Academies and Amateur clubs not for a nationality. */
+  /** Employer role: decides which fields are shown (see utils/employerRole). */
   role?: string;
 }
 
@@ -61,8 +84,8 @@ export default function EditEmployerPersonalInformationModal({
   initialData,
   role,
 }: EditEmployerPersonalInformationModalProps) {
-  const isClub = role === "Professional Club";
-  const hasNoNationality = role === "Professional Club" || role === "Academy" || role === "Amateur Club";
+  const has = (field: TEmployerField) => employerHasField(role, field);
+  const nameField = employerNameField(role);
   const isAcademy = role === "Academy";
   const isAmateurClub = role === "Amateur Club";
   const t = useTranslations("modals");
@@ -78,46 +101,16 @@ export default function EditEmployerPersonalInformationModal({
     formState: { errors },
   } = useForm<EmployerProfileFormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      clubName: initialData?.clubName || "",
-      country: initialData?.country || "",
-      phoneNumber: initialData?.phoneNumber || "",
-      website: initialData?.website || "",
-      address: initialData?.address || "",
-      location: initialData?.location || "",
-      founded: initialData?.founded
-        ? new Date(initialData.founded).toISOString().split("T")[0]
-        : "",
-      level: initialData?.level || "",
-      nationality: initialData?.nationality || "",
-      socialMedia: initialData?.socialMedia || "",
-      clubContact: initialData?.clubContact || "",
-      clubDescription: initialData?.clubDescription || "",
-    },
+    defaultValues: toFormValues(initialData, role),
     mode: "onChange",
   });
 
   // Reset form when initialData changes
   useEffect(() => {
     if (isOpen && initialData) {
-      reset({
-        clubName: initialData?.clubName || "",
-        country: initialData?.country || "",
-        phoneNumber: initialData?.phoneNumber || "",
-        website: initialData?.website || "",
-        address: initialData?.address || "",
-        location: initialData?.location || "",
-        founded: initialData?.founded
-          ? new Date(initialData.founded).toISOString().split("T")[0]
-          : "",
-        level: initialData?.level || "",
-        nationality: initialData?.nationality || "",
-        socialMedia: initialData?.socialMedia || "",
-        clubContact: initialData?.clubContact || "",
-        clubDescription: initialData?.clubDescription || "",
-      });
+      reset(toFormValues(initialData, role));
     }
-  }, [isOpen, initialData, reset]);
+  }, [isOpen, initialData, role, reset]);
 
   const onSubmit = async (data: EmployerProfileFormData) => {
     try {
@@ -157,11 +150,11 @@ export default function EditEmployerPersonalInformationModal({
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             <FormSection title={t("employer.clubInformation")}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* Club Name */}
-                <FormField label={t("employer.clubName")} error={errors.clubName?.message}>
+                {/* Name of the club, school or company */}
+                <FormField label={t(NAME_LABELS[nameField][0])} error={errors[nameField]?.message}>
                   <Input
-                    {...register("clubName")}
-                    placeholder={t("employer.clubNamePh")}
+                    {...register(nameField)}
+                    placeholder={t(NAME_LABELS[nameField][1])}
                     className="bg-gray-50 border-0"
                   />
                 </FormField>
@@ -188,14 +181,11 @@ export default function EditEmployerPersonalInformationModal({
                 </FormField>
 
                 {/* Phone Number */}
-                <FormField
-                  label={t("employer.phoneNumber")}
-                  error={errors.phoneNumber?.message}
-                >
-                  <Input
-                    {...register("phoneNumber")}
+                <FormField label={t("employer.phoneNumber")} error={errors.phoneNumber?.message}>
+                  <PhoneInput
+                    value={watch("phoneNumber") ?? ""}
+                    onChange={(v) => setValue("phoneNumber", v, { shouldValidate: true })}
                     placeholder={t("employer.phonePh")}
-                    className="bg-gray-50 border-0"
                   />
                 </FormField>
 
@@ -210,16 +200,16 @@ export default function EditEmployerPersonalInformationModal({
                 </FormField>
 
                 {/* Address */}
-                <FormField label={t("employer.address")} error={errors.address?.message}>
+                {has("address") && <FormField label={t("employer.address")} error={errors.address?.message}>
                   <Input
                     {...register("address")}
                     placeholder={t("employer.addressPh")}
                     className="bg-gray-50 border-0"
                   />
-                </FormField>
+                </FormField>}
 
-                {/* Location (not asked from professional clubs) */}
-                {!isClub && <FormField label={isAmateurClub ? t("employer.locationTown") : t("employer.location")} error={errors.location?.message}>
+                {/* Location */}
+                {has("location") && <FormField label={isAmateurClub ? t("employer.locationTown") : t("employer.location")} error={errors.location?.message}>
                   <Input
                     {...register("location")}
                     placeholder={t("employer.locationPh")}
@@ -228,17 +218,17 @@ export default function EditEmployerPersonalInformationModal({
                 </FormField>}
 
                 {/* Founded */}
-                <FormField label={t("employer.founded")} error={errors.founded?.message}>
+                {has("founded") && <FormField label={t("employer.founded")} error={errors.founded?.message}>
                   <DatePicker
                     value={watch("founded")}
                     onChange={(v) => setValue("founded", v, { shouldValidate: true })}
                     aria-invalid={!!errors.founded}
                     className="bg-gray-50 border-0 hover:bg-gray-50"
                   />
-                </FormField>
+                </FormField>}
 
                 {/* Level */}
-                <FormField label={t("employer.level")} error={errors.level?.message}>
+                {has("level") && <FormField label={t("employer.level")} error={errors.level?.message}>
                   <Select
                     value={watch("level")}
                     onValueChange={(value) =>
@@ -249,14 +239,14 @@ export default function EditEmployerPersonalInformationModal({
                       <SelectValue placeholder={t("employer.selectLevel")} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Division 1">{label("division", "Division 1")}</SelectItem>
-                      <SelectItem value="Division 2">{label("division", "Division 2")}</SelectItem>
-                      <SelectItem value="Division 3">{label("division", "Division 3")}</SelectItem>
-                      <SelectItem value="Division 4">{label("division", "Division 4")}</SelectItem>
-                      {isAcademy && <SelectItem value="Amateur">{label("division", "Amateur")}</SelectItem>}
+                      {employerLevelOptions(role).map((level) => (
+                        <SelectItem key={level} value={level}>
+                          {label("division", level)}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
-                </FormField>
+                </FormField>}
 
                 {/* Social media */}
                 <FormField label={t("employer.socialMedia")} error={errors.socialMedia?.message}>
@@ -267,8 +257,8 @@ export default function EditEmployerPersonalInformationModal({
                   />
                 </FormField>
 
-                {/* Nationality (not asked from professional clubs) */}
-                {!hasNoNationality && <FormField
+                {/* Nationality */}
+                {has("nationality") && <FormField
                   label={t("employer.nationality")}
                   error={errors.nationality?.message}
                 >
@@ -279,8 +269,20 @@ export default function EditEmployerPersonalInformationModal({
                   />
                 </FormField>}
 
+                {/* FIFA license (agents) */}
+                {has("fifaLicenseNumber") && <FormField
+                  label={t("employer.fifaLicenseNumber")}
+                  error={errors.fifaLicenseNumber?.message}
+                >
+                  <Input
+                    {...register("fifaLicenseNumber")}
+                    placeholder={t("employer.fifaLicenseNumberPh")}
+                    className="bg-gray-50 border-0"
+                  />
+                </FormField>}
+
                 {/* Club Contact */}
-                <FormField
+                {has("clubContact") && <FormField
                   label={t("employer.clubContact")}
                   error={errors.clubContact?.message}
                 >
@@ -289,11 +291,11 @@ export default function EditEmployerPersonalInformationModal({
                     placeholder={isAcademy ? t("employer.clubContactPhNamePosition") : t("employer.clubContactPh")}
                     className="bg-gray-50 border-0"
                   />
-                </FormField>
+                </FormField>}
               </div>
 
               {/* Club Description - Full Width */}
-              <div className="mt-4">
+              {has("clubDescription") && <div className="mt-4">
                 <FormField
                   label={t("employer.clubDescription")}
                   error={errors.clubDescription?.message}
@@ -305,7 +307,7 @@ export default function EditEmployerPersonalInformationModal({
                     rows={5}
                   />
                 </FormField>
-              </div>
+              </div>}
             </FormSection>
           </form>
         </div>

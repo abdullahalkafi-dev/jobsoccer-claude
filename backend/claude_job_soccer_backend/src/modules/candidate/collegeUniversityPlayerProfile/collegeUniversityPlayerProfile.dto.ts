@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { COLLEGE_LEVELS } from "../../../shared/constant/level.constant";
 
 const createCollegeUniversityPlayerProfileDto = z.object({
     dateOfBirth: z
@@ -23,7 +24,6 @@ const createCollegeUniversityPlayerProfileDto = z.object({
         unit: z.enum(["cm", "m", "in", "ft"]),
     }),
     currentClub: z.string().trim().min(1, "Current club is required"),
-    category: z.string().trim().min(1, "Category is required").optional(),
     position: z.enum([
         "GK",
         "Central back",
@@ -37,17 +37,13 @@ const createCollegeUniversityPlayerProfileDto = z.object({
     ]),
     agent: z.string().trim().min(1, "Agent is required").optional(),
     socialMedia: z.string().trim().min(1, "Social media is required").optional(),
-    satOrAct: z.string().trim().min(1, "SAT or ACT is required").optional(),
-    availability: z.string().trim().max(200).optional(),
     weight: z.object({
         size: z.number().positive("Weight must be positive"),
         unit: z.enum(["kg", "lb"]),
     }),
     collegeOrUniversity: z.string().trim().min(1, "College or university is required"),
     foot: z.enum(["Right", "Left", "Both"]),
-    league: z.string().trim().min(1, "League is required"),
-    // College players give the college name only; the school name is optional (client, round 5)
-    schoolName: z.string().trim().min(1, "School name is required").optional(),
+    level: z.enum(COLLEGE_LEVELS, { error: "Level is required" }),
     diploma: z.string().trim().min(1, "Diploma is required"),
     gpa: z.string().trim().min(1, "GPA is required").optional(),
     country: z.string().min(1, "Country is required"),

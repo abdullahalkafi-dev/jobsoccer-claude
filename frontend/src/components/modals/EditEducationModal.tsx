@@ -26,7 +26,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { months, years } from "@/constants/profile";
@@ -74,7 +73,6 @@ export default function EditEducationModal({
       endYear: "",
       grade: "",
       isCurrentlyStudying: false,
-      description: "",
     },
   });
 
@@ -93,7 +91,6 @@ export default function EditEducationModal({
         endYear: educationData.endYear?.toString() || "",
         grade: educationData.grade || "",
         isCurrentlyStudying: educationData.isCurrentlyStudying || false,
-        description: educationData.description || "",
       });
     }
   }, [educationData, isOpen, form]);
@@ -110,7 +107,6 @@ export default function EditEducationModal({
         startYear: parseInt(data.startYear),
         isCurrentlyStudying: data.isCurrentlyStudying,
         ...(data.grade && { grade: data.grade }),
-        ...(data.description && { description: data.description }),
         ...(data.endMonth && { endMonth: data.endMonth }),
         ...(data.endYear && { endYear: parseInt(data.endYear) }),
       };
@@ -382,28 +378,6 @@ export default function EditEducationModal({
               />
             )}
 
-            {/* Description (Optional) */}
-            {!isPlayer && (
-              <FormField
-                control={form.control}
-                name="description"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-sm font-medium text-gray-700">
-                      {t("education.description")}
-                    </FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder={t("education.descriptionPh")}
-                        className="mt-1 min-h-[100px] resize-none"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            )}
 
             {/* Action Buttons */}
             <div className="flex justify-end space-x-3 pt-4">

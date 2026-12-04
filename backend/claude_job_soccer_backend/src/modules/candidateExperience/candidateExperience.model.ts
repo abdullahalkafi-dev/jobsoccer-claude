@@ -27,7 +27,7 @@ const candidateExperienceSchema = new Schema<TCandidateExperience>(
     },
     employmentType: {
       type: String,
-      enum: ["FullTime", "PartTime", "Contract"],
+      enum: ["FullTime", "PartTime", "Contract", "NoContract"],
       required: true,
     },
     club: {
@@ -57,10 +57,6 @@ const candidateExperienceSchema = new Schema<TCandidateExperience>(
     },
     endYear: {
       type: Number,
-      required: false,
-    },
-    description: {
-      type: String,
       required: false,
     },
   },

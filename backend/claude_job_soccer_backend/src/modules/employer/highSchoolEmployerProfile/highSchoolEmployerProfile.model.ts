@@ -6,7 +6,7 @@ export type THighSchoolEmployerProfile = {
   country: (typeof countryList)[number];
   address: string;
   founded: string;
-  clubName: string;
+  socialMedia?: string;
   phoneNumber?: string;
   location: string;
   level: string;
@@ -32,11 +32,11 @@ const highSchoolEmployerProfileSchema = new Schema<THighSchoolEmployerProfile>({
     type: String,
     required: true,
   },
-  clubName: {
-    type: String,
-    required: true,
-  },
 
+  socialMedia: {
+    type: String,
+    required: false,
+  },
   phoneNumber: {
     type: String,
     required: false,

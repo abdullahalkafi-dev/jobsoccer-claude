@@ -122,7 +122,8 @@
     "yourJoinedDetails": "Ej.: 21/01/2026",
     "agentName": "Nombre del agente",
     "contractExpires": "Ej.: 30/06/2027",
-    "satActScore": "Escribe tu puntuación SAT o ACT"
+    "satActScore": "Escribe tu puntuación SAT o ACT",
+    "selectLevel": "Selecciona un nivel"
   },
   "layout": {
     "title": "Unos pocos pasos para completar tu perfil.",

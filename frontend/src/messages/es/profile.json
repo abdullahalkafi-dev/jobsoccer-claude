@@ -90,7 +90,8 @@
   "employmentTypes": {
     "FullTime": "Jornada completa",
     "PartTime": "Media jornada",
-    "Contract": "Contrato"
+    "Contract": "Contrato",
+    "NoContract": "Sin contrato"
   },
   "sidebar": {
     "menu": "Menú del perfil",
@@ -137,7 +138,10 @@
     "location": "Ubicación",
     "founded": "Fundación",
     "level": "Nivel",
-    "clubContact": "Contacto del club"
+    "clubContact": "Contacto del club",
+    "highSchoolName": "Nombre del instituto",
+    "collegeOrUniversityName": "Nombre de la universidad",
+    "companyName": "Nombre de la empresa"
   },
   "page": {
     "fallbackUser": "Usuario",

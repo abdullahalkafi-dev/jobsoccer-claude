@@ -12,6 +12,8 @@ import { FormLayout } from "@/components/form/FormLayout";
 import { FormSection } from "@/components/form/FormSection";
 import { FormField } from "@/components/form/fields/FormField";
 import { Input } from "@/components/ui/input";
+import { PhoneInput } from "@/components/ui/phone-input";
+import { SocialMediaInput } from "@/components/shared/SocialMediaInput";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -128,14 +130,26 @@ export function ConsultingCompanyEmployerProfileForm({
               />
             </FormField>
 
-            {/* Position and Location */}
+            {/* Country and Location */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <FormField label={t("label.position")} error={errors.position?.message}>
-                <Input
-                  {...register("position")}
-                  placeholder={t("placeholder.writeYourPosition")}
-                  className="bg-gray-50 border-0"
-                />
+              <FormField label={t("label.country")} error={errors.country?.message}>
+                <Select
+                  onValueChange={(value) =>
+                    setValue("country", value, { shouldValidate: true })
+                  }
+                  defaultValue={initialData?.country}
+                >
+                  <SelectTrigger className="bg-gray-50 border-0 w-full">
+                    <SelectValue placeholder={t("placeholder.selectCountry")} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {countryList.map((country) => (
+                      <SelectItem key={country} value={country}>
+                        {label("country", country)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </FormField>
 
               <FormField label={t("label.location")} error={errors.location?.message}>
@@ -147,28 +161,7 @@ export function ConsultingCompanyEmployerProfileForm({
               </FormField>
             </div>
 
-            {/* Country */}
-            <FormField label={t("label.country")} error={errors.country?.message}>
-              <Select
-                onValueChange={(value) =>
-                  setValue("country", value, { shouldValidate: true })
-                }
-                defaultValue={initialData?.country}
-              >
-                <SelectTrigger className="bg-gray-50 border-0 w-full">
-                  <SelectValue placeholder={t("placeholder.selectCountry")} />
-                </SelectTrigger>
-                <SelectContent>
-                  {countryList.map((country) => (
-                    <SelectItem key={country} value={country}>
-                      {label("country", country)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </FormField>
-
-            {/* Address and Level */}
+            {/* Address and Founded */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField label={t("label.address")} error={errors.address?.message}>
                 <Input
@@ -178,38 +171,6 @@ export function ConsultingCompanyEmployerProfileForm({
                 />
               </FormField>
 
-              <FormField label={t("label.level")} error={errors.level?.message}>
-                <Select
-                  onValueChange={(value) =>
-                    setValue(
-                      "level",
-                      value as
-                        | "Division 1"
-                        | "Division 2"
-                        | "Division 3"
-                        | "Division 4",
-                      {
-                        shouldValidate: true,
-                      }
-                    )
-                  }
-                  defaultValue={initialData?.level}
-                >
-                  <SelectTrigger className="bg-gray-50 border-0 w-full">
-                    <SelectValue placeholder={t("placeholder.selectDivision")} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Division 1">Division 1</SelectItem>
-                    <SelectItem value="Division 2">Division 2</SelectItem>
-                    <SelectItem value="Division 3">Division 3</SelectItem>
-                    <SelectItem value="Division 4">Division 4</SelectItem>
-                  </SelectContent>
-                </Select>
-              </FormField>
-            </div>
-
-            {/* Founded and Website */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField label={t("label.founded")} error={errors.founded?.message}>
                 <DatePicker
                   value={watch("founded")}
@@ -218,7 +179,10 @@ export function ConsultingCompanyEmployerProfileForm({
                   className="bg-gray-50 border-0 hover:bg-gray-50"
                 />
               </FormField>
+            </div>
 
+            {/* Website and Social Media */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField label={t("label.website")} error={errors.website?.message}>
                 <Input
                   {...register("website")}
@@ -226,29 +190,25 @@ export function ConsultingCompanyEmployerProfileForm({
                   className="bg-gray-50 border-0"
                 />
               </FormField>
-            </div>
 
-            {/* Nationality, Phone Number, and Club Contact */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <FormField
-                label={t("label.nationality")}
-                error={errors.nationality?.message}
-              >
-                <Input
-                  {...register("nationality")}
-                  placeholder={t("placeholder.enterNationality")}
-                  className="bg-gray-50 border-0"
+              <FormField label={t("label.socialMediaOptional")} error={errors.socialMedia?.message}>
+                <SocialMediaInput
+                  register={register("socialMedia")}
+                  value={watch("socialMedia") || ""}
                 />
               </FormField>
+            </div>
 
+            {/* Phone Number and Company Contact */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField
                 label={t("label.phoneNumber")}
                 error={errors.phoneNumber?.message}
               >
-                <Input
-                  {...register("phoneNumber")}
+                <PhoneInput
+                  value={watch("phoneNumber") ?? ""}
+                  onChange={(v) => setValue("phoneNumber", v, { shouldValidate: !!errors.phoneNumber })}
                   placeholder={t("placeholder.0000000000")}
-                  className="bg-gray-50 border-0"
                 />
               </FormField>
 

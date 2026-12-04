@@ -4,12 +4,9 @@ import { countryList } from "../../../shared/constant/country.constant";
 export type TProfessionalClubEmployerProfile = {
   country: (typeof countryList)[number];
   address: string;
-  /** No longer asked (client, 2026-11-26); old clubs keep what they saved. */
-  location?: string;
   level: string;
   founded: string;
   website: string;
-  nationality?: string;
   socialMedia?: string;
   phoneNumber?: string;
   clubName: string;
@@ -27,10 +24,6 @@ const professionalClubEmployerProfileSchema = new Schema<TProfessionalClubEmploy
     type: String,
     required: true,
   },
-  location: {
-    type: String,
-    required: false,
-  },
   level: {
     type: String,
     required: true,
@@ -42,10 +35,6 @@ const professionalClubEmployerProfileSchema = new Schema<TProfessionalClubEmploy
   website: {
     type: String,
     required: true,
-  },
-  nationality: {
-    type: String,
-    required: false,
   },
   socialMedia: {
     type: String,

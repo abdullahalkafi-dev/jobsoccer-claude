@@ -11,7 +11,6 @@ export interface Experience {
   endMonth?: string;
   endYear?: number;
   isCurrentlyWorking: boolean;
-  description: string;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -27,7 +26,6 @@ export interface CreateExperienceRequest {
   endYear?: number;
   isCurrentlyWorking: boolean;
   /** Not asked from players. */
-  description?: string;
 }
 
 export interface GetExperiencesResponse {

@@ -283,9 +283,22 @@ export const amaturePlayerNationalTeamCategoryOptions = [
 export type TAmaturePlayerNationalTeamCategory =
   (typeof amaturePlayerNationalTeamCategoryOptions)[number];
 
-// On-field staff category: the level of the club or organisation (client, 2026-11-20)
-export const staffCategoryOptions = ["Professional", "Amateur"] as const;
+// On-field staff level: the level of the club or organisation (client, round 6; was called "Category")
+export const staffLevelOptions = ["Professional", "Amateur"] as const;
+
+// On-field staff category: the age group they work with (client, round 6)
+export const staffCategoryOptions = [
+  "U8", "U9", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19",
+  "Amateur Adult",
+  "Professional",
+] as const;
 export type TStaffCategory = (typeof staffCategoryOptions)[number];
+
+// Level lists (clubs, schools and school players; client, rounds 5 and 6)
+export const clubLevelOptions = ["Division 1", "Division 2", "Division 3", "Division 4"] as const;
+export const academyLevelOptions = [...clubLevelOptions, "Amateur"] as const;
+export const highSchoolLevelOptions = ["Varsity", "Junior Varsity"] as const;
+export const collegeLevelOptions = ["NCAA D1", "NCAA D2", "NCAA D3", "NAIA", "Junior College"] as const;
 
 // Foot options
 export const footOptions = ["Right", "Left", "Both"] as const;

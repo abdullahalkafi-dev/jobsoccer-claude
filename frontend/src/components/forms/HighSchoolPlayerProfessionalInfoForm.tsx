@@ -27,6 +27,7 @@ import {
   playerPositionOptions,
   weightUnitOptions,
   schoolPlayerCategoryOptions,
+  highSchoolLevelOptions,
 } from "@/constants/selectOptions";
 
 interface IHighSchoolPlayerProfessionalInfoFormProps {
@@ -278,13 +279,23 @@ export function HighSchoolPlayerProfessionalInfoForm({
               </Select>
             </FormField>
 
-            {/* League */}
-            <FormField label={t("label.league")} error={errors.league?.message}>
-              <Input
-                {...register("league")}
-                placeholder={t("placeholder.exPremierLeague")}
-                className="bg-gray-50 border-0"
-              />
+            {/* Level */}
+            <FormField label={t("label.level")} error={errors.level?.message}>
+              <Select
+                defaultValue={initialData?.level as string | undefined}
+                onValueChange={(value) => setValue("level", value, { shouldValidate: true, shouldDirty: true })}
+              >
+                <SelectTrigger className="bg-gray-50 border-0 w-full">
+                  <SelectValue placeholder={t("placeholder.selectLevel")} />
+                </SelectTrigger>
+                <SelectContent>
+                  {highSchoolLevelOptions.map((item) => (
+                    <SelectItem key={item} value={item}>
+                      {label("division", item)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </FormField>
 
             {/* Agent */}
@@ -319,6 +330,15 @@ export function HighSchoolPlayerProfessionalInfoForm({
                   ))}
                 </SelectContent>
               </Select>
+            </FormField>
+
+            {/* SAT / ACT */}
+            <FormField label={t("label.satActIfApplicable")} error={errors.satOrAct?.message}>
+              <Input
+                {...register("satOrAct")}
+                placeholder={t("placeholder.satActScore")}
+                className="bg-gray-50 border-0"
+              />
             </FormField>
 
             {/* school name */}

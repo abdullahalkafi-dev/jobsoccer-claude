@@ -48,7 +48,10 @@
     "level": "Nivel",
     "nationality": "Nacionalidad",
     "clubContact": "Contacto del club",
-    "followers": "Seguidores"
+    "followers": "Seguidores",
+    "highSchoolName": "Nombre del instituto",
+    "collegeOrUniversityName": "Nombre de la universidad",
+    "companyName": "Nombre de la empresa"
   },
   "hiring": {
     "acceptedToast": "¡Solicitud de contratación aceptada!",

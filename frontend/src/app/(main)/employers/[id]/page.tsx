@@ -30,6 +30,7 @@ import { useGetEmployerByIdQuery } from "@/redux/features/employer/employerApi";
 import { detectSocialPlatform, formatUrl } from "@/utils/socialMedia";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { employerHasField, employerName, employerNameField } from "@/utils/employerRole";
 import { useFormats } from "@/i18n/format";
 import { useOptionLabel } from "@/i18n/options";
 
@@ -220,7 +221,7 @@ export default function EmployerDetailsPage() {
                   <Link href={`mailto:${employer.email}`} className="text-sm truncate hover:underline cursor-pointer">{employer.email}</Link>
                 </div>
               )}
-              {employer?.role !== "Professional Club" && employer?.profile?.location && (
+              {employerHasField(employer?.role, "location") && employer?.profile?.location && (
                 <div className="flex items-center gap-2">
                   <MapPin className="h-4 w-4 shrink-0" />
                   <span className="truncate">{employer.profile.location}</span>
@@ -234,9 +235,9 @@ export default function EmployerDetailsPage() {
                   {displayRole}
                 </Badge>
               )}
-              {employer?.profile?.clubName && (
+              {employerName(employer?.role, employer?.profile) && (
                 <Badge className="bg-green-100 text-green-800 border-green-200 px-3 sm:px-4 h-9 rounded-md text-xs sm:text-sm">
-                  {employer.profile.clubName}
+                  {employerName(employer.role, employer.profile)}
                 </Badge>
               )}
             </div>
@@ -317,14 +318,14 @@ export default function EmployerDetailsPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-x-8 sm:gap-y-6">
-            {/* Club Name */}
-            {employer?.profile?.clubName && (
+            {/* Name of the club, school or company */}
+            {employerName(employer?.role, employer?.profile) && (
               <div>
                 <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
-                  {t("clubName")}
+                  {t(employerNameField(employer.role))}
                 </label>
                 <p className="text-gray-900 font-medium text-sm sm:text-base">
-                  {employer.profile.clubName}
+                  {employerName(employer.role, employer.profile)}
                 </p>
               </div>
             )}
@@ -405,8 +406,8 @@ export default function EmployerDetailsPage() {
               </div>
             )}
 
-            {/* Location (not asked from professional clubs any more) */}
-            {employer?.role !== "Professional Club" && employer?.profile?.location && (
+            {/* Location */}
+            {employerHasField(employer?.role, "location") && employer?.profile?.location && (
               <div>
                 <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
                   {t("location")}
@@ -431,7 +432,7 @@ export default function EmployerDetailsPage() {
             )}
 
             {/* Level */}
-            {employer?.profile?.level && (
+            {employerHasField(employer?.role, "level") && employer?.profile?.level && (
               <div>
                 <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
                   {t("level")}
@@ -459,8 +460,8 @@ export default function EmployerDetailsPage() {
               );
             })()}
 
-            {/* Nationality (not asked from professional clubs, academies and amateur clubs any more) */}
-            {!["Professional Club", "Academy", "Amateur Club"].includes(employer?.role ?? "") && employer?.profile?.nationality && (
+            {/* Nationality */}
+            {employerHasField(employer?.role, "nationality") && employer?.profile?.nationality && (
               <div>
                 <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
                   {t("nationality")}

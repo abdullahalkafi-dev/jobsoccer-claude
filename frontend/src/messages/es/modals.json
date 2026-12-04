@@ -26,8 +26,6 @@
     "currentlyStudying": "Actualmente estudio aquí",
     "grade": "Calificación (opcional)",
     "gradePh": "Ej.: 3,85 de media",
-    "description": "Descripción (opcional)",
-    "descriptionPh": "Describe tu experiencia académica...",
     "added": "¡Educación añadida correctamente!",
     "addFailed": "No se pudo añadir la educación. Inténtalo de nuevo.",
     "updated": "¡Educación actualizada correctamente!",
@@ -47,14 +45,12 @@
     "jobLocation": "Ubicación del puesto",
     "jobLocationPh": "Ej.: Londres",
     "currentlyWorking": "Actualmente trabajo en este puesto",
-    "description": "Descripción",
-    "descriptionPh": "Escribe una descripción de tu experiencia...",
-    "descriptionEditPh": "Enumera tus principales funciones y logros, destacando proyectos concretos",
     "idMissing": "Falta el ID de la experiencia",
     "added": "¡Experiencia añadida correctamente!",
     "addFailed": "No se pudo añadir la experiencia. Inténtalo de nuevo.",
     "updated": "¡Experiencia actualizada correctamente!",
-    "updateFailed": "No se pudo actualizar la experiencia. Inténtalo de nuevo."
+    "updateFailed": "No se pudo actualizar la experiencia. Inténtalo de nuevo.",
+    "noContract": "Sin contrato"
   },
   "certificate": {
     "issueDate": "Fecha de emisión",
@@ -129,7 +125,7 @@
     "country": "País",
     "selectCountry": "Selecciona un país",
     "phoneNumber": "Número de teléfono",
-    "phonePh": "Ej.: +1234567890",
+    "phonePh": "Ej.: 234 567 8900",
     "website": "Sitio web",
     "websitePh": "https://www.example.com",
     "socialMedia": "Redes sociales (opcional)",
@@ -150,7 +146,15 @@
     "clubDescriptionPh": "Cuéntanos sobre tu club...",
     "saveChanges": "Guardar cambios",
     "updated": "Perfil actualizado correctamente",
-    "updateFailed": "No se pudo actualizar el perfil"
+    "updateFailed": "No se pudo actualizar el perfil",
+    "highSchoolName": "Nombre del instituto",
+    "highSchoolNamePh": "Ej.: Lincoln High School",
+    "collegeName": "Nombre de la universidad",
+    "collegeNamePh": "Ej.: University of Miami",
+    "companyName": "Nombre de la empresa",
+    "companyNamePh": "Ej.: Elite Sports Group",
+    "fifaLicenseNumber": "Número de licencia FIFA",
+    "fifaLicenseNumberPh": "Introduce el número de licencia FIFA"
   },
   "profile": {
     "title": "Editar información del perfil",
@@ -215,6 +219,8 @@
     "categoryIfApplicable": "Categoría (si aplica)",
     "saveChanges": "Guardar cambios",
     "updated": "Perfil actualizado correctamente",
-    "updateFailed": "No se pudo actualizar el perfil"
+    "updateFailed": "No se pudo actualizar el perfil",
+    "level": "Nivel",
+    "selectLevel": "Selecciona un nivel"
   }
 }

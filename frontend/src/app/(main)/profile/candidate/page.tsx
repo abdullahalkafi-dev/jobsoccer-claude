@@ -44,7 +44,7 @@ import ProfileAvatar from "@/components/profile/ProfileAvatar";
 import AnalyticsSection from "@/components/profile/AnalyticsSection";
 import InterviewAssessmentCard from "@/components/ai/InterviewAssessmentCard";
 import { useGetMyAssessmentQuery } from "@/redux/features/aiEvaluation/aiEvaluationApi";
-import { isSchoolPlayerRole } from "@/utils/playerRole";
+import { candidateHasField } from "@/utils/playerRole";
 
 export default function MyProfilePage() {
   const t = useTranslations("profile");
@@ -57,7 +57,6 @@ export default function MyProfilePage() {
   // Get user data from Redux store
   const currentUser = useAppSelector((state) => state.auth.user);
   // School players are not asked for Availability any more (client, round 5)
-  const isSchoolPlayer = isSchoolPlayerRole(currentUser?.role);
   // A user who left the create-profile steps has no profile yet: send them back to finish it (editing would fail)
   const router = useRouter();
   useEffect(() => {
@@ -439,7 +438,7 @@ export default function MyProfilePage() {
               </div>
             )}
 
-            {currentUser?.profile?.availability && !isSchoolPlayer && (
+            {candidateHasField(currentUser?.role, "availability") && currentUser?.profile?.availability && (
               <div>
                 <label className="text-sm text-gray-500 mb-1 block">
                   {t("fields.availableFrom")}
@@ -459,13 +458,24 @@ export default function MyProfilePage() {
               </div>
             )}
 
-            {currentUser?.profile?.league && (
+            {candidateHasField(currentUser?.role, "league") && currentUser?.profile?.league && (
               <div>
                 <label className="text-sm text-gray-500 mb-1 block">
                   {t("fields.league")}
                 </label>
                 <p className="text-gray-900 font-medium">
                   {currentUser.profile.league}
+                </p>
+              </div>
+            )}
+
+            {candidateHasField(currentUser?.role, "level") && currentUser?.profile?.level && (
+              <div>
+                <label className="text-sm text-gray-500 mb-1 block">
+                  {t("fields.level")}
+                </label>
+                <p className="text-gray-900 font-medium">
+                  {label("division", currentUser.profile.level)}
                 </p>
               </div>
             )}
@@ -560,7 +570,7 @@ export default function MyProfilePage() {
             )}
 
             {/* College/High School specific fields */}
-            {currentUser?.profile?.schoolName && currentUser?.role !== "College/University Player" && (
+            {candidateHasField(currentUser?.role, "schoolName") && currentUser?.profile?.schoolName && (
               <div>
                 <label className="text-sm text-gray-500 mb-1 block">
                   {t("fields.schoolName")}
@@ -571,7 +581,7 @@ export default function MyProfilePage() {
               </div>
             )}
 
-            {currentUser?.profile?.collegeOrUniversity && (
+            {candidateHasField(currentUser?.role, "collegeOrUniversity") && currentUser?.profile?.collegeOrUniversity && (
               <div>
                 <label className="text-sm text-gray-500 mb-1 block">
                   {t("fields.collegeUniversity")}
@@ -582,7 +592,7 @@ export default function MyProfilePage() {
               </div>
             )}
 
-            {currentUser?.profile?.diploma && (
+            {candidateHasField(currentUser?.role, "diploma") && currentUser?.profile?.diploma && (
               <div>
                 <label className="text-sm text-gray-500 mb-1 block">
                   {t("fields.diploma")}
@@ -593,7 +603,7 @@ export default function MyProfilePage() {
               </div>
             )}
 
-            {currentUser?.profile?.gpa && currentUser?.role !== "High School Player" && (
+            {candidateHasField(currentUser?.role, "gpa") && currentUser?.profile?.gpa && (
               <div>
                 <label className="text-sm text-gray-500 mb-1 block">{t("fields.gpa")}</label>
                 <p className="text-gray-900 font-medium">
@@ -602,13 +612,24 @@ export default function MyProfilePage() {
               </div>
             )}
 
-            {currentUser?.profile?.category && (
+            {candidateHasField(currentUser?.role, "satOrAct") && currentUser?.profile?.satOrAct && (
+              <div>
+                <label className="text-sm text-gray-500 mb-1 block">
+                  {t("fields.satOrAct")}
+                </label>
+                <p className="text-gray-900 font-medium">
+                  {currentUser.profile.satOrAct}
+                </p>
+              </div>
+            )}
+
+            {candidateHasField(currentUser?.role, "category") && currentUser?.profile?.category && (
               <div>
                 <label className="text-sm text-gray-500 mb-1 block">
                   {t("fields.category")}
                 </label>
                 <p className="text-gray-900 font-medium">
-                  {currentUser.profile.category}
+                  {label("category", currentUser.profile.category)}
                 </p>
               </div>
             )}

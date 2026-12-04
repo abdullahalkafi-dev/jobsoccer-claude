@@ -9,7 +9,6 @@
   "employmentType": "Employment type is required",
   "club": "Club is required",
   "jobLocation": "Job location is required",
-  "description": "Description is required",
   "passwordMin": "Password must be at least {min} characters",
   "confirmPassword": "Please confirm your password",
   "passwordsMismatch": "Passwords don't match",

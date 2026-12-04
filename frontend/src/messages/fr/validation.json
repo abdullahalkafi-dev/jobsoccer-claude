@@ -9,7 +9,6 @@
   "employmentType": "Le type d'emploi est obligatoire",
   "club": "Le club est obligatoire",
   "jobLocation": "Le lieu de travail est obligatoire",
-  "description": "La description est obligatoire",
   "passwordMin": "Le mot de passe doit contenir au moins {min} caractères",
   "confirmPassword": "Veuillez confirmer votre mot de passe",
   "passwordsMismatch": "Les mots de passe ne correspondent pas",

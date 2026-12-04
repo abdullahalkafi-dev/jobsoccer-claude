@@ -25,7 +25,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { months, years } from "@/constants/profile";
@@ -37,29 +36,29 @@ import {
   getExperienceFormSchema,
   ExperienceFormData,
 } from "@/schemas/experienceValidation";
+import { employmentTypesFor } from "@/utils/playerRole";
+import { EMPLOYMENT_TYPE_LABELS } from "@/constants/employmentTypes";
 
 interface AddExperienceModalProps {
   isOpen: boolean;
   onClose: () => void;
-  /** Players do not describe their clubs. */
-  isPlayer?: boolean;
-  /** Only professional players have contracts, so only they get "Contract" (client, round 5). */
-  allowContract?: boolean;
+  /** Role of the profile owner: decides the employment types. */
+  candidateRole?: string;
 }
 
 export default function AddExperienceModal({
   isOpen,
   onClose,
-  isPlayer = false,
-  allowContract = false,
+  candidateRole,
 }: AddExperienceModalProps) {
   const t = useTranslations("modals");
+  const employmentTypes = employmentTypesFor(candidateRole);
   const tv = useTranslations("validation");
   const label = useOptionLabel();
   const [createExperience, { isLoading }] = useCreateExperienceMutation();
 
   const form = useForm<ExperienceFormData>({
-    resolver: zodResolver(getExperienceFormSchema(tv, !isPlayer)),
+    resolver: zodResolver(getExperienceFormSchema(tv)),
     defaultValues: {
       title: "",
       employmentType: "",
@@ -70,7 +69,6 @@ export default function AddExperienceModal({
       startYear: "",
       endMonth: "",
       endYear: "",
-      description: "",
     },
   });
 
@@ -86,7 +84,6 @@ export default function AddExperienceModal({
         startMonth: data.startMonth,
         startYear: parseInt(data.startYear),
         isCurrentlyWorking: data.isCurrentlyWorking,
-        ...(!isPlayer && { description: data.description }),
         ...(data.endMonth && { endMonth: data.endMonth }),
         ...(data.endYear && { endYear: parseInt(data.endYear) }),
       };
@@ -164,9 +161,11 @@ export default function AddExperienceModal({
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="FullTime">{t("experience.fullTime")}</SelectItem>
-                      <SelectItem value="PartTime">{t("experience.partTime")}</SelectItem>
-                      {allowContract && <SelectItem value="Contract">{t("experience.contract")}</SelectItem>}
+                      {employmentTypes.map((type) => (
+                        <SelectItem key={type} value={type}>
+                          {t(EMPLOYMENT_TYPE_LABELS[type])}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -359,29 +358,6 @@ export default function AddExperienceModal({
                   />
                 </div>
               </div>
-            )}
-
-            {/* Description (staff only) */}
-            {!isPlayer && (
-              <FormField
-                control={form.control}
-                name="description"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-sm font-medium text-gray-700">
-                      {t("experience.description")}
-                    </FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder={t("experience.descriptionPh")}
-                        className="mt-1 min-h-[100px] resize-none"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
             )}
 
             {/* Action Buttons */}

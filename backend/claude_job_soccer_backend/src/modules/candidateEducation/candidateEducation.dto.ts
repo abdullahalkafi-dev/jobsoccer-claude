@@ -10,7 +10,6 @@ export const addEducationSchema = z.object({
     endMonth: z.string().optional(),
     endYear: z.number().min(1900).max(new Date().getFullYear() + 10).optional(),
     grade: z.string().optional(),
-    description: z.string().optional(),
   }),
 });
 
@@ -37,7 +36,6 @@ export const updateEducationSchema = z.object({
       .max(new Date().getFullYear() + 10)
       .optional(),
     grade: z.string().optional(),
-    description: z.string().optional(),
   }),
 });
 

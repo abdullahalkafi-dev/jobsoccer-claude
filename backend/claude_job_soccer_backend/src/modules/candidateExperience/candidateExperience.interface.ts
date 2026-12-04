@@ -7,7 +7,7 @@ export type TCandidateExperience = {
   profileId: string; // The actual candidate profile ID
   candidateRole: string;
   title: string;
-  employmentType: "FullTime" | "PartTime" | "Contract";
+  employmentType: "FullTime" | "PartTime" | "Contract" | "NoContract";
   club: string;
   location: string;
   isCurrentlyWorking: boolean;
@@ -15,5 +15,4 @@ export type TCandidateExperience = {
   startYear: number;
   endMonth?: TMonth;
   endYear?: number;
-  description?: string;
 };

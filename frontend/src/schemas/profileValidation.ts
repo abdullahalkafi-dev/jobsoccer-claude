@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { countryList } from "@/constants/selectOptions";
+import { academyLevelOptions, clubLevelOptions, collegeLevelOptions, countryList, highSchoolLevelOptions, staffLevelOptions } from "@/constants/selectOptions";
 import { englishValidation, type Translator } from "./translator";
 
 // ---------------------Shared building blocks---------------------
@@ -38,12 +38,8 @@ const pastDateRule = (t: Translator, key: "dobPast" | "foundedPast") =>
     )
     .transform((date) => new Date(date));
 
-const levelRule = (t: Translator) =>
-  z.enum(["Division 1", "Division 2", "Division 3", "Division 4"], { error: t("selectLevel") });
-
-// Academies also have an "Amateur" level (client, round 5)
-const academyLevelRule = (t: Translator) =>
-  z.enum(["Division 1", "Division 2", "Division 3", "Division 4", "Amateur"], { error: t("selectLevel") });
+const levelRule = (t: Translator, options: readonly [string, ...string[]] = clubLevelOptions) =>
+  z.enum(options, { error: t("selectLevel") });
 
 const sizeRule = (t: Translator, key: "height" | "weight") =>
   z.number({ error: t(key) }).min(1, t(key));
@@ -123,10 +119,9 @@ export const getCollegeOrUniversityPlayerProfessionalInfoSchema = (t: Translator
     weight: weightRule(t),
     currentClub: reqRaw(t, "currentClub"),
     socialMedia: optional(),
-    category: optional(),
     foot: reqRaw(t, "foot"),
     position: reqRaw(t, "position"),
-    league: reqRaw(t, "league"),
+    level: levelRule(t, collegeLevelOptions),
     agent: optional(),
     collegeOrUniversity: reqRaw(t, "collegeOrUniversity"),
     diploma: reqRaw(t, "diploma"),
@@ -145,7 +140,8 @@ export const getHighSchoolPlayerProfessionalInfoSchema = (t: Translator) =>
     category: optional(),
     foot: reqRaw(t, "foot"),
     position: reqRaw(t, "position"),
-    league: reqRaw(t, "league"),
+    level: levelRule(t, highSchoolLevelOptions),
+    satOrAct: optional(),
     agent: optional(),
     schoolName: reqRaw(t, "schoolName"),
     country: countryRule(t),
@@ -182,6 +178,7 @@ export const getFieldStaffProfessionalInfoSchema = (t: Translator) =>
     position: reqRaw(t, "position"),
     league: reqRaw(t, "league"),
     agent: optional(),
+    level: levelRule(t, staffLevelOptions),
     category: optional(),
   });
 
@@ -209,8 +206,9 @@ export const getAcademyEmployerProfileSchema = (t: Translator) =>
     address: req(t, "address"),
     founded: pastDateRule(t, "foundedPast"),
     location: req(t, "location"),
-    level: academyLevelRule(t),
+    level: levelRule(t, academyLevelOptions),
     website: websiteRule(t),
+    socialMedia: optional(),
     phoneNumber: phoneRule(t),
     clubContact: req(t, "clubContact"),
     clubDescription: req(t, "clubDescription"),
@@ -240,6 +238,7 @@ export const getAmateurClubEmployerProfileSchema = (t: Translator) =>
     location: req(t, "location"),
     level: levelRule(t),
     website: websiteRule(t),
+    socialMedia: optional(),
     phoneNumber: phoneRule(t),
     clubContact: req(t, "clubContact"),
     clubDescription: req(t, "clubDescription"),
@@ -255,8 +254,9 @@ export const getCollegeOrUniversityEmployerProfileSchema = (t: Translator) =>
     founded: pastDateRule(t, "foundedPast"),
     phoneNumber: phoneRule(t),
     location: req(t, "location"),
-    level: levelRule(t),
+    level: levelRule(t, collegeLevelOptions),
     website: websiteRule(t),
+    socialMedia: optional(),
     clubContact: req(t, "clubContact"),
     clubDescription: req(t, "clubDescription"),
   });
@@ -269,11 +269,9 @@ export const getConsultingCompanyEmployerProfileSchema = (t: Translator) =>
     country: countryRule(t),
     address: req(t, "address"),
     founded: pastDateRule(t, "foundedPast"),
-    nationality: req(t, "nationality"),
-    position: req(t, "position"),
     location: req(t, "location"),
-    level: levelRule(t),
     website: websiteRule(t),
+    socialMedia: optional(),
     phoneNumber: phoneRule(t),
     clubContact: req(t, "clubContact"),
     clubDescription: req(t, "clubDescription"),
@@ -287,11 +285,11 @@ export const getHighSchoolEmployerProfileSchema = (t: Translator) =>
     country: countryRule(t),
     address: req(t, "address"),
     founded: pastDateRule(t, "foundedPast"),
-    clubName: req(t, "clubName"),
     phoneNumber: phoneRule(t),
     location: req(t, "location"),
-    level: levelRule(t),
+    level: levelRule(t, highSchoolLevelOptions),
     website: websiteRule(t),
+    socialMedia: optional(),
     clubContact: req(t, "clubContact"),
     clubDescription: req(t, "clubDescription"),
   });

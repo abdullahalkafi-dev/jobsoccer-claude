@@ -6,11 +6,10 @@ export type TAcademyEmployerProfile = {
   country: (typeof countryList)[number];
   address: string;
   founded: string;
-  nationality?: string;
-  position?: string;
   location: string;
   level: string;
   website: string;
+  socialMedia?: string;
   phoneNumber?: string;
   clubContact: string;
   clubDescription: string;
@@ -34,14 +33,6 @@ const academyEmployerProfileSchema = new Schema<TAcademyEmployerProfile>({
         type: String,
         required: true,
     },
-    nationality: {
-        type: String,
-        required: false,
-    },
-    position: {
-        type: String,
-        required: false,
-    },
     location: {
         type: String,
         required: true,
@@ -53,6 +44,10 @@ const academyEmployerProfileSchema = new Schema<TAcademyEmployerProfile>({
     website: {
         type: String,
         required: true,
+    },
+    socialMedia: {
+        type: String,
+        required: false,
     },
     phoneNumber: {
         type: String,
