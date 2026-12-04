@@ -42,7 +42,7 @@ export type TProfileQuality = {
   /** Short improvement actions, best first (rule based, then AI written). */
   tips: string[];
   /**
-   * AI judgement of the written parts (experience descriptions, CV). Kept with the
+   * AI judgement of the written parts (the CV). Kept with the
    * hash of what it judged, so the AI is only called again when that text changes.
    */
   ai?: TAiJudgement;
@@ -53,8 +53,6 @@ export type TProfileQuality = {
 
 export type TAiJudgement = {
   hash: string;
-  /** 0-1: how informative the experience descriptions are. */
-  experienceQuality: number;
   /** 0-1: how well the CV fits the candidate's role. */
   cvRelevance: number;
   /** Up to 2 personal, role-specific improvement actions (English, canonical). */
@@ -79,8 +77,10 @@ export const LEVEL_BANDS: { level: TProfileLevel; stars: 1 | 2 | 3 | 4 | 5; min:
  * 3 = 2026-11-22: methodology 10 and the staff photo is a basic detail; highlights need 2 for full points; club items only for
  *     professional players; national team games optional; gradual Maintenance (see doc/daily-workflow/maintenance-gradual-rules.md).
  * 5 = 2026-12-01 (client round 5): school players are not asked for availability; no SAT/ACT; GPA only for College; School name only for High School.
+ * 6 = client round 6: school players are scored on Level (not League); SAT/ACT counts for High School; experience is scored by the
+ *     number of entries (it has no description any more).
  */
-export const QUALITY_RULES_VERSION = 5;
+export const QUALITY_RULES_VERSION = 6;
 
 /** Candidates at or above this score may apply to premium jobs (client: 90). */
 export const PREMIUM_MIN_SCORE = 90;

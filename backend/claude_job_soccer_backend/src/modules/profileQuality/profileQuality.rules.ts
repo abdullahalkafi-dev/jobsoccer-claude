@@ -33,7 +33,7 @@ export type TQualitySnapshot = {
   profile: Record<string, any>;
   profileImage?: string | null;
   videos: { kind: string }[];
-  experiences: { description?: string; verificationStatus?: string }[];
+  experiences: { verificationStatus?: string }[];
   educations: { verificationStatus?: string }[];
   licenses: { verificationStatus?: string }[];
   /** An active CV is uploaded; `text` is its extracted text when there is one. */
@@ -46,7 +46,7 @@ export type TQualitySnapshot = {
   responseRate: number | null;
   now: Date;
   /** AI judgement of text quality, when available (0-1 each). */
-  ai?: { experienceQuality?: number; cvRelevance?: number } | null;
+  ai?: { cvRelevance?: number } | null;
 };
 
 type TItemSpec = {
@@ -99,16 +99,6 @@ const monthsSince = (date: Date | string | undefined, now: Date): number =>
 const approvedCount = (records: { verificationStatus?: string }[]): number => records.filter((r) => r.verificationStatus === "approved").length;
 const pendingCount = (records: { verificationStatus?: string }[]): number => records.filter((r) => r.verificationStatus === "pending").length;
 
-/** Heuristic text quality when the AI judgement is not available: longer, concrete descriptions score higher. */
-export const heuristicExperienceQuality = (experiences: { description?: string }[]): number => {
-  if (!experiences.length) return 0;
-  const scores: number[] = experiences.map((e) => {
-    const length = (e.description ?? "").trim().length;
-    return length >= 120 ? 1 : length >= 40 ? 0.5 : 0;
-  });
-  return scores.reduce((a, b) => a + b, 0) / scores.length;
-};
-
 // ─── Category builders ───────────────────────────────────────────────────────
 
 /** Tip of an item: a catalog key plus params, so it can be shown in any language. */
@@ -128,19 +118,15 @@ const staffCompletion = (s: TQualitySnapshot): TItemSpec[] => {
   const basics = [...STAFF_BASIC_FIELDS, ...(onField ? ["league"] : []), "profileImage"];
   const profile = { ...s.profile, profileImage: s.profileImage };
   const experienceCount = s.experiences.length;
-  const quality = s.ai?.experienceQuality ?? heuristicExperienceQuality(s.experiences);
   return [
     { key: "basics", labelKey: "basicsStaff", max: 8, fraction: fieldShare(profile, basics), ...missingTip(profile, basics) },
     {
       key: "experience",
       labelKey: "experience",
       max: 5,
-      fraction: experienceCount ? 0.6 * (Math.min(experienceCount, 2) / 2) + 0.4 * quality : 0,
-      ...(experienceCount === 0
-        ? { tipKey: "addExperience" }
-        : experienceCount < 2 || quality < 0.7
-        ? { tipKey: "addMoreExperience" }
-        : {}),
+      // Two entries earn the full points (experience has no description, client round 6)
+      fraction: Math.min(experienceCount, 2) / 2,
+      tipKey: experienceCount ? "addMoreExperience" : "addExperience",
     },
     { key: "education", labelKey: "education", max: 4, fraction: s.educations.length ? 1 : 0, tipKey: "addEducation" },
     {
@@ -236,13 +222,19 @@ const PLAYER_BASIC_FIELDS = ["dateOfBirth", "placeOfBirth", "nationality", "coun
 const PLAYER_BACKGROUND_FIELDS: Partial<Record<CandidateRole, string[]>> = {
   // National team games and category are optional, so they do not count.
   [CandidateRole.PROFESSIONAL_PLAYER]: ["teamsJoined", "contractExpires"],
-  // Client round 5: no SAT/ACT for school players, no GPA for High School, no School name for College.
-  [CandidateRole.HIGH_SCHOOL]: ["schoolName", "category"],
+  // Client rounds 5 and 6: SAT/ACT and Category for High School; GPA and the college name for College.
+  [CandidateRole.HIGH_SCHOOL]: ["schoolName", "category", "satOrAct"],
   [CandidateRole.COLLEGE_UNIVERSITY]: ["collegeOrUniversity", "gpa"],
 };
 
+/** The field that says where a player plays: Division (professional), League (amateur) or Level (school players). */
+const COMPETITION_FIELD: Partial<Record<CandidateRole, string>> = {
+  [CandidateRole.PROFESSIONAL_PLAYER]: "division",
+  [CandidateRole.AMATEUR_PLAYER]: "league",
+};
+
 const playerCompletion = (s: TQualitySnapshot): TItemSpec[] => {
-  const sporting = ["position", "currentClub", s.role === CandidateRole.PROFESSIONAL_PLAYER ? "division" : "league"];
+  const sporting = ["position", "currentClub", COMPETITION_FIELD[s.role] ?? "level"];
   const background = PLAYER_BACKGROUND_FIELDS[s.role];
   const contactFields = ["phoneNumber"];
   const contactTip = missingTip(s.profile, contactFields);

@@ -66,7 +66,7 @@ describe("localized profile quality", () => {
   });
 
   it("appends the cached translation of the personal AI tips", () => {
-    const withAi = { ...result, ai: { hash: "h", experienceQuality: 0.5, cvRelevance: 0.5, tips: ["Describe your results."], translations: { es: ["Describe tus resultados."] }, judgedAt: new Date() } };
+    const withAi = { ...result, ai: { hash: "h", cvRelevance: 0.5, tips: ["Describe your results."], translations: { es: ["Describe tus resultados."] }, judgedAt: new Date() } };
     expect(localizeQuality(withAi, "es").tips).toContain("Describe tus resultados.");
     expect(localizeQuality(withAi, "fr").tips).toContain("Describe your results."); // no French cache yet: English
   });

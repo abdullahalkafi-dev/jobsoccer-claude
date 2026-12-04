@@ -61,6 +61,7 @@ export const FIELD_LABELS: Record<string, Texts> = {
   currentClub: { en: "current club", es: "club actual", fr: "club actuel" },
   phoneNumber: { en: "phone number", es: "número de teléfono", fr: "numéro de téléphone" },
   league: { en: "league", es: "liga", fr: "championnat" },
+  level: { en: "level", es: "nivel", fr: "niveau" },
   height: { en: "height", es: "altura", fr: "taille" },
   weight: { en: "weight", es: "peso", fr: "poids" },
   foot: { en: "preferred foot", es: "pierna preferida", fr: "pied préféré" },
@@ -85,7 +86,7 @@ export type TipParams = { fields?: string[]; more?: boolean };
 const TIPS: Record<string, Texts> = {
   addSocial: { en: "Add a social media link so employers can see more of your work.", es: "Añade un enlace a tus redes sociales para que los empleadores vean más de tu trabajo.", fr: "Ajoutez un lien vers vos réseaux sociaux pour que les employeurs voient davantage de votre travail." },
   addExperience: { en: "Add your work experience (clubs, roles and dates).", es: "Añade tu experiencia laboral (clubes, puestos y fechas).", fr: "Ajoutez votre expérience professionnelle (clubs, postes et dates)." },
-  addMoreExperience: { en: "Add one more role and describe what you did and achieved in each.", es: "Añade un puesto más y describe lo que hiciste y lograste en cada uno.", fr: "Ajoutez un poste de plus et décrivez ce que vous avez fait et accompli dans chacun." },
+  addMoreExperience: { en: "Add one more role to your experience.", es: "Añade un puesto más a tu experiencia.", fr: "Ajoutez un poste de plus à votre expérience." },
   addEducation: { en: "Add your education.", es: "Añade tu formación.", fr: "Ajoutez votre formation." },
   addLicenses: { en: "Add your coaching licences and certifications.", es: "Añade tus licencias y certificaciones de entrenador.", fr: "Ajoutez vos licences et certifications d'entraîneur." },
   identityWaiting: { en: "Your identity check is waiting for review.", es: "Tu verificación de identidad está pendiente de revisión.", fr: "Votre vérification d'identité est en attente d'examen." },

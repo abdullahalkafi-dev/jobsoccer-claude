@@ -23,7 +23,7 @@ const fullStaffProfile = {
 };
 
 const approved = { verificationStatus: "approved" };
-const richExperience = { description: "Led the U19 team for three seasons, built the training plan, promoted 6 players to the first team.", verificationStatus: "approved" };
+const richExperience = { verificationStatus: "approved" };
 
 const fullStaff = (overrides: Partial<TQualitySnapshot> = {}): TQualitySnapshot => ({
   role: CandidateRole.ON_FIELD_STAFF,
@@ -38,7 +38,7 @@ const fullStaff = (overrides: Partial<TQualitySnapshot> = {}): TQualitySnapshot 
   responseRate: 1,
   now,
   activityDates: [recently],
-  ai: { experienceQuality: 1, cvRelevance: 1 },
+  ai: { cvRelevance: 1 },
   ...overrides,
 });
 
@@ -108,7 +108,7 @@ describe("calculateProfileQuality (staff)", () => {
   });
 
   it("puts the CV under Profile Completion (5 points) and any uploaded CV earns all of them", () => {
-    const withCv = calculateProfileQuality(fullStaff({ ai: { experienceQuality: 1, cvRelevance: 0 } }));
+    const withCv = calculateProfileQuality(fullStaff({ ai: { cvRelevance: 0 } }));
     const withoutCv = calculateProfileQuality(fullStaff({ resume: null }));
     const completion = (r: ReturnType<typeof calculateProfileQuality>) => r.categories.find((c) => c.key === "completion")!;
     const media = (r: ReturnType<typeof calculateProfileQuality>) => r.categories.find((c) => c.key === "media")!;
@@ -127,7 +127,7 @@ describe("calculateProfileQuality (staff)", () => {
     const onlyWork = calculateProfileQuality(fullStaff({ licenses: [], educations: [], experiences: [richExperience] }));
     expect(verification(onlyWork).earned).toBe(25);
     // Identity alone is not enough
-    const identityOnly = calculateProfileQuality(fullStaff({ licenses: [], educations: [], experiences: [{ description: "x" }] }));
+    const identityOnly = calculateProfileQuality(fullStaff({ licenses: [], educations: [], experiences: [{}] }));
     expect(verification(identityOnly).earned).toBe(13);
   });
 
@@ -189,10 +189,14 @@ describe("calculateProfileQuality (staff)", () => {
     expect(pending.tips.join(" ")).toMatch(/waiting for review/);
   });
 
-  it("falls back to a text-length rule when the AI judgement is not available", () => {
-    const thin = calculateProfileQuality(fullStaff({ ai: null, experiences: [{ description: "coach" }, { description: "" }] }));
-    const rich = calculateProfileQuality(fullStaff({ ai: null }));
-    expect(thin.score).toBeLessThan(rich.score);
+  it("scores experience by the number of entries: two earn the full points (no description any more)", () => {
+    const item = (count: number) =>
+      calculateProfileQuality(fullStaff({ experiences: Array.from({ length: count }, () => ({})) }))
+        .categories.find((c) => c.key === "completion")!
+        .items.find((i) => i.key === "experience")!;
+    expect(item(0).earned).toBe(0);
+    expect(item(1)).toMatchObject({ earned: item(2).max / 2, done: false, tipKey: "addMoreExperience" });
+    expect(item(2)).toMatchObject({ earned: item(2).max, done: true });
   });
 
   it("keeps a profile without the video interview below the premium threshold (90)", () => {
@@ -289,6 +293,28 @@ describe("calculateProfileQuality (players)", () => {
     const withGames = calculateProfileQuality(player(CandidateRole.PROFESSIONAL_PLAYER, { profile: { ...playerProfile, nationalTeamGames: "12" } }));
     expect(withGames.score).toBe(without.score);
     expect(without.tips.join(" ")).not.toContain("national team");
+  });
+
+  it("scores where a player plays on the field the role has: Division, League or Level", () => {
+    const sporting = (role: CandidateRole, profile: Record<string, unknown>) =>
+      calculateProfileQuality(player(role, { profile: { position: "Striker", currentClub: "AS Test", ...profile } }))
+        .categories.find((c) => c.key === "completion")!
+        .items.find((i) => i.key === "sporting")!;
+    expect(sporting(CandidateRole.PROFESSIONAL_PLAYER, { division: "National 2" }).done).toBe(true);
+    expect(sporting(CandidateRole.AMATEUR_PLAYER, { league: "Regional" }).done).toBe(true);
+    expect(sporting(CandidateRole.HIGH_SCHOOL, { level: "Varsity" }).done).toBe(true);
+    expect(sporting(CandidateRole.COLLEGE_UNIVERSITY, { level: "NAIA" }).done).toBe(true);
+    expect(sporting(CandidateRole.HIGH_SCHOOL, { league: "Regional" }).done).toBe(false);
+  });
+
+  it("asks High School players for school name, category and SAT/ACT, College players for college and GPA", () => {
+    const school = (role: CandidateRole, profile: Record<string, unknown>) =>
+      calculateProfileQuality(player(role, { profile }))
+        .categories.find((c) => c.key === "completion")!
+        .items.find((i) => i.key === "background")!;
+    expect(school(CandidateRole.HIGH_SCHOOL, { schoolName: "Lincoln", category: "U17", satOrAct: "1300" }).done).toBe(true);
+    expect(school(CandidateRole.HIGH_SCHOOL, { schoolName: "Lincoln", category: "U17" }).tip).toContain("SAT/ACT");
+    expect(school(CandidateRole.COLLEGE_UNIVERSITY, { collegeOrUniversity: "Miami", gpa: "3.5" }).done).toBe(true);
   });
 
   it("splits player maintenance 3 + 2 + 1 + 4 (registered, availability, new items, replies)", () => {

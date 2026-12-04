@@ -90,11 +90,8 @@ const loadSnapshot = async (userId: string): Promise<{ snapshot: TQualitySnapsho
 const textHash = (snapshot: TQualitySnapshot, resumeText: string | null): string =>
   crypto
     .createHash("sha256")
-    .update(JSON.stringify([snapshot.role, snapshot.experiences.map((e) => [e.description]), resumeText]))
+    .update(JSON.stringify([snapshot.role, snapshot.experiences.length, resumeText]))
     .digest("hex");
-
-const hasWrittenParts = (snapshot: TQualitySnapshot, resumeText: string | null): boolean =>
-  snapshot.experiences.some((e) => (e.description ?? "").trim()) || !!resumeText;
 
 const save = async (userId: string, quality: TProfileQuality): Promise<void> => {
   await User.updateOne({ _id: userId }, { $set: { profileQuality: quality } });
@@ -126,7 +123,7 @@ const recalculate = async (userId: string): Promise<TProfileQuality | null> => {
   let quality = compute(ai);
   await save(userId, quality);
 
-  if (!ai && aiConfig.evalEnabled && hasWrittenParts(snapshot, resumeText)) {
+  if (!ai && aiConfig.evalEnabled && resumeText) {
     try {
       const judged = await judgeProfileText({
         role: snapshot.role,
