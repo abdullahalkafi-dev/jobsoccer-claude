@@ -113,7 +113,7 @@ export function OfficeStaffProfessionalInfoForm({
             >
               <Input
                 {...register("availability")}
-                placeholder={t("placeholder.exImmediatelyOrJanuary2027")}
+                placeholder={t("placeholder.exFreeAgentOrJanuary2027")}
                 className="bg-gray-50 border-0"
               />
             </FormField>
