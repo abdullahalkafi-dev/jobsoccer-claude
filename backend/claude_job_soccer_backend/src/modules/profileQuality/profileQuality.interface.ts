@@ -79,8 +79,9 @@ export const LEVEL_BANDS: { level: TProfileLevel; stars: 1 | 2 | 3 | 4 | 5; min:
  * 5 = 2026-12-01 (client round 5): school players are not asked for availability; no SAT/ACT; GPA only for College; School name only for High School.
  * 6 = client round 6: school players are scored on Level (not League); SAT/ACT counts for High School; experience is scored by the
  *     number of entries (it has no description any more).
+ * 7 = client round 6 answers: High School players have no Category.
  */
-export const QUALITY_RULES_VERSION = 6;
+export const QUALITY_RULES_VERSION = 7;
 
 /** Candidates at or above this score may apply to premium jobs (client: 90). */
 export const PREMIUM_MIN_SCORE = 90;

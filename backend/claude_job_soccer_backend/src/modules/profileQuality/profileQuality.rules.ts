@@ -222,8 +222,8 @@ const PLAYER_BASIC_FIELDS = ["dateOfBirth", "placeOfBirth", "nationality", "coun
 const PLAYER_BACKGROUND_FIELDS: Partial<Record<CandidateRole, string[]>> = {
   // National team games and category are optional, so they do not count.
   [CandidateRole.PROFESSIONAL_PLAYER]: ["teamsJoined", "contractExpires"],
-  // Client rounds 5 and 6: SAT/ACT and Category for High School; GPA and the college name for College.
-  [CandidateRole.HIGH_SCHOOL]: ["schoolName", "category", "satOrAct"],
+  // Client rounds 5 and 6: SAT/ACT for High School (it has no Category); GPA and the college name for College.
+  [CandidateRole.HIGH_SCHOOL]: ["schoolName", "satOrAct"],
   [CandidateRole.COLLEGE_UNIVERSITY]: ["collegeOrUniversity", "gpa"],
 };
 

@@ -307,13 +307,13 @@ describe("calculateProfileQuality (players)", () => {
     expect(sporting(CandidateRole.HIGH_SCHOOL, { league: "Regional" }).done).toBe(false);
   });
 
-  it("asks High School players for school name, category and SAT/ACT, College players for college and GPA", () => {
+  it("asks High School players for school name and SAT/ACT, College players for college and GPA", () => {
     const school = (role: CandidateRole, profile: Record<string, unknown>) =>
       calculateProfileQuality(player(role, { profile }))
         .categories.find((c) => c.key === "completion")!
         .items.find((i) => i.key === "background")!;
-    expect(school(CandidateRole.HIGH_SCHOOL, { schoolName: "Lincoln", category: "U17", satOrAct: "1300" }).done).toBe(true);
-    expect(school(CandidateRole.HIGH_SCHOOL, { schoolName: "Lincoln", category: "U17" }).tip).toContain("SAT/ACT");
+    expect(school(CandidateRole.HIGH_SCHOOL, { schoolName: "Lincoln", satOrAct: "1300" }).done).toBe(true);
+    expect(school(CandidateRole.HIGH_SCHOOL, { schoolName: "Lincoln" }).tip).toContain("SAT/ACT");
     expect(school(CandidateRole.COLLEGE_UNIVERSITY, { collegeOrUniversity: "Miami", gpa: "3.5" }).done).toBe(true);
   });
 

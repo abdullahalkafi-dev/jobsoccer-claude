@@ -1,7 +1,6 @@
 import {
   collegeLevelOptions,
   highSchoolLevelOptions,
-  schoolPlayerCategoryOptions,
   staffCategoryOptions,
   staffLevelOptions,
 } from "@/constants/selectOptions";
@@ -19,7 +18,7 @@ const ROLE_FIELDS: Record<string, readonly string[]> = {
   availability: ["Professional Player", "Amateur Player", "On field staff", "Office Staff"],
   league: ["Amateur Player", "On field staff"],
   level: ["High School Player", "College/University Player", "On field staff"],
-  category: ["High School Player", "On field staff"],
+  category: ["On field staff"],
   schoolName: ["High School Player"],
   satOrAct: ["High School Player"],
   collegeOrUniversity: ["College/University Player"],
@@ -39,7 +38,6 @@ export const candidateLevelOptions = (role?: string | null): readonly string[] =
 };
 
 export const candidateCategoryOptions = (role?: string | null): readonly string[] => {
-  if (role === "High School Player") return schoolPlayerCategoryOptions;
   if (role === "On field staff") return staffCategoryOptions;
   return [];
 };

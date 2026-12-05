@@ -24,7 +24,6 @@ const createHighSchoolPlayerProfileDto = z.object({
         unit: z.enum(["cm", "m", "in", "ft"]),
     }),
     currentClub: z.string().trim().min(1, "Current club is required"),
-    category: z.string().trim().min(1, "Category is required").optional(),
     position: z.enum([
         "GK",
         "Central back",

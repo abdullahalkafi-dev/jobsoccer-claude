@@ -26,7 +26,6 @@ import {
   heightUnitOptions,
   playerPositionOptions,
   weightUnitOptions,
-  schoolPlayerCategoryOptions,
   highSchoolLevelOptions,
 } from "@/constants/selectOptions";
 
@@ -308,28 +307,6 @@ export function HighSchoolPlayerProfessionalInfoForm({
                 placeholder={t("placeholder.exSumanBarman")}
                 className="bg-gray-50 border-0"
               />
-            </FormField>
-
-            {/* Category */}
-            <FormField
-              label={t("label.categoryIfApplicable")}
-              error={errors.category?.message}
-            >
-              <Select
-                defaultValue={initialData?.category as string | undefined}
-                onValueChange={(value) => setValue("category", value, { shouldValidate: true, shouldDirty: true })}
-              >
-                <SelectTrigger className="bg-gray-50 border-0 w-full">
-                  <SelectValue placeholder={t("placeholder.selectCategory")} />
-                </SelectTrigger>
-                <SelectContent>
-                  {schoolPlayerCategoryOptions.map((item) => (
-                    <SelectItem key={item} value={item}>
-                      {label("category", item)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
             </FormField>
 
             {/* SAT / ACT */}

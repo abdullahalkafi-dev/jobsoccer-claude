@@ -33,7 +33,6 @@ export type THighSchoolPlayerProfile = {
   gender: string;
   height: { size: number; unit: string };
   currentClub: string;
-  category?: string;
   position: PlayerPosition; 
   agent?: string;
   satOrAct?: string;
@@ -59,7 +58,6 @@ const highSchoolPlayerProfileSchema = new Schema<THighSchoolPlayerProfile>(
       unit: { type: String, required: true, enum: ["cm", "m", "in", "ft"] },
     },
     currentClub: { type: String, required: true, trim: true },
-    category: { type: String, required: false, trim: true },
     position: {
       type: String,
       enum: Object.values(PlayerPosition),

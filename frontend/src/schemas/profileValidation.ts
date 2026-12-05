@@ -137,7 +137,6 @@ export const getHighSchoolPlayerProfessionalInfoSchema = (t: Translator) =>
     weight: weightRule(t),
     currentClub: reqRaw(t, "currentClub"),
     socialMedia: optional(),
-    category: optional(),
     foot: reqRaw(t, "foot"),
     position: reqRaw(t, "position"),
     level: levelRule(t, highSchoolLevelOptions),
