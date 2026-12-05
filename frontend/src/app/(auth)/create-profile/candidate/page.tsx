@@ -58,8 +58,11 @@ const buildProfileForm = (data: FormData): globalThis.FormData => {
 export default function CandidateProfilePage() {
   const t = useTranslations("auth");
   const user = useAppSelector((state) => state.auth.user);
-  // A candidate who already saved the profile but left before uploading videos continues at the video step.
-  const [currentStep, setCurrentStep] = useState(user?.profileId ? 3 : 1);
+  // The step reached on this visit (null until the user moves). Until then the saved login decides: a candidate
+  // who already saved the profile but left before uploading videos continues at the video step. The login is
+  // restored after the first render, so it must not be read only once as the initial state.
+  const [chosenStep, setCurrentStep] = useState<number | null>(null);
+  const currentStep = chosenStep ?? (user?.profileId ? 3 : 1);
   const [formData, setFormData] = useState<FormData>({});
 
   const [createUserProfile] = useCreateUserProfileMutation();
@@ -123,7 +126,7 @@ export default function CandidateProfilePage() {
   };
 
   const handlePrevStep = () => {
-    setCurrentStep((prev) => Math.max(1, prev - 1));
+    setCurrentStep(Math.max(1, currentStep - 1));
   };
 
   const renderProfessionalForm = () => {
