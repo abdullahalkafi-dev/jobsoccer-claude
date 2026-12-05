@@ -141,7 +141,8 @@
     "clubContact": "Contact du club",
     "highSchoolName": "Nom du lycée",
     "collegeOrUniversityName": "Nom de l'université",
-    "companyName": "Nom de l'entreprise"
+    "companyName": "Nom de l'entreprise",
+    "companyContact": "Contact de l'entreprise"
   },
   "page": {
     "fallbackUser": "Utilisateur",

@@ -152,6 +152,11 @@
     "collegeName": "Nombre de la universidad",
     "collegeNamePh": "Ej.: University of Miami",
     "companyName": "Nombre de la empresa",
+    "companyInformation": "Información de la empresa",
+    "companyContact": "Contacto de la empresa",
+    "companyContactPh": "Ej.: Juan Pérez, director general",
+    "companyDescription": "Descripción de la empresa",
+    "companyDescriptionPh": "Cuéntanos sobre tu empresa...",
     "companyNamePh": "Ej.: Elite Sports Group",
     "fifaLicenseNumber": "Número de licencia FIFA",
     "fifaLicenseNumberPh": "Introduce el número de licencia FIFA"

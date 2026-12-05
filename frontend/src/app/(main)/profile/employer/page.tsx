@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
-import { employerHasField, employerName, employerNameField } from "@/utils/employerRole";
+import { employerHasField, employerName, employerNameLabel, usesCompanyWording } from "@/utils/employerRole";
 import { useOptionLabel } from "@/i18n/options";
 import { useFormats } from "@/i18n/format";
 import {
@@ -270,7 +270,7 @@ export default function EmployerProfilePage() {
             {employerName(currentUser?.role, currentUser?.profile) && (
               <div>
                 <label className="text-sm text-gray-500 mb-1 block">
-                  {t(`fields.${employerNameField(currentUser.role)}`)}
+                  {t(`fields.${employerNameLabel(currentUser.role)}`)}
                 </label>
                 <p className="text-gray-900 font-medium">
                   {employerName(currentUser.role, currentUser.profile)}
@@ -417,7 +417,7 @@ export default function EmployerProfilePage() {
             {currentUser?.profile?.clubContact && (
               <div>
                 <label className="text-sm text-gray-500 mb-1 block">
-                  {t("fields.clubContact")}
+                  {t(usesCompanyWording(currentUser.role) ? "fields.companyContact" : "fields.clubContact")}
                 </label>
                 <p className="text-gray-900 font-medium">
                   {currentUser.profile.clubContact}

@@ -152,6 +152,11 @@
     "collegeName": "College/University Name",
     "collegeNamePh": "Ex. University of Miami",
     "companyName": "Company Name",
+    "companyInformation": "Company Information",
+    "companyContact": "Company Contact",
+    "companyContactPh": "Ex. John Doe, Managing Director",
+    "companyDescription": "Company Description",
+    "companyDescriptionPh": "Tell us about your company...",
     "companyNamePh": "Ex. Elite Sports Group",
     "fifaLicenseNumber": "FIFA License Number",
     "fifaLicenseNumberPh": "Enter FIFA license number"

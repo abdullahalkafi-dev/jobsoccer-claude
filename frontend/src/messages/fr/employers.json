@@ -51,7 +51,8 @@
     "followers": "Abonnés",
     "highSchoolName": "Nom du lycée",
     "collegeOrUniversityName": "Nom de l'université",
-    "companyName": "Nom de l'entreprise"
+    "companyName": "Nom de l'entreprise",
+    "companyContact": "Contact de l'entreprise"
   },
   "hiring": {
     "acceptedToast": "Demande de recrutement acceptée avec succès !",

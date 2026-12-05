@@ -30,7 +30,7 @@ import { useGetEmployerByIdQuery } from "@/redux/features/employer/employerApi";
 import { detectSocialPlatform, formatUrl } from "@/utils/socialMedia";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { employerHasField, employerName, employerNameField } from "@/utils/employerRole";
+import { employerHasField, employerName, employerNameLabel, usesCompanyWording } from "@/utils/employerRole";
 import { useFormats } from "@/i18n/format";
 import { useOptionLabel } from "@/i18n/options";
 
@@ -322,7 +322,7 @@ export default function EmployerDetailsPage() {
             {employerName(employer?.role, employer?.profile) && (
               <div>
                 <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
-                  {t(employerNameField(employer.role))}
+                  {t(employerNameLabel(employer.role))}
                 </label>
                 <p className="text-gray-900 font-medium text-sm sm:text-base">
                   {employerName(employer.role, employer.profile)}
@@ -476,7 +476,7 @@ export default function EmployerDetailsPage() {
             {employer?.profile?.clubContact && (
               <div>
                 <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
-                  {t("clubContact")}
+                  {t(usesCompanyWording(employer.role) ? "companyContact" : "clubContact")}
                 </label>
                 <p className="text-gray-900 font-medium text-sm sm:text-base">
                   {employer.profile.clubContact}

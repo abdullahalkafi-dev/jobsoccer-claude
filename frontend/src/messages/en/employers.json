@@ -51,7 +51,8 @@
     "followers": "Followers",
     "highSchoolName": "High School Name",
     "collegeOrUniversityName": "College/University Name",
-    "companyName": "Company Name"
+    "companyName": "Company Name",
+    "companyContact": "Company Contact"
   },
   "hiring": {
     "acceptedToast": "Hiring request accepted successfully!",

@@ -46,6 +46,12 @@ export const employerNameField = (role?: string | null): "clubName" | "highSchoo
   return "clubName";
 };
 
+/** A consulting company is not a club: its screens say "Company", like its sign-up form. The saved fields keep their names. */
+export const usesCompanyWording = (role?: string | null): boolean => role === "Consulting Company";
+
+/** The text key of the label above the name. */
+export const employerNameLabel = (role?: string | null) => (usesCompanyWording(role) ? "companyName" : employerNameField(role));
+
 export const employerName = (role: string | null | undefined, profile: object | null | undefined): string =>
   ((profile as Record<string, unknown> | null | undefined)?.[employerNameField(role)] as string) || "";
 

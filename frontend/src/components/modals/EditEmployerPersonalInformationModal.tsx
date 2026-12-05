@@ -30,7 +30,7 @@ import { FormField } from "@/components/form/fields/FormField";
 import { countryList } from "@/constants/selectOptions";
 import { SocialMediaInput } from "@/components/shared/SocialMediaInput";
 import { PhoneInput } from "@/components/ui/phone-input";
-import { employerHasField, employerLevelOptions, employerNameField, type TEmployerField } from "@/utils/employerRole";
+import { employerHasField, employerLevelOptions, employerNameField, usesCompanyWording, type TEmployerField } from "@/utils/employerRole";
 
 const formSchema = z.object({
   clubName: z.string().optional(),
@@ -86,6 +86,8 @@ export default function EditEmployerPersonalInformationModal({
 }: EditEmployerPersonalInformationModalProps) {
   const has = (field: TEmployerField) => employerHasField(role, field);
   const nameField = employerNameField(role);
+  const isCompany = usesCompanyWording(role);
+  const nameLabels = NAME_LABELS[isCompany ? "companyName" : nameField];
   const isAcademy = role === "Academy";
   const isAmateurClub = role === "Amateur Club";
   const t = useTranslations("modals");
@@ -148,13 +150,13 @@ export default function EditEmployerPersonalInformationModal({
         </DialogHeader>
         <div className="overflow-y-auto flex-1 px-6 py-4">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-            <FormSection title={t("employer.clubInformation")}>
+            <FormSection title={t(isCompany ? "employer.companyInformation" : "employer.clubInformation")}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Name of the club, school or company */}
-                <FormField label={t(NAME_LABELS[nameField][0])} error={errors[nameField]?.message}>
+                <FormField label={t(nameLabels[0])} error={errors[nameField]?.message}>
                   <Input
                     {...register(nameField)}
-                    placeholder={t(NAME_LABELS[nameField][1])}
+                    placeholder={t(nameLabels[1])}
                     className="bg-gray-50 border-0"
                   />
                 </FormField>
@@ -281,14 +283,14 @@ export default function EditEmployerPersonalInformationModal({
                   />
                 </FormField>}
 
-                {/* Club Contact */}
+                {/* Contact */}
                 {has("clubContact") && <FormField
-                  label={t("employer.clubContact")}
+                  label={t(isCompany ? "employer.companyContact" : "employer.clubContact")}
                   error={errors.clubContact?.message}
                 >
                   <Input
                     {...register("clubContact")}
-                    placeholder={isAcademy ? t("employer.clubContactPhNamePosition") : t("employer.clubContactPh")}
+                    placeholder={t(isCompany ? "employer.companyContactPh" : isAcademy ? "employer.clubContactPhNamePosition" : "employer.clubContactPh")}
                     className="bg-gray-50 border-0"
                   />
                 </FormField>}
@@ -297,12 +299,12 @@ export default function EditEmployerPersonalInformationModal({
               {/* Club Description - Full Width */}
               {has("clubDescription") && <div className="mt-4">
                 <FormField
-                  label={t("employer.clubDescription")}
+                  label={t(isCompany ? "employer.companyDescription" : "employer.clubDescription")}
                   error={errors.clubDescription?.message}
                 >
                   <Textarea
                     {...register("clubDescription")}
-                    placeholder={t("employer.clubDescriptionPh")}
+                    placeholder={t(isCompany ? "employer.companyDescriptionPh" : "employer.clubDescriptionPh")}
                     className="bg-gray-50 border-0 min-h-[120px]"
                     rows={5}
                   />
