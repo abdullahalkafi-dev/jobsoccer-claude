@@ -1,8 +1,7 @@
 {
   "kind": {
     "Interview": "interview",
-    "Methodology": "methodology",
-    "Highlights": "highlights"
+    "Methodology": "methodology"
   },
   "consent": {
     "title": "Before you upload"

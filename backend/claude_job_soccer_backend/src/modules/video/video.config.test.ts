@@ -17,6 +17,14 @@ const allPlans = () => {
   return plans.filter((p): p is NonNullable<typeof p> => !!p);
 };
 
+describe("player highlights", () => {
+  it("are optional for every player role", () => {
+    for (const role of [CandidateRole.PROFESSIONAL_PLAYER, CandidateRole.AMATEUR_PLAYER, CandidateRole.HIGH_SCHOOL, CandidateRole.COLLEGE_UNIVERSITY]) {
+      expect(getVideoPlan(role, null)!.slots.map((s) => [s.kind, s.required, s.count])).toEqual([["Highlights", false, 2]]);
+    }
+  });
+});
+
 describe("video plan languages", () => {
   const plans = allPlans();
 

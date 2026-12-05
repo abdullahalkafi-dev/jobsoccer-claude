@@ -247,16 +247,16 @@ const staffMethodologySlot = (guide: TMethodologyGuide, required: boolean, offic
   ],
 });
 
-const highlightsSlot = (required: boolean): TVideoSlot => ({
+const highlightsSlot = (): TVideoSlot => ({
   kind: VideoKind.HIGHLIGHTS,
-  required,
+  // Optional for every player role (client): uploaded highlights only add to the Profile Quality Score.
+  required: false,
   count: VIDEO_LIMITS.playerHighlightCount,
   maxSeconds: VIDEO_LIMITS.playerMaxSeconds,
   locked: false,
   title: "Highlights",
-  headline: required
-    ? "Upload 2 game highlight videos, up to 3 minutes each. Training footage is not accepted."
-    : "Upload game highlights only. Training footage is not accepted. Highlights are optional, but you need at least 2 highlight videos (up to 3 minutes each) to reach a high Profile Quality Score and unlock access to Premium opportunities.",
+  headline:
+    "Upload game highlights only. Training footage is not accepted. Highlights are optional, but you need at least 2 highlight videos (up to 3 minutes each) to reach a high Profile Quality Score and unlock access to Premium opportunities.",
   showSetupPhotos: false,
   sections: [
     {
@@ -273,10 +273,6 @@ const isPlayerRole = (role: CandidateRole): boolean =>
     CandidateRole.HIGH_SCHOOL,
     CandidateRole.COLLEGE_UNIVERSITY,
   ].includes(role);
-
-/** High school and college players must upload their two highlights; the others may. */
-const playersMustUpload = (role: CandidateRole): boolean =>
-  role === CandidateRole.HIGH_SCHOOL || role === CandidateRole.COLLEGE_UNIVERSITY;
 
 /**
  * The video plan for one candidate. Returns null for a staff role/position
@@ -298,7 +294,7 @@ const buildPlan = (role: CandidateRole, position?: string | null): TVideoPlan | 
   if (isPlayerRole(role)) {
     return {
       ...base,
-      slots: [highlightsSlot(playersMustUpload(role))],
+      slots: [highlightsSlot()],
       // Players only see the short highlight tips: no technical block, file-name hint or lock notice (client, 2026-11-19).
       technical: null,
       lockNotice: null,
