@@ -44,7 +44,12 @@ export function PersonalInfoForm({
     formState: { errors, isValid },
   } = useForm<TPersonalInfo>({
     resolver: zodResolver(schema) as any,
-    defaultValues: initialData,
+    // Coming back from step 2: the saved data holds the date of birth as a Date (the schema converts it on
+    // submit), but the field and its rule work with "YYYY-MM-DD" text.
+    defaultValues:
+      initialData?.dateOfBirth instanceof Date
+        ? { ...initialData, dateOfBirth: initialData.dateOfBirth.toISOString().slice(0, 10) as unknown as Date }
+        : initialData,
     mode: "onChange",
   });
 
