@@ -62,6 +62,7 @@ const searchEmployers = async (
     searchTerm,
     role,
     country,
+    activeJobs,
     page = 1,
     limit = 10,
     sortBy = "-createdAt",
@@ -85,6 +86,11 @@ const searchEmployers = async (
   // Filter by employer role/category if provided
   if (role) {
     userQuery.role = role;
+  }
+
+  // "With Active Jobs": only employers who have at least one open job
+  if (activeJobs === "true") {
+    userQuery._id = { $in: await Job.distinct("creator.creatorId", { status: "active" }) };
   }
 
   // Search by name (firstName or lastName)

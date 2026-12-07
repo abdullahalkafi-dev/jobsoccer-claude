@@ -1,3 +1,4 @@
+import { jobFieldFilter } from "./job.fields";
 import { accentInsensitiveRegex } from "../../shared/util/searchRegex";
 import { Job } from "./job.model";
 import { IJob, JobStatus } from "./job.interface";
@@ -59,6 +60,8 @@ const getAllJobs = async (query: Record<string, any>, userId?: string) => {
   if (query.contractType) queryFilter.contractType = query.contractType;
   if (query.position) queryFilter.position = query.position;
   if (query.experience) queryFilter.experience = query.experience;
+  // A "field" card on the Candidates page (players, coaches, ...) is a group of categories or positions
+  Object.assign(queryFilter, jobFieldFilter(query.field));
   if (query.creatorId) queryFilter["creator.creatorId"] = query.creatorId;
   if (query["creator.creatorRole"]) queryFilter["creator.creatorRole"] = query["creator.creatorRole"];
 
