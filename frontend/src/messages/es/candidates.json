@@ -25,23 +25,6 @@
   "section": {
     "seeAll": "Ver todo"
   },
-  "preRecorded": {
-    "title": "¿Qué es una entrevista en video pregrabada?",
-    "intro": "En lugar de esperar a que un club programe una llamada, grabas un breve video respondiendo preguntas profesionales clave a tu ritmo y cuando quieras. Los clubes y las academias ven tu video antes incluso de contactarte. Así, cuando se pongan en contacto contigo, ya sabrán quién eres. Sin postulaciones en frío. Sin esperas. Solo oportunidades directas de clubes que ya están interesados en ti.",
-    "bullet": "Sé preseleccionado, destaca y consigue empleo más rápido que nunca"
-  },
-  "dreamTeam": {
-    "op1": "Crea tu perfil profesional y deja que clubes, agentes y ojeadores de todo el mundo te descubran",
-    "op2": "Sube tus videos de mejores jugadas y deja que tu juego hable por ti",
-    "op3": "Postúlate a ofertas de empleo de todos los niveles, profesionales y amateur, en todo el mundo",
-    "op4": "Jugadores: conecta con clubes, agentes y entrenadores para abrir puertas en todos los niveles del fútbol",
-    "op5": "Personal: ya seas entrenador, preparador físico, analista u ojeador, crea tu perfil profesional y graba tu entrevista en video pregrabada para que clubes y academias te encuentren según tu experiencia y conocimientos",
-    "title": "¡Tu carrera en el fútbol empieza aquí!",
-    "subtitle": "Para jugadores, entrenadores, analistas y personal: tu próxima oportunidad en el fútbol empieza aquí",
-    "jobPostings": "Ofertas de empleo",
-    "noJobs": "No hay empleos nuevos disponibles",
-    "seeAll": "Ver todo"
-  },
   "detail": {
     "loginToFollow": "Inicia sesión para seguir a candidatos",
     "unfollowed": "Has dejado de seguir",
@@ -109,5 +92,58 @@
     "loadingFriends": "Cargando contactos...",
     "loadFriendsFailed": "No se pudieron cargar los contactos",
     "noAccepted": "No hay solicitudes aceptadas"
+  },
+  "hero": {
+    "title": "Tu carrera en el fútbol <yellow>empieza aquí</yellow>",
+    "text": "Crea tu perfil profesional, demuestra tu experiencia y haz que clubes, academias y agentes de todo el mundo te descubran.",
+    "createProfile": "Crea tu perfil",
+    "exploreJobs": "Ver empleos",
+    "feature1Title": "Perfil profesional",
+    "feature1Text": "Muestra tu experiencia, habilidades y logros",
+    "feature2Title": "Entrevista en video con IA",
+    "feature2Text": "Responde preguntas de tu puesto y deja que tu experiencia hable por ti",
+    "feature3Title": "Evaluación con IA",
+    "feature3Text": "Recibe una valoración objetiva basada en nuestro modelo de evaluación",
+    "feature4Title": "Hazte visible",
+    "feature4Text": "Conecta con clubes, academias y agentes de todo el mundo",
+    "jobPostings": "Ofertas de empleo",
+    "viewAllJobs": "Ver todos los empleos",
+    "noJobs": "No hay empleos nuevos"
+  },
+  "fields": {
+    "title": "<blue>Encuentra</blue> oportunidades en tu área",
+    "browseAll": "Ver todas las categorías",
+    "players": "Jugadores",
+    "coaches": "Entrenadores",
+    "analysts": "Analistas",
+    "fitness-medical": "Preparación física y área médica",
+    "scouting": "Scouting",
+    "administration": "Administración"
+  },
+  "videoGuide": {
+    "interview": {
+      "title": "¿Qué es una entrevista en video?",
+      "intro": "En lugar de esperar a que un club programe una llamada, grabas un video corto respondiendo preguntas profesionales clave, a tu ritmo y cuando quieras. Los clubes y academias ven tu video antes de contactarte, así que ya saben quién eres, qué puedes aportar y si encajas.",
+      "point1Title": "Graba cuando te convenga",
+      "point1Text": "Responde preguntas de tu puesto cuando y donde quieras.",
+      "point2Title": "Muestra tu verdadera experiencia",
+      "point2Text": "Deja que tu experiencia, conocimiento y personalidad hablen por sí solos.",
+      "point3Title": "Llega a los clubes adecuados",
+      "point3Text": "Los clubes y academias revisan tu video antes de contactarte.",
+      "point4Title": "Aumenta tus posibilidades",
+      "point4Text": "Un buen video te ayuda a ser preseleccionado y a ser visto en más oportunidades."
+    },
+    "methodology": {
+      "title": "¿Qué es un video de metodología?",
+      "intro": "El video de metodología permite mostrar cómo entrenas en un entorno real. Presentas tu enfoque, ejercicios, comunicación y principios tácticos para que clubes y academias vean tus métodos en acción.",
+      "point1Title": "Muestra tu metodología",
+      "point1Text": "Enseña cómo organizas y diriges un entrenamiento.",
+      "point2Title": "Destaca tu comunicación",
+      "point2Text": "Muestra cómo explicas, das instrucciones y corriges a los jugadores.",
+      "point3Title": "Presenta tus principios tácticos",
+      "point3Text": "Usa ejemplos reales y situaciones de juego para mostrar tus ideas.",
+      "point4Title": "Destaca ante los clubes adecuados",
+      "point4Text": "Ofrece a clubes y academias una visión clara de tus métodos y tu estilo."
+    }
   }
 }

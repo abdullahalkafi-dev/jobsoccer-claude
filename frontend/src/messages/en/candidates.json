@@ -25,23 +25,6 @@
   "section": {
     "seeAll": "See All"
   },
-  "preRecorded": {
-    "title": "What is a Pre-Recorded Video Interview?",
-    "intro": "Instead of waiting for a club to schedule a call, you record a short video answering key professional questions at your own pace, in your own time. Clubs and academies watch your video before they even contact you. That means when they reach out, they already know who you are. No cold applications. No waiting. Just direct opportunities from clubs that are already interested in you.",
-    "bullet": "Get shortlisted, get noticed and get hired faster than ever before"
-  },
-  "dreamTeam": {
-    "op1": "Create your professional profile and get discovered by clubs, agents and scouts worldwide",
-    "op2": "Upload your highlight videos and let your game speak for itself",
-    "op3": "Apply to job listings across professional and amateur levels globally",
-    "op4": "Players — Connect with clubs, agents and coaches to open doors at every level of the game",
-    "op5": "Staff — Whether you are a coach, fitness trainer, analyst or scout, build your professional profile and record your pre-recorded video interview so clubs and academies can find you based on your expertise and experience",
-    "title": "Your Soccer Career Starts Here!",
-    "subtitle": "For players, coaches, analysts and staff your next opportunity in soccer starts here",
-    "jobPostings": "Job Postings",
-    "noJobs": "No new jobs available",
-    "seeAll": "See All"
-  },
   "detail": {
     "loginToFollow": "Please log in to follow candidates",
     "unfollowed": "Unfollowed successfully",
@@ -109,5 +92,58 @@
     "loadingFriends": "Loading friends...",
     "loadFriendsFailed": "Failed to load friends",
     "noAccepted": "No accepted requests"
+  },
+  "hero": {
+    "title": "Your soccer <yellow>career starts here</yellow>",
+    "text": "Create your professional profile, demonstrate your expertise and get discovered by clubs, academies and agents worldwide.",
+    "createProfile": "Create Your Profile",
+    "exploreJobs": "Explore Jobs",
+    "feature1Title": "Professional Profile",
+    "feature1Text": "Showcase your experience, skills and achievements",
+    "feature2Title": "AI Video Interview",
+    "feature2Text": "Answer role-specific questions and let your expertise speak for itself",
+    "feature3Title": "AI Evaluation",
+    "feature3Text": "Get an objective assessment based on our evaluation model",
+    "feature4Title": "Get Discovered",
+    "feature4Text": "Connect with clubs, academies and agents worldwide",
+    "jobPostings": "Job Postings",
+    "viewAllJobs": "View all jobs",
+    "noJobs": "No new jobs available"
+  },
+  "fields": {
+    "title": "<blue>Find</blue> Opportunities in Your Field",
+    "browseAll": "Browse all categories",
+    "players": "Players",
+    "coaches": "Coaches",
+    "analysts": "Analysts",
+    "fitness-medical": "Fitness & Medical",
+    "scouting": "Scouting",
+    "administration": "Administration"
+  },
+  "videoGuide": {
+    "interview": {
+      "title": "What is a Video Interview?",
+      "intro": "Instead of waiting for a club to schedule a call, you record a short video answering key professional questions at your own pace, in your own time. Clubs and academies watch your video before they even contact you. That means they already know who you are, what you can bring, and whether you are a good fit.",
+      "point1Title": "Record at your convenience",
+      "point1Text": "Answer role-specific questions whenever and wherever you want.",
+      "point2Title": "Show your real expertise",
+      "point2Text": "Let your experience, knowledge and personality speak for themselves.",
+      "point3Title": "Get in front of the right clubs",
+      "point3Text": "Clubs and academies review your video before reaching out.",
+      "point4Title": "Increase your chances",
+      "point4Text": "A high-quality video helps you get shortlisted and noticed by more opportunities."
+    },
+    "methodology": {
+      "title": "What is a Methodology Video?",
+      "intro": "The methodology video allows you to show how you coach in a real training environment. You demonstrate your coaching approach, exercises, communication and tactical principles so clubs and academies can see your methods in action.",
+      "point1Title": "Show your methodology",
+      "point1Text": "Demonstrate how you organize and lead a training session.",
+      "point2Title": "Highlight your communication",
+      "point2Text": "Show how you explain, instruct and correct players.",
+      "point3Title": "Present your tactical principles",
+      "point3Text": "Use real examples and game situations to show your ideas.",
+      "point4Title": "Stand out to the right clubs",
+      "point4Text": "Give clubs and academies a clear view of your coaching methods and style."
+    }
   }
 }

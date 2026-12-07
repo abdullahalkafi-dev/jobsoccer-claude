@@ -25,23 +25,6 @@
   "section": {
     "seeAll": "Voir tout"
   },
-  "preRecorded": {
-    "title": "Qu'est-ce qu'un entretien vidéo préenregistré ?",
-    "intro": "Au lieu d'attendre qu'un club programme un appel, vous enregistrez une courte vidéo en répondant à des questions professionnelles clés, à votre rythme et quand vous le souhaitez. Les clubs et les académies regardent votre vidéo avant même de vous contacter. Ainsi, lorsqu'ils vous écrivent, ils savent déjà qui vous êtes. Pas de candidatures spontanées. Pas d'attente. Uniquement des opportunités directes de clubs déjà intéressés par votre profil.",
-    "bullet": "Soyez présélectionné, remarqué et recruté plus vite que jamais"
-  },
-  "dreamTeam": {
-    "op1": "Créez votre profil professionnel et faites-vous repérer par des clubs, des agents et des recruteurs du monde entier",
-    "op2": "Téléversez vos vidéos de meilleurs moments et laissez votre jeu parler pour vous",
-    "op3": "Postulez à des offres de tous niveaux, professionnels et amateurs, dans le monde entier",
-    "op4": "Joueurs : entrez en contact avec des clubs, des agents et des entraîneurs pour ouvrir des portes à tous les niveaux du football",
-    "op5": "Staff : que vous soyez entraîneur, préparateur physique, analyste ou recruteur, créez votre profil professionnel et enregistrez votre entretien vidéo préenregistré pour que les clubs et les académies vous trouvent selon votre expertise et votre expérience",
-    "title": "Votre carrière dans le football commence ici !",
-    "subtitle": "Pour les joueurs, entraîneurs, analystes et membres du staff, votre prochaine opportunité dans le football commence ici",
-    "jobPostings": "Offres d'emploi",
-    "noJobs": "Aucune nouvelle offre disponible",
-    "seeAll": "Voir tout"
-  },
   "detail": {
     "loginToFollow": "Veuillez vous connecter pour suivre des candidats",
     "unfollowed": "Vous ne suivez plus ce candidat",
@@ -109,5 +92,58 @@
     "loadingFriends": "Chargement des contacts...",
     "loadFriendsFailed": "Échec du chargement des contacts",
     "noAccepted": "Aucune demande acceptée"
+  },
+  "hero": {
+    "title": "Votre carrière dans le football <yellow>commence ici</yellow>",
+    "text": "Créez votre profil professionnel, montrez votre savoir-faire et faites-vous repérer par des clubs, des académies et des agents du monde entier.",
+    "createProfile": "Créer votre profil",
+    "exploreJobs": "Voir les offres",
+    "feature1Title": "Profil professionnel",
+    "feature1Text": "Présentez votre expérience, vos compétences et vos réussites",
+    "feature2Title": "Entretien vidéo avec IA",
+    "feature2Text": "Répondez à des questions propres à votre poste et laissez votre expertise parler",
+    "feature3Title": "Évaluation par IA",
+    "feature3Text": "Obtenez une évaluation objective selon notre modèle",
+    "feature4Title": "Soyez repéré",
+    "feature4Text": "Entrez en contact avec des clubs, académies et agents du monde entier",
+    "jobPostings": "Offres d'emploi",
+    "viewAllJobs": "Voir toutes les offres",
+    "noJobs": "Aucune nouvelle offre"
+  },
+  "fields": {
+    "title": "<blue>Trouvez</blue> des opportunités dans votre domaine",
+    "browseAll": "Voir toutes les catégories",
+    "players": "Joueurs",
+    "coaches": "Entraîneurs",
+    "analysts": "Analystes",
+    "fitness-medical": "Préparation physique et médical",
+    "scouting": "Recrutement",
+    "administration": "Administration"
+  },
+  "videoGuide": {
+    "interview": {
+      "title": "Qu'est-ce qu'un entretien vidéo ?",
+      "intro": "Au lieu d'attendre qu'un club fixe un appel, vous enregistrez une courte vidéo en répondant à des questions professionnelles clés, à votre rythme et quand vous le souhaitez. Les clubs et les académies regardent votre vidéo avant même de vous contacter : ils savent déjà qui vous êtes, ce que vous pouvez apporter et si vous correspondez à leurs besoins.",
+      "point1Title": "Enregistrez quand vous voulez",
+      "point1Text": "Répondez aux questions de votre poste où et quand vous le souhaitez.",
+      "point2Title": "Montrez votre véritable expertise",
+      "point2Text": "Laissez votre expérience, vos connaissances et votre personnalité parler d'elles-mêmes.",
+      "point3Title": "Touchez les bons clubs",
+      "point3Text": "Les clubs et les académies regardent votre vidéo avant de vous contacter.",
+      "point4Title": "Augmentez vos chances",
+      "point4Text": "Une vidéo de qualité vous aide à être présélectionné et remarqué."
+    },
+    "methodology": {
+      "title": "Qu'est-ce qu'une vidéo de méthodologie ?",
+      "intro": "La vidéo de méthodologie montre comment vous entraînez en situation réelle. Vous présentez votre approche, vos exercices, votre communication et vos principes tactiques pour que les clubs et les académies voient vos méthodes à l'œuvre.",
+      "point1Title": "Montrez votre méthodologie",
+      "point1Text": "Montrez comment vous organisez et dirigez une séance.",
+      "point2Title": "Mettez en avant votre communication",
+      "point2Text": "Montrez comment vous expliquez, donnez les consignes et corrigez les joueurs.",
+      "point3Title": "Présentez vos principes tactiques",
+      "point3Text": "Utilisez des exemples réels et des situations de jeu pour illustrer vos idées.",
+      "point4Title": "Démarquez-vous auprès des bons clubs",
+      "point4Text": "Offrez aux clubs et aux académies une vision claire de vos méthodes et de votre style."
+    }
   }
 }

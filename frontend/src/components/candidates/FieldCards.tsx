@@ -1,0 +1,69 @@
+import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { useTranslations } from "next-intl";
+import administration from "@/assets/design/field-administration.webp";
+import analysts from "@/assets/design/field-analysts.webp";
+import coaches from "@/assets/design/field-coaches.webp";
+import fitnessMedical from "@/assets/design/field-fitness-medical.webp";
+import players from "@/assets/design/field-players.webp";
+import scouting from "@/assets/design/field-scouting.webp";
+
+/** The keys match the backend's job "field" filter and the translation keys. */
+const FIELDS: { key: string; image: StaticImageData }[] = [
+  { key: "players", image: players },
+  { key: "coaches", image: coaches },
+  { key: "analysts", image: analysts },
+  { key: "fitness-medical", image: fitnessMedical },
+  { key: "scouting", image: scouting },
+  { key: "administration", image: administration },
+];
+
+const FieldCards = () => {
+  const t = useTranslations("candidates.fields");
+
+  return (
+    <section className="py-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 className="text-2xl font-bold text-gray-900">
+          {t.rich("title", { blue: (chunks) => <span className="text-[#0b2a55]">{chunks}</span> })}
+        </h2>
+        <Link href="/jobs" className="inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:underline">
+          {t("browseAll")}
+          <ArrowRight className="w-4 h-4" />
+        </Link>
+      </div>
+      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
+        {FIELDS.map((field) => (
+          <Link
+            key={field.key}
+            href={`/jobs?field=${field.key}`}
+            className="group overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm hover:shadow-md transition-shadow"
+          >
+            <div className="relative">
+              <Image
+                src={field.image}
+                alt=""
+                sizes="(min-width: 1280px) 16vw, (min-width: 768px) 33vw, 50vw"
+                className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <Image
+                src={`/design/field-${field.key}.png`}
+                alt=""
+                width={44}
+                height={44}
+                className="absolute left-3 -bottom-4"
+              />
+            </div>
+            <div className="flex items-center justify-between gap-2 px-3 pt-6 pb-3">
+              <span className="text-sm font-semibold text-gray-900">{t(field.key)}</span>
+              <ArrowRight className="w-4 h-4 shrink-0 text-gray-700" />
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default FieldCards;

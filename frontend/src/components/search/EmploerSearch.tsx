@@ -13,7 +13,7 @@ import { useRouter } from "next/navigation";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import { employerRoles } from "@/schemas/signupValidation";
 
-export function EmployerSearch() {
+export function EmployerSearch({ defaultActiveJobs = false }: { defaultActiveJobs?: boolean }) {
   const t = useTranslations("jobs.search");
   const label = useOptionLabel();
   const [searchTerm, setSearchTerm] = useState("");
@@ -21,6 +21,7 @@ export function EmployerSearch() {
   const [selectedLocation, setSelectedLocation] = useState("");
   const [selectedPopular, setSelectedPopular] = useState<string>("");
   const router = useRouter();
+  const [activeJobs, setActiveJobs] = useState(defaultActiveJobs);
 
   const { data: popularSearchData } = useGetPopularSearchQuery(undefined);
   const popularSearches: string[] = popularSearchData?.data?.employers || [];
@@ -30,6 +31,7 @@ export function EmployerSearch() {
     if (searchTerm) params.set("searchTerm", searchTerm);
     if (selectedCategory) params.set("role", selectedCategory);
     if (selectedLocation) params.set("country", selectedLocation);
+    if (activeJobs) params.set("activeJobs", "true");
 
     router.push(`/employers/search?${params.toString()}`);
   };
@@ -83,6 +85,16 @@ export function EmployerSearch() {
 
           {/* Location */}
           <CountrySelect value={selectedLocation} onChange={setSelectedLocation} />
+
+          <label className="flex w-full md:w-auto h-12 items-center gap-2 border md:border-none rounded-lg px-3 text-sm text-gray-700 cursor-pointer whitespace-nowrap">
+            <input
+              type="checkbox"
+              checked={activeJobs}
+              onChange={(e) => setActiveJobs(e.target.checked)}
+              className="h-4 w-4 accent-yellow-400"
+            />
+            {t("withActiveJobs")}
+          </label>
 
           {/* Search Button */}
           <Button

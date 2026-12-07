@@ -15,6 +15,7 @@ import { useTranslations } from "next-intl";
 
 function JobPageContent() {
   const t = useTranslations("jobs.list");
+  const fields = useTranslations("candidates.fields");
   const searchParams = useSearchParams();
   const [filters, setFilters] = useState<Record<string, string>>({});
 
@@ -34,7 +35,9 @@ function JobPageContent() {
     const dateFilter = searchParams.get("dateFilter");
     const premium = searchParams.get("premium");
     const experience = searchParams.get("experience");
+    const field = searchParams.get("field");
 
+    if (field) urlFilters.field = field;
     if (searchTerm) urlFilters.searchTerm = searchTerm;
     if (jobCategory) urlFilters.jobCategory = jobCategory;
     if (country) urlFilters.country = country;
@@ -62,12 +65,19 @@ function JobPageContent() {
     const jobCategory = searchParams.get("jobCategory");
     const country = searchParams.get("country");
 
+    const field = searchParams.get("field");
+
+    if (field) baseFilters.field = field;
     if (searchTerm) baseFilters.searchTerm = searchTerm;
     if (jobCategory) baseFilters.jobCategory = jobCategory;
     if (country) baseFilters.country = country;
 
     setFilters(baseFilters);
   };
+
+  const fieldKey = ["players", "coaches", "analysts", "fitness-medical", "scouting", "administration"].find(
+    (key) => key === filters.field,
+  );
 
   return (
     <main>
@@ -91,8 +101,8 @@ function JobPageContent() {
 
       {/* Jobs */}
       <div className="container mx-auto px-4">
-        {/* New Jobs */}
-        <div>
+        {/* New Jobs (hidden after a field card, so its own results come first) */}
+        <div className={filters.field ? "hidden" : undefined}>
           <h2 className="text-2xl md:4xl font-bold text-gray-900  my-10">
             <span className="bg-yellow-300 font-semibold px-6 py-3 rounded-md">
               {t("newJobs")}
@@ -119,7 +129,9 @@ function JobPageContent() {
 
         {/* All Jobs */}
         <div>
-          <h2 className="text-2xl md:text-4xl font-semibold my-10">{t("allJobs")}</h2>
+          <h2 className="text-2xl md:text-4xl font-semibold my-10">
+            {fieldKey ? fields(fieldKey) : t("allJobs")}
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4 mb-8">
             {allJobsLoading ? (
               <>

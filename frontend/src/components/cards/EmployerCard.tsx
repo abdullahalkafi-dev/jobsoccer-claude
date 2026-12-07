@@ -1,5 +1,5 @@
 import React from "react";
-import { MapPin, ShieldCheck, Star, UserRoundPlus, Users } from "lucide-react";
+import { Briefcase, MapPin, ShieldCheck, UserRoundPlus, Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "../ui/button";
@@ -109,78 +109,71 @@ export function EmployerCard({ employer }: { employer: IEmployer }) {
   const lastNameInitial = employer?.lastName?.charAt(0)?.toUpperCase() || "";
 
   return (
-    <div className="bg-linear-to-br from-white to-[#FDF9E3] rounded-xl p-4 shadow-sm border border-gray-100 flex flex-col h-full">
-      <div className="border-b border-gray-200 pb-4">
-        <div className="flex items-center gap-3 mb-4 ">
-          <Link href={`/employers/${employer._id}`}>
-            {logoUrl && !logoFailed ? (
-              <div className="w-12 h-12 rounded-xl overflow-hidden border border-gray-200 bg-white cursor-pointer hover:opacity-80 transition-opacity">
-                <Image
-                  src={logoUrl}
-                  alt={t("logoAlt", { name: employerName })}
-                  width={48}
-                  height={48}
-                  className="w-full h-full object-cover"
-                  onError={() => setLogoFailed(true)}
-                />
-              </div>
-            ) : (
-              <Avatar className="w-12 h-12 rounded-xl cursor-pointer hover:opacity-80 transition-opacity">
-                <AvatarFallback className="text-base font-semibold bg-black text-white rounded-xl">
-                  {firstNameInitial}
-                  {lastNameInitial}
-                </AvatarFallback>
-              </Avatar>
-            )}
-          </Link>
-          <div className="flex-1 min-w-0">
-            <Link href={`/employers/${employer._id}`} className="hover:underline">
-              <h3 className="font-semibold text-gray-900 text-lg truncate cursor-pointer">
-                {organisationName(employer?.role, employer?.profile) || t("unknownClub")}
-              </h3>
-            </Link>
-            <div className="flex items-center gap-1 text-gray-500 text-sm mt-1">
-              <MapPin className="w-4 h-4 shrink-0" />
-              <span className="truncate">
-                {(employerHasField(employer?.role, "location") ? employer?.profile?.location : employer?.profile?.country) || t("notAvailable")}
-              </span>
+    <div className="bg-white rounded-xl p-3 shadow-sm border border-gray-200 flex flex-col h-full">
+      <div className="flex items-start gap-3 flex-1 pb-3">
+        <Link href={`/employers/${employer._id}`} className="shrink-0">
+          {logoUrl && !logoFailed ? (
+            <div className="w-14 h-14 rounded-full overflow-hidden border border-gray-200 bg-white hover:opacity-80 transition-opacity">
+              <Image
+                src={logoUrl}
+                alt={t("logoAlt", { name: employerName })}
+                width={56}
+                height={56}
+                className="w-full h-full object-cover"
+                onError={() => setLogoFailed(true)}
+              />
             </div>
+          ) : (
+            <Avatar className="w-14 h-14 hover:opacity-80 transition-opacity">
+              <AvatarFallback className="text-base font-semibold bg-black text-white">
+                {firstNameInitial}
+                {lastNameInitial}
+              </AvatarFallback>
+            </Avatar>
+          )}
+        </Link>
+        <div className="flex-1 min-w-0">
+          <Link href={`/employers/${employer._id}`} className="hover:underline">
+            <h3 className="font-semibold text-gray-900 leading-snug line-clamp-2">
+              {organisationName(employer?.role, employer?.profile) || t("unknownClub")}
+            </h3>
+          </Link>
+          <div className="flex items-center gap-1 text-gray-500 text-xs mt-1">
+            <MapPin className="w-3 h-3 shrink-0" />
+            <span className="truncate">
+              {(employerHasField(employer?.role, "location") ? employer?.profile?.location : employer?.profile?.country) || t("notAvailable")}
+            </span>
           </div>
-        </div>
-
-        <div className="flex gap-2 items-center flex-wrap">
-          <span className="rounded-full text-green-500 border border-green-500 px-2 py-1 text-xs flex items-center gap-1">
-            <ShieldCheck className="w-4 h-4" />
+          <span className="mt-2 inline-flex items-center gap-1 rounded-full border border-green-500 px-2 py-0.5 text-xs text-green-600">
+            <ShieldCheck className="w-3 h-3" />
             {t("verified")}
           </span>
-          <span className="rounded-full border border-black  px-2 py-1 text-xs">
-            {employerName}
-          </span>
         </div>
-      </div>
-
-      {/* Bottom section with applicant count, salary, and time */}
-      <div className="flex items-center justify-between flex-grow">
-        <div className="flex flex-col gap-4 py-4">
-          <div className="text-gray-600 text-sm">
-            <Star className="w-4 h-4 inline-block text-yellow-500 mr-2" />
-            <span className="font-bold">{t("activeJobPosts")}</span>{" "}
-            {employer?.activeJobCount || 0}
+        <div className="shrink-0 border-l border-gray-200 pl-3 space-y-3 text-xs text-gray-500">
+          <div>
+            <p className="flex items-center gap-1 text-sm font-bold text-gray-900">
+              <Briefcase className="w-4 h-4" />
+              {employer?.activeJobCount || 0}
+            </p>
+            <p>{t("jobPosts")}</p>
           </div>
-          <div className="text-gray-600 text-sm">
-            <Users className="w-4 h-4 inline-block text-gray-500 mr-2" />
-            <span className="font-bold">{t("followers")}</span> {followerCount}
+          <div>
+            <p className="flex items-center gap-1 text-sm font-bold text-gray-900">
+              <Users className="w-4 h-4" />
+              {followerCount}
+            </p>
+            <p>{t("followersShort")}</p>
           </div>
         </div>
       </div>
 
       {/* Footer - Always at bottom */}
-      <div className="border-t border-gray-200 pt-4 flex gap-2 items-center mt-auto">
+      <div className="border-t border-gray-200 pt-3 flex gap-2 items-center mt-auto">
         <Button
           onClick={handleFollow}
           disabled={isLoading}
           variant="outline"
-          className={`w-1/2 hover:scale-105 transition-transform duration-200 font-semibold px-3 py-3 whitespace-normal h-auto min-h-9 ${
+          className={`w-1/2 hover:scale-105 transition-transform duration-200 font-semibold px-3 py-2 whitespace-normal h-auto min-h-9 ${
             isFollowing ? "bg-green-50 border-green-500 text-green-700" : ""
           }`}
         >

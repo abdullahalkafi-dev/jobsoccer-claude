@@ -71,6 +71,8 @@
     "following": "Abonnement...",
     "unfollow": "Ne plus suivre",
     "follow": "Suivre",
-    "loginMessage": "Veuillez vous connecter pour interagir avec les employeurs."
+    "loginMessage": "Veuillez vous connecter pour interagir avec les employeurs.",
+    "jobPosts": "Offres",
+    "followersShort": "Abonnés"
   }
 }

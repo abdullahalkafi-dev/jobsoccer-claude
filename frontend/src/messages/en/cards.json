@@ -71,6 +71,8 @@
     "following": "Following...",
     "unfollow": "Unfollow",
     "follow": "Follow",
-    "loginMessage": "Please log in to interact with employers."
+    "loginMessage": "Please log in to interact with employers.",
+    "jobPosts": "Job Posts",
+    "followersShort": "Followers"
   }
 }

@@ -1,12 +1,13 @@
 {
-  "dreamTeam": {
-    "title": "Encuentra tu próxima oportunidad",
-    "imageAlt": "Empleadores",
-    "employers": "Empleadores",
-    "seeAll": "Ver todo"
-  },
   "page": {
-    "seeAll": "Ver todo"
+    "seeAll": "Ver todo",
+    "professionalClubs": "Clubes profesionales",
+    "amateurClubs": "Clubes aficionados",
+    "academies": "Academias",
+    "highSchools": "Institutos de secundaria",
+    "colleges": "Universidades",
+    "agents": "Agentes",
+    "consultingCompanies": "Consultoras"
   },
   "search": {
     "results": "Resultados de búsqueda",
@@ -118,5 +119,19 @@
     "previous": "Anterior",
     "next": "Siguiente",
     "pageOf": "Página {page} de {total}"
+  },
+  "hero": {
+    "title": "Descubre <yellow>empleadores del fútbol</yellow>",
+    "text": "Explora clubes, academias, federaciones y organizaciones de fútbol de todo el mundo. Conecta con empleadores y descubre hasta dónde puede llevarte tu carrera."
+  },
+  "trust": {
+    "verifiedTitle": "Empleadores verificados",
+    "verifiedText": "Organizaciones auténticas y revisadas",
+    "connectionTitle": "Contacto directo",
+    "connectionText": "Sigue y envía mensajes a empleadores",
+    "opportunitiesTitle": "Oportunidades activas",
+    "opportunitiesText": "Descubre organizaciones con puestos abiertos",
+    "reachTitle": "Alcance global",
+    "reachText": "Clubes y organizaciones de todo el mundo"
   }
 }

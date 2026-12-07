@@ -30,9 +30,11 @@ import { Spinner } from "../ui/spinner";
 
 type JobCardProps = {
   job: TJob;
+  /** "row" is the compact list entry in the Candidates page banner. */
+  variant?: "card" | "row";
 };
 
-export function JobCard({ job }: JobCardProps) {
+export function JobCard({ job, variant = "card" }: JobCardProps) {
   const t = useTranslations("cards.job");
   const label = useOptionLabel();
   const f = useFormats();
@@ -173,6 +175,70 @@ export function JobCard({ job }: JobCardProps) {
       console.error("Failed to apply:", error);
     }
   };
+  const modals = (
+    <>
+      <UploadResumeModal
+        isOpen={showResumeModal}
+        onClose={() => setShowResumeModal(false)}
+        jobId={jobData.id}
+        onSubmitSuccess={handleResumeSubmitSuccess}
+      />
+
+      {/* Login Required Modal */}
+      <LoginRequiredModal
+        isOpen={showLoginModal}
+        onClose={handleCloseModal}
+        onLogin={handleLogin}
+        message={t("loginMessage")}
+      />
+    </>
+  );
+
+  if (variant === "row") {
+    return (
+      <div className="flex items-center gap-3 rounded-xl border border-gray-200 p-3">
+        <Link href={`/jobs/${jobData.id}`} className="w-12 h-12 shrink-0 rounded-full overflow-hidden border border-gray-200 bg-white flex items-center justify-center">
+          {jobData.image ? (
+            <Image
+              src={imgError ? userPlaceholder : `${process.env.NEXT_PUBLIC_BASE_URL}${jobData.image}`}
+              alt={jobData.company}
+              width={48}
+              height={48}
+              className="w-full h-full object-cover"
+              onError={() => setImgError(true)}
+            />
+          ) : (
+            <span className="text-sm font-semibold">{job.creator.creatorId?.firstName?.charAt(0)}{job.creator.creatorId?.lastName?.charAt(0)}</span>
+          )}
+        </Link>
+        <Link href={`/jobs/${jobData.id}`} className="flex-1 min-w-0" title={t("viewDetails")}>
+          <p className="font-semibold text-sm text-gray-900 truncate">{job.jobTitle}</p>
+          <p className="flex items-center gap-1 text-xs text-gray-500 mt-1">
+            <MapPin className="w-3 h-3 shrink-0" />
+            <span className="truncate">{jobData.location}</span>
+          </p>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-xs text-gray-500">
+            {job.isPremium && <PremiumBadge />}
+            <span className="rounded bg-gray-100 px-2 py-0.5 text-gray-700">
+              {jobData.contractType === "FullTime" ? t("fullTime") : jobData.contractType === "PartTime" ? t("partTime") : jobData.contractType === "Contract" ? t("contract") : t("notSpecified")}
+            </span>
+            <span>{jobData.postedTime}</span>
+            <span>{t("applicants", { count: jobData.applicantCount ?? 0 })}</span>
+          </div>
+        </Link>
+        <div className="flex flex-col items-end gap-2 shrink-0">
+          <button type="button" onClick={handleBookmarkClick} aria-label={t("shortlist")} className="cursor-pointer">
+            <Bookmark className={`w-5 h-5 ${isSaved ? "fill-yellow-400 stroke-yellow-400" : "hover:stroke-yellow-400"}`} />
+          </button>
+          <Button size="sm" disabled={isApplied || isApplyingLoading} onClick={handleApplyClick} className={isApplied ? "bg-green-500 text-white" : ""}>
+            {isApplyingLoading ? <Spinner /> : isApplied ? t("applied") : t("apply")}
+          </Button>
+        </div>
+        {modals}
+      </div>
+    );
+  }
+
   return (
     <div className="bg-linear-to-br from-white to-[#FDF9E3] rounded-xl p-4 shadow-sm border border-gray-100">
       <div className="flex items-center gap-3 mb-4 border-b border-gray-200 pb-4">
@@ -322,20 +388,7 @@ export function JobCard({ job }: JobCardProps) {
         </Button>
       </div>
 
-      <UploadResumeModal
-        isOpen={showResumeModal}
-        onClose={() => setShowResumeModal(false)}
-        jobId={jobData.id}
-        onSubmitSuccess={handleResumeSubmitSuccess}
-      />
-
-      {/* Login Required Modal */}
-      <LoginRequiredModal
-        isOpen={showLoginModal}
-        onClose={handleCloseModal}
-        onLogin={handleLogin}
-        message={t("loginMessage")}
-      />
+      {modals}
     </div>
   );
 }

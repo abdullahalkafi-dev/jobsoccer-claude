@@ -1,7 +1,8 @@
 "use client";
 
-import FindYourDreamTeam from "@/components/candidates/FindYourDreamTeam";
-import PreRecordedVideoInterviewSection from "@/components/candidates/PreRecordedVideoInterviewSection";
+import CandidateHero from "@/components/candidates/CandidateHero";
+import FieldCards from "@/components/candidates/FieldCards";
+import VideoGuideSections from "@/components/candidates/VideoGuideSections";
 import CandidateSection from "@/components/candidates/CandidateSection";
 import React, { useMemo } from "react";
 import { CandidateSearch } from "@/components/search/CandidateSearch";
@@ -93,8 +94,9 @@ function CandidatesPage() {
           <CandidateSearch />
         </div>
         <div className="container mx-auto px-4 md:px-0">
-          <FindYourDreamTeam />
-          <PreRecordedVideoInterviewSection />
+          <CandidateHero />
+          <FieldCards />
+          <VideoGuideSections />
           {Array.from({ length: 6 }).map((_, index) => (
             <LoadingSection key={index} />
           ))}
@@ -112,10 +114,10 @@ function CandidatesPage() {
 
       {/* Main Content */}
       <div className="container mx-auto px-4">
-        <FindYourDreamTeam />
+        <CandidateHero />
+        <FieldCards />
+        <VideoGuideSections />
       </div>
-
-      <PreRecordedVideoInterviewSection />
 
       {/* Candidate Sections */}
       <div className="container mx-auto px-4">

@@ -1,12 +1,13 @@
 {
-  "dreamTeam": {
-    "title": "Find Your Next Opportunity",
-    "imageAlt": "Employers",
-    "employers": "Employers",
-    "seeAll": "See All"
-  },
   "page": {
-    "seeAll": "See All"
+    "seeAll": "See All",
+    "professionalClubs": "Professional Clubs",
+    "amateurClubs": "Amateur Clubs",
+    "academies": "Academies",
+    "highSchools": "High Schools",
+    "colleges": "Colleges and Universities",
+    "agents": "Agents",
+    "consultingCompanies": "Consulting Companies"
   },
   "search": {
     "results": "Search Results",
@@ -118,5 +119,19 @@
     "previous": "Previous",
     "next": "Next",
     "pageOf": "Page {page} of {total}"
+  },
+  "hero": {
+    "title": "Discover soccer <yellow>employers</yellow>",
+    "text": "Explore clubs, academies, federations, and soccer organizations worldwide. Connect with employers and discover where your career could take you."
+  },
+  "trust": {
+    "verifiedTitle": "Verified Employers",
+    "verifiedText": "Authentic and reviewed organizations",
+    "connectionTitle": "Direct Connection",
+    "connectionText": "Follow and message employers",
+    "opportunitiesTitle": "Active Opportunities",
+    "opportunitiesText": "Discover organizations with open roles",
+    "reachTitle": "Global Reach",
+    "reachText": "Clubs and organizations worldwide"
   }
 }

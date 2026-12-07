@@ -26,10 +26,12 @@ function EmployerSearchPageContent() {
     const searchTerm = searchParams.get("searchTerm");
     const role = searchParams.get("role");
     const country = searchParams.get("country");
+    const activeJobs = searchParams.get("activeJobs");
 
     if (searchTerm) urlFilters.searchTerm = searchTerm;
     if (role) urlFilters.role = role;
     if (country) urlFilters.country = country;
+    if (activeJobs) urlFilters.activeJobs = activeJobs;
 
     setFilters(urlFilters);
   }, [searchParams]);
@@ -41,7 +43,7 @@ function EmployerSearchPageContent() {
     <div>
       {/* Search Section */}
       <div className="bg-[#F7F6F2]">
-        <EmployerSearch />
+        <EmployerSearch defaultActiveJobs={searchParams.get("activeJobs") === "true"} />
       </div>
 
       {/* Results Section */}

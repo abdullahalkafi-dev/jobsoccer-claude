@@ -9,7 +9,8 @@
     "location": "Localisation",
     "anyCountry": "Tous les pays",
     "search": "Rechercher",
-    "popular": "Recherches populaires :"
+    "popular": "Recherches populaires :",
+    "withActiveJobs": "Avec offres actives"
   },
   "filters": {
     "premiumOpportunities": "Opportunités Premium",

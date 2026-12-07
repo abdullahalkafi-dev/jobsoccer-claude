@@ -71,6 +71,8 @@
     "following": "Siguiendo...",
     "unfollow": "Dejar de seguir",
     "follow": "Seguir",
-    "loginMessage": "Inicia sesión para interactuar con los empleadores."
+    "loginMessage": "Inicia sesión para interactuar con los empleadores.",
+    "jobPosts": "Ofertas",
+    "followersShort": "Seguidores"
   }
 }
