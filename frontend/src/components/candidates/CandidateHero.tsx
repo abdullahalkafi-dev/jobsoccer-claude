@@ -27,11 +27,11 @@ const CandidateHero = () => {
           fill
           priority
           sizes="(min-width: 1024px) 66vw, 100vw"
-          className="object-cover object-[70%_top]"
+          className="object-cover object-right-top"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#07111f] via-[#07111f]/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07111f] via-[#07111f]/40 to-transparent" />
         <div className="relative p-6 md:p-8">
-          <h1 className="text-3xl md:text-5xl font-extrabold uppercase leading-tight max-w-md">
+          <h1 className="text-3xl md:text-4xl xl:text-5xl font-extrabold uppercase leading-tight max-w-lg">
             {t.rich("title", {
               yellow: (chunks) => <span className="block text-yellow-300">{chunks}</span>,
             })}
