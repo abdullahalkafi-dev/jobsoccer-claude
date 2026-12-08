@@ -173,7 +173,7 @@ export function EmployerCard({ employer }: { employer: IEmployer }) {
           onClick={handleFollow}
           disabled={isLoading}
           variant="outline"
-          className={`w-1/2 hover:scale-105 transition-transform duration-200 font-semibold px-3 py-2 whitespace-normal h-auto min-h-9 ${
+          className={`flex-1 min-w-0 hover:scale-105 transition-transform duration-200 font-semibold px-3 py-2 whitespace-normal h-auto min-h-9 ${
             isFollowing ? "bg-green-50 border-green-500 text-green-700" : ""
           }`}
         >
@@ -189,7 +189,7 @@ export function EmployerCard({ employer }: { employer: IEmployer }) {
         <StartChatButton
           userId={employer._id}
           userName={employerName}
-          className="w-1/2 hover:scale-105 transition-transform duration-200 font-semibold px-6 py-3"
+          className="flex-1 min-w-0 hover:scale-105 transition-transform duration-200 font-semibold px-3 py-3"
         />
       </div>
 
