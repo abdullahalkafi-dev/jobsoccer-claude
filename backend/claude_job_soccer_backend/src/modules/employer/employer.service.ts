@@ -110,7 +110,7 @@ const searchEmployers = async (
 
   // Get users matching the criteria
   const users = await User.find(userQuery)
-    .sort(sortBy as string)
+    .sort(`${sortBy} _id`) // _id keeps equal dates in the same order on every page
     .skip((Number(page) - 1) * Number(limit))
     .limit(Number(limit))
     .lean();
