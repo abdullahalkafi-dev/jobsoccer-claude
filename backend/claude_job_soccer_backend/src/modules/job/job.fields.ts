@@ -29,7 +29,7 @@ const JOB_FIELDS: Record<string, { jobCategory?: string[]; position?: string[] }
     ],
   },
   analysts: { position: ["Video Analyst", "Data Analyst"] },
-  "fitness-medical": { position: ["Nutritionist"] },
+  "fitness-nutrition": { position: ["Nutritionist"] },
   scouting: { position: ["Scout"] },
   administration: {
     position: [

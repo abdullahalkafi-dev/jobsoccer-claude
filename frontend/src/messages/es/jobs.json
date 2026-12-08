@@ -3,14 +3,20 @@
     "jobTitle": "Buscar por título del empleo",
     "jobCategory": "Selecciona una categoría de empleo",
     "category": "Selecciona una categoría",
-    "candidates": "Buscar candidatos",
     "employers": "Buscar empleadores",
     "employerCategory": "Selecciona una categoría de empleador",
     "location": "Ubicación",
     "anyCountry": "Cualquier país",
     "search": "Buscar",
     "popular": "Búsquedas populares:",
-    "withActiveJobs": "Con empleos activos"
+    "withActiveJobs": "Con empleos activos",
+    "everything": "Busca empleos, candidatos o clubes",
+    "type": {
+      "all": "Todo",
+      "jobs": "Empleos",
+      "candidates": "Candidatos",
+      "clubs": "Clubes"
+    }
   },
   "filters": {
     "premiumOpportunities": "Oportunidades Premium",
@@ -99,7 +105,8 @@
     "noNewJobs": "No hay empleos nuevos disponibles",
     "allJobs": "Todos los empleos",
     "noJobs": "No hay empleos disponibles",
-    "loading": "Cargando..."
+    "loading": "Cargando...",
+    "results": "Resultados de la búsqueda"
   },
   "detail": {
     "notFound": "Empleo no encontrado",
@@ -143,5 +150,16 @@
     "findMore": "Buscar más empleos",
     "noSaved": "No se encontraron empleos guardados.",
     "noApplied": "No se encontraron empleos a los que te hayas postulado."
+  },
+  "results": {
+    "title": "Resultados de la búsqueda",
+    "for": "Resultados de «{value}»",
+    "jobs": "Empleos",
+    "candidates": "Candidatos",
+    "clubs": "Clubes",
+    "seeAll": "Ver todo",
+    "noneTitle": "No se ha encontrado nada",
+    "noneHint": "Prueba con otra palabra u otro país",
+    "failed": "No se han podido cargar algunos resultados. Inténtalo de nuevo."
   }
 }

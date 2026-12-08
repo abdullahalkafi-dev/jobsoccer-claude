@@ -3,14 +3,20 @@
     "jobTitle": "Search by job title",
     "jobCategory": "Select job category",
     "category": "Select category",
-    "candidates": "Search candidates",
     "employers": "Search Employers",
     "employerCategory": "Select employer category",
     "location": "Location",
     "anyCountry": "Any country",
     "search": "Search",
     "popular": "Popular Searches:",
-    "withActiveJobs": "With Active Jobs"
+    "withActiveJobs": "With Active Jobs",
+    "everything": "Search jobs, candidates or clubs",
+    "type": {
+      "all": "All",
+      "jobs": "Jobs",
+      "candidates": "Candidates",
+      "clubs": "Clubs"
+    }
   },
   "filters": {
     "premiumOpportunities": "Premium opportunities",
@@ -99,7 +105,8 @@
     "noNewJobs": "No new jobs available",
     "allJobs": "All Jobs",
     "noJobs": "No jobs available",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "results": "Search Results"
   },
   "detail": {
     "notFound": "Job not found",
@@ -143,5 +150,16 @@
     "findMore": "Find More Jobs",
     "noSaved": "No saved jobs found.",
     "noApplied": "No applied jobs found."
+  },
+  "results": {
+    "title": "Search Results",
+    "for": "Results for “{value}”",
+    "jobs": "Jobs",
+    "candidates": "Candidates",
+    "clubs": "Clubs",
+    "seeAll": "See all",
+    "noneTitle": "Nothing found",
+    "noneHint": "Try another word or another country",
+    "failed": "Some results could not be loaded. Please try again."
   }
 }

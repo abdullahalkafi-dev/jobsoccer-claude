@@ -19,7 +19,10 @@
     "noneTitle": "No employers found",
     "noneHint": "Try adjusting your search criteria to find more employers",
     "showingAll": "Showing all {count, plural, one {# result} other {# results}}",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {total}"
   },
   "detail": {
     "loginToFollow": "Please log in to follow employers",

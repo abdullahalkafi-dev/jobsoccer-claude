@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import administration from "@/assets/design/field-administration.webp";
 import analysts from "@/assets/design/field-analysts.webp";
 import coaches from "@/assets/design/field-coaches.webp";
-import fitnessMedical from "@/assets/design/field-fitness-medical.webp";
+import fitnessNutrition from "@/assets/design/field-fitness-nutrition.webp";
 import players from "@/assets/design/field-players.webp";
 import scouting from "@/assets/design/field-scouting.webp";
 
@@ -14,7 +14,7 @@ const FIELDS: { key: string; image: StaticImageData }[] = [
   { key: "players", image: players },
   { key: "coaches", image: coaches },
   { key: "analysts", image: analysts },
-  { key: "fitness-medical", image: fitnessMedical },
+  { key: "fitness-nutrition", image: fitnessNutrition },
   { key: "scouting", image: scouting },
   { key: "administration", image: administration },
 ];

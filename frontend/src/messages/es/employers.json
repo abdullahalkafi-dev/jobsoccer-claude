@@ -19,7 +19,10 @@
     "noneTitle": "No se encontraron empleadores",
     "noneHint": "Prueba a ajustar los criterios de búsqueda para encontrar más empleadores",
     "showingAll": "Mostrando {count, plural, one {# resultado} other {# resultados}}",
-    "loading": "Cargando..."
+    "loading": "Cargando...",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "pageOf": "Página {page} de {total}"
   },
   "detail": {
     "loginToFollow": "Inicia sesión para seguir a empleadores",

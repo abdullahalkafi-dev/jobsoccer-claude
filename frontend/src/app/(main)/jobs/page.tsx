@@ -75,9 +75,12 @@ function JobPageContent() {
     setFilters(baseFilters);
   };
 
-  const fieldKey = ["players", "coaches", "analysts", "fitness-medical", "scouting", "administration"].find(
+  const fieldKey = ["players", "coaches", "analysts", "fitness-nutrition", "scouting", "administration"].find(
     (key) => key === filters.field,
   );
+
+  // After a search or a field card, the matching jobs come first
+  const narrowed = !!(filters.field || filters.searchTerm || filters.country || filters.jobCategory);
 
   return (
     <main>
@@ -101,8 +104,8 @@ function JobPageContent() {
 
       {/* Jobs */}
       <div className="container mx-auto px-4">
-        {/* New Jobs (hidden after a field card, so its own results come first) */}
-        <div className={filters.field ? "hidden" : undefined}>
+        {/* New Jobs (hidden after a search or a field card) */}
+        <div className={narrowed ? "hidden" : undefined}>
           <h2 className="text-2xl md:4xl font-bold text-gray-900  my-10">
             <span className="bg-yellow-300 font-semibold px-6 py-3 rounded-md">
               {t("newJobs")}
@@ -130,7 +133,7 @@ function JobPageContent() {
         {/* All Jobs */}
         <div>
           <h2 className="text-2xl md:text-4xl font-semibold my-10">
-            {fieldKey ? fields(fieldKey) : t("allJobs")}
+            {fieldKey ? fields(fieldKey) : narrowed ? t("results") : t("allJobs")}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4 mb-8">
             {allJobsLoading ? (

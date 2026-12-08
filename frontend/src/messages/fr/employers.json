@@ -19,7 +19,10 @@
     "noneTitle": "Aucun employeur trouvé",
     "noneHint": "Essayez de modifier vos critères de recherche pour trouver plus d'employeurs",
     "showingAll": "Affichage de {count, plural, one {# résultat} other {# résultats}}",
-    "loading": "Chargement..."
+    "loading": "Chargement...",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pageOf": "Page {page} sur {total}"
   },
   "detail": {
     "loginToFollow": "Veuillez vous connecter pour suivre des employeurs",

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, Suspense } from "react";
+import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { EmployerSearch } from "@/components/search/EmploerSearch";
 import { EmployerCard } from "@/components/cards/EmployerCard";
@@ -10,34 +10,32 @@ import { CardSkeleton } from "@/components/skeleton/CardSkeleton";
 import { Building2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useOptionLabel } from "@/i18n/options";
+import { Pager } from "@/components/search/Pager";
+import { usePageOfSearch } from "@/hooks/usePageOfSearch";
 
 function EmployerSearchPageContent() {
   const t = useTranslations("employers.search");
   const label = useOptionLabel();
   const searchParams = useSearchParams();
-  const [filters, setFilters] = useState<Record<string, string>>({});
 
-  const { data: employersData, isLoading } = useGetEmployersQuery(filters);
+  // The filters are the URL, so the first request already has them
+  const filters: Record<string, string> = {};
+  for (const key of ["searchTerm", "role", "country", "activeJobs"]) {
+    const value = searchParams.get(key);
+    if (value) filters[key] = value;
+  }
 
-  // Initialize filters from URL params
-  useEffect(() => {
-    const urlFilters: Record<string, string> = {};
-
-    const searchTerm = searchParams.get("searchTerm");
-    const role = searchParams.get("role");
-    const country = searchParams.get("country");
-    const activeJobs = searchParams.get("activeJobs");
-
-    if (searchTerm) urlFilters.searchTerm = searchTerm;
-    if (role) urlFilters.role = role;
-    if (country) urlFilters.country = country;
-    if (activeJobs) urlFilters.activeJobs = activeJobs;
-
-    setFilters(urlFilters);
-  }, [searchParams]);
+  const [page, setPage] = usePageOfSearch(searchParams.toString());
+  const { currentData: employersData, isFetching } = useGetEmployersQuery({
+    ...filters,
+    page: String(page),
+    limit: "12",
+  });
+  const isLoading = isFetching && !employersData;
 
   const employers = employersData?.data || [];
-  const totalEmployers = employers.length;
+  const totalEmployers = employersData?.meta?.total ?? employers.length;
+  const totalPages = employersData?.meta?.totalPage ?? 1;
 
   return (
     <div>
@@ -130,13 +128,21 @@ function EmployerSearchPageContent() {
           )}
         </div>
 
-        {/* Load More / Pagination (Optional - can be added later) */}
-        {employers.length > 0 && (
-          <div className="text-center py-8">
-            <p className="text-sm text-gray-500">
-              {t("showingAll", { count: totalEmployers })}
-            </p>
-          </div>
+        {totalPages > 1 ? (
+          <Pager
+            page={page}
+            totalPages={totalPages}
+            onChange={setPage}
+            labels={{ previous: t("previous"), next: t("next"), pageOf: t("pageOf", { page, total: totalPages }) }}
+          />
+        ) : (
+          employers.length > 0 && (
+            <div className="text-center py-8">
+              <p className="text-sm text-gray-500">
+                {t("showingAll", { count: totalEmployers })}
+              </p>
+            </div>
+          )
         )}
       </div>
     </div>

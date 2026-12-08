@@ -5,7 +5,7 @@ import FieldCards from "@/components/candidates/FieldCards";
 import VideoGuideSections from "@/components/candidates/VideoGuideSections";
 import CandidateSection from "@/components/candidates/CandidateSection";
 import React, { useMemo } from "react";
-import { CandidateSearch } from "@/components/search/CandidateSearch";
+import { UnifiedSearch } from "@/components/search/UnifiedSearch";
 import { useGetCandidateFeaturedQuery } from "@/redux/features/candidate/candidateApi";
 import { ICandidate } from "@/types/user";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -91,7 +91,7 @@ function CandidatesPage() {
     return (
       <div>
         <div className="bg-[#F7F6F2]">
-          <CandidateSearch />
+          <UnifiedSearch />
         </div>
         <div className="container mx-auto px-4 md:px-0">
           <CandidateHero />
@@ -109,7 +109,7 @@ function CandidatesPage() {
     <div>
       {/* Search Section */}
       <div className="bg-[#F7F6F2]">
-        <CandidateSearch />
+        <UnifiedSearch />
       </div>
 
       {/* Main Content */}

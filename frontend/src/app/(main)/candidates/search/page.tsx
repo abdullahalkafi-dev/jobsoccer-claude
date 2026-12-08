@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useEffect, useState, Suspense } from "react";
+import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { CandidateSearch } from "@/components/search/CandidateSearch";
+import { UnifiedSearch } from "@/components/search/UnifiedSearch";
+import { Pager } from "@/components/search/Pager";
+import { usePageOfSearch } from "@/hooks/usePageOfSearch";
 import CandidateCard from "@/components/cards/CandidateCard";
 import { useGetCandidatesQuery } from "@/redux/features/candidate/candidateApi";
 import { ICandidate } from "@/types/user";
@@ -15,29 +17,21 @@ function CandidateSearchPageContent() {
   const t = useTranslations("candidates.search");
   const label = useOptionLabel();
   const searchParams = useSearchParams();
-  const [filters, setFilters] = useState<Record<string, string>>({});
 
-  const [page, setPage] = useState(1);
-  const { data: candidatesData, isLoading } = useGetCandidatesQuery({
+  // The filters are the URL, so the first request already has them
+  const filters: Record<string, string> = {};
+  for (const key of ["searchTerm", "role", "country"]) {
+    const value = searchParams.get(key);
+    if (value) filters[key] = value;
+  }
+
+  const [page, setPage] = usePageOfSearch(searchParams.toString());
+  const { currentData: candidatesData, isFetching } = useGetCandidatesQuery({
     ...filters,
     page: String(page),
+    limit: "12",
   });
-
-  // Initialize filters from URL params
-  useEffect(() => {
-    const urlFilters: Record<string, string> = {};
-
-    const searchTerm = searchParams.get("searchTerm");
-    const role = searchParams.get("role");
-    const country = searchParams.get("country");
-
-    if (searchTerm) urlFilters.searchTerm = searchTerm;
-    if (role) urlFilters.role = role;
-    if (country) urlFilters.country = country;
-
-    setFilters(urlFilters);
-    setPage(1);
-  }, [searchParams]);
+  const isLoading = isFetching && !candidatesData;
 
   const candidates = candidatesData?.data || [];
   const totalCandidates = candidatesData?.meta?.total ?? candidates.length;
@@ -47,7 +41,12 @@ function CandidateSearchPageContent() {
     <div>
       {/* Search Section */}
       <div className="bg-[#F7F6F2]">
-        <CandidateSearch />
+        <UnifiedSearch
+          key={searchParams.toString()}
+          defaultType="candidates"
+          defaultTerm={filters.searchTerm}
+          defaultCountry={filters.country}
+        />
       </div>
 
       {/* Results Section */}
@@ -135,32 +134,13 @@ function CandidateSearchPageContent() {
         </div>
 
         {/* Pagination */}
-        {candidates.length > 0 && (
-          <div className="flex items-center justify-center gap-4 py-8">
-            <button
-              disabled={page <= 1}
-              onClick={() => {
-                setPage(page - 1);
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              className="px-4 py-2 text-sm rounded-lg border border-gray-300 bg-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50"
-            >
-              {t("previous")}
-            </button>
-            <span className="text-sm text-gray-600">
-              {t("pageOf", { page, total: totalPages })}
-            </span>
-            <button
-              disabled={page >= totalPages}
-              onClick={() => {
-                setPage(page + 1);
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              className="px-4 py-2 text-sm rounded-lg border border-gray-300 bg-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50"
-            >
-              {t("next")}
-            </button>
-          </div>
+        {totalPages > 1 && (
+          <Pager
+            page={page}
+            totalPages={totalPages}
+            onChange={setPage}
+            labels={{ previous: t("previous"), next: t("next"), pageOf: t("pageOf", { page, total: totalPages }) }}
+          />
         )}
       </div>
     </div>
