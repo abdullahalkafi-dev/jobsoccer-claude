@@ -1,4 +1,3 @@
-import { accentInsensitiveRegex, escapedRegex } from "../../shared/util/searchRegex";
 import { StatusCodes } from "http-status-codes";
 import AppError from "../../errors/AppError";
 import { User } from "../user/user.model";
@@ -21,6 +20,8 @@ import { ProfessionalClubEmployerProfile } from "./professionalClubEmployerProfi
 // Import models for filtering and counting
 import { Follow } from "../follow/follow.model";
 import { Job } from "../job/job.model";
+import { personNameCondition, searchWords } from "../../shared/util/searchWords";
+import { EMPLOYER_PROFILE_MODELS, findOrganisationProfileIds } from "./organisationSearch";
 
 /**
  * Get employer model based on role
@@ -68,13 +69,7 @@ const searchEmployers = async (
     sortBy = "-createdAt",
   } = query;
 
-  // Record search term for history tracking
-  if (searchTerm) {
-    await SearchHistoryService.recordSearch(
-      SearchEntityType.EMPLOYER,
-      searchTerm as string
-    );
-  }
+  const words = searchWords(searchTerm);
 
   // Build base user query for employers only
   let userQuery: any = {
@@ -93,12 +88,24 @@ const searchEmployers = async (
     userQuery._id = { $in: await Job.distinct("creator.creatorId", { status: "active" }) };
   }
 
-  // Search by name (firstName or lastName)
-  if (searchTerm) {
-    userQuery.$or = [
-      { firstName: accentInsensitiveRegex(String(searchTerm)) },
-      { lastName: accentInsensitiveRegex(String(searchTerm)) },
-    ];
+  const conditions: any[] = [];
+
+  // Search by the club / school / company name, or by the contact person's name
+  if (words.length) {
+    const organisationIds = await findOrganisationProfileIds(words);
+    conditions.push({ $or: [{ profileId: { $in: organisationIds } }, personNameCondition(words)] });
+  }
+
+  // The country is saved on the profile: narrow the users before paging, so no match is lost
+  if (country) {
+    const ids = await Promise.all(
+      EMPLOYER_PROFILE_MODELS.map((model) => model.distinct("_id", { country: String(country) }))
+    );
+    conditions.push({ profileId: { $in: ids.flat().map(String) } });
+  }
+
+  if (conditions.length) {
+    userQuery.$and = conditions;
   }
 
   // Get users matching the criteria
@@ -107,18 +114,6 @@ const searchEmployers = async (
     .skip((Number(page) - 1) * Number(limit))
     .limit(Number(limit))
     .lean();
-
-  if (users.length === 0) {
-    return {
-      result: [],
-      meta: {
-        page: Number(page),
-        limit: Number(limit),
-        total: 0,
-        totalPage: 0,
-      },
-    };
-  }
 
   // Get followed employer IDs for authenticated users (single query)
   const followedIdSet = new Set<string>();
@@ -207,12 +202,6 @@ const searchEmployers = async (
   const employersWithProfiles = users
     .map((user) => {
       const profile = profileMap.get(user.profileId);
-
-      // Filter by country if specified
-      if (country && profile && (profile as any).country !== country) {
-        return null;
-      }
-
       const userId = user._id.toString();
 
       return {
@@ -228,12 +217,16 @@ const searchEmployers = async (
         followerCount: followerCountMap.get(userId) || 0,
         isFollowing: followedIdSet.has(userId),
       };
-    })
-    .filter((employer) => employer !== null);
+    });
 
   // Count total for pagination
   const total = await User.countDocuments(userQuery);
   const totalPage = Math.ceil(total / Number(limit));
+
+  // Only searches that found someone feed "popular searches"
+  if (words.length && total > 0 && Number(page) === 1) {
+    await SearchHistoryService.recordSearch(SearchEntityType.EMPLOYER, words.join(" "));
+  }
 
   return {
     result: employersWithProfiles,

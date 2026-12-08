@@ -1,4 +1,6 @@
 import { jobFieldFilter } from "./job.fields";
+import { jobWordCondition, rankJobMatches, searchWords } from "../../shared/util/searchWords";
+import { findOrganisationUserIds } from "../employer/organisationSearch";
 import { accentInsensitiveRegex } from "../../shared/util/searchRegex";
 import { Job } from "./job.model";
 import { IJob, JobStatus } from "./job.interface";
@@ -45,9 +47,11 @@ const getAllJobs = async (query: Record<string, any>, userId?: string) => {
   // Build base query object
   const queryFilter: any = {};
 
-  // Use text search if searchTerm is provided (FAST - uses text index)
-  if (query.searchTerm) {
-    queryFilter.$text = { $search: query.searchTerm };
+  // Every word must be found in the job itself or in the name of the club that posted it
+  const words = searchWords(query.searchTerm);
+  const clubIdsByWord = await Promise.all(words.map((word) => findOrganisationUserIds([word])));
+  if (words.length) {
+    queryFilter.$and = words.map((word, i) => jobWordCondition(word, clubIdsByWord[i]));
   }
 
   // Status filter (default to active) - IMPORTANT: Put this first for index usage
@@ -98,27 +102,34 @@ const getAllJobs = async (query: Record<string, any>, userId?: string) => {
       : query.sortBy;
     const sortOrder = query.sortBy.startsWith('-') ? -1 : 1;
     sortBy = { [sortField]: sortOrder };
-  } else if (query.searchTerm) {
-    // Sort by text relevance score when searching
-    sortBy = { score: { $meta: "textScore" } };
   }
 
-  // Build the query with projection for text score if needed
-  let selectFields: any = {};
-  if (query.searchTerm) {
-    selectFields.score = { $meta: "textScore" };
-  }
+  // A search without an explicit sort shows the best matches first: order the ids, then load
+  // only the wanted page
+  const findPage = async () => {
+    const withCreator = (filter: any) =>
+      Job.find(filter).populate("creator.creatorId", "firstName lastName email profileImage role");
+
+    if (!words.length || query.sortBy) {
+      return withCreator(queryFilter).sort(sortBy).skip(skip).limit(limit).lean().exec();
+    }
+
+    const matches = await Job.find(queryFilter)
+      .select("jobTitle position creator.creatorId")
+      .sort({ createdAt: -1, _id: 1 })
+      .lean()
+      .exec();
+    const ids = rankJobMatches(matches, words, clubIdsByWord)
+      .slice(skip, skip + limit)
+      .map((job) => job._id);
+    const loaded = await withCreator({ _id: { $in: ids } }).lean().exec();
+    const byId = new Map(loaded.map((job) => [String(job._id), job]));
+    return ids.map((id) => byId.get(String(id))!).filter(Boolean);
+  };
 
   // Execute queries in parallel for better performance
   const [jobs, total, savedJobIds, appliedJobIds] = await Promise.all([
-    Job.find(queryFilter)
-      .select(selectFields)
-      .sort(sortBy)
-      .skip(skip)
-      .limit(limit)
-      .populate("creator.creatorId", "firstName lastName email profileImage role")
-      .lean()
-      .exec(),
+    findPage(),
     Job.countDocuments(queryFilter).exec(),
     // Get saved job IDs if user is authenticated
     userId
@@ -139,6 +150,13 @@ const getAllJobs = async (query: Record<string, any>, userId?: string) => {
   // Create Sets for O(1) lookup performance
   const savedJobIdSet = new Set(savedJobIds.map(s => s.jobId.toString()));
   const appliedJobIdSet = new Set(appliedJobIds.map(a => a.jobId.toString()));
+
+  // Only searches that found a job feed "popular searches" (not awaited: it must not slow the list)
+  if (words.length && total > 0 && page === 1) {
+    SearchHistoryService.recordSearch(SearchEntityType.JOB, words.join(" ")).catch(err =>
+      console.error('Failed to record search history:', err)
+    );
+  }
 
   // Add isApplied and isSaved fields to each job
   const jobsWithStatus = jobs.map(job => ({

@@ -1,4 +1,3 @@
-import { accentInsensitiveRegex, escapedRegex } from "../../shared/util/searchRegex";
 import type { Lang } from "../../shared/i18n";
 import { StatusCodes } from "http-status-codes";
 import { qualityFor, toPublicQuality } from "../profileQuality/profileQuality.view";
@@ -18,6 +17,7 @@ import { getCandidateModel } from "../../shared/util/getCandidateModel";
 import { Follow } from "../follow/follow.model";
 import { AdminVerification } from "../adminVerification/adminVerification.model";
 import { CandidateResume } from "../candidateResume/candidateResume.model";
+import { personNameCondition, searchWords } from "../../shared/util/searchWords";
 
 /**
  * Search candidates by name, category, and country, best Profile Quality first
@@ -36,13 +36,7 @@ const searchCandidates = async (
 ) => {
   const { searchTerm, role, country, page = 1, limit = 10 } = query;
 
-  // Record search term for history tracking
-  if (searchTerm) {
-    await SearchHistoryService.recordSearch(
-      SearchEntityType.CANDIDATE,
-      searchTerm as string
-    );
-  }
+  const words = searchWords(searchTerm);
 
   // Build base user query for candidates only
   let userQuery: any = {
@@ -57,12 +51,18 @@ const searchCandidates = async (
     userQuery.role = role;
   }
 
-  // Search by name (firstName or lastName)
-  if (searchTerm) {
-    userQuery.$or = [
-      { firstName: accentInsensitiveRegex(String(searchTerm)) },
-      { lastName: accentInsensitiveRegex(String(searchTerm)) },
-    ];
+  // Search by name: every word must be in the first or last name
+  if (words.length) {
+    Object.assign(userQuery, personNameCondition(words));
+  }
+
+  // The country is saved on the profile: narrow the users before paging, so no match is lost
+  if (country) {
+    const roles = role ? [role as CandidateRole] : Object.values(CandidateRole);
+    const ids = await Promise.all(
+      roles.map((r) => (getCandidateModel(r) as any).distinct("_id", { country: String(country) }))
+    );
+    userQuery.profileId = { $in: ids.flat().map(String) };
   }
 
   // Higher Profile Quality ranks higher (client decision). Featured candidates are a separate,
@@ -122,12 +122,7 @@ const searchCandidates = async (
   const candidatesWithProfiles = await Promise.all(
     users.map(async (user) => {
       const candidateModel = getCandidateModel(user.role as CandidateRole);
-      let profile = await candidateModel.findById(user.profileId).lean();
-
-      // Filter by country if specified
-      if (country && profile && (profile as any).country !== country) {
-        return null;
-      }
+      const profile = await candidateModel.findById(user.profileId).lean();
 
       const userId_str = user._id.toString();
 
@@ -151,17 +146,17 @@ const searchCandidates = async (
     })
   );
 
-  // Filter out null values (candidates that didn't match country filter)
-  const filteredCandidates = candidatesWithProfiles.filter(
-    (candidate) => candidate !== null
-  );
-
   // Count total for pagination
   const total = await User.countDocuments(userQuery);
   const totalPage = Math.ceil(total / Number(limit));
 
+  // Only searches that found someone feed "popular searches"
+  if (words.length && total > 0 && Number(page) === 1) {
+    await SearchHistoryService.recordSearch(SearchEntityType.CANDIDATE, words.join(" "));
+  }
+
   return {
-    result: filteredCandidates,
+    result: candidatesWithProfiles,
     meta: {
       page: Number(page),
       limit: Number(limit),
