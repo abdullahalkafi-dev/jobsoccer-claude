@@ -229,7 +229,7 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
               <div className="flex w-fit flex-col gap-2">
               {quality !== null && (
                 <div
-                  className="flex items-center gap-1.5 text-sm text-gray-600"
+                  className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-gray-600"
                 >
                   <span className="text-sm text-gray-600">{t("profileQuality")}</span>
                   <QualityStars quality={quality} />
