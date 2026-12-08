@@ -59,9 +59,9 @@ export function CandidateSearch() {
     <div className="bg-[#F7F6F2] px-4 py-8">
       {/* Main Search Container */}
       <div className="container mx-auto pb-4 flex items-center justify-center">
-        <div className="w-full md:w-auto flex flex-col p-2 md:flex-row gap-2 items-center justify-center rounded-2xl border border-gray-100 bg-white">
+        <div className="w-full xl:w-auto max-w-3xl xl:max-w-none flex flex-col p-2 md:flex-row md:flex-wrap xl:flex-nowrap gap-2 items-center justify-center rounded-2xl border border-gray-100 bg-white">
           {/* Search Input */}
-          <div className="relative w-full lg:w-64 border md:border-none rounded-lg">
+          <div className="relative w-full md:flex-1 md:min-w-64 xl:flex-none xl:w-64 border md:border-none rounded-lg">
             <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
             <Input
               placeholder={t("candidates")}
@@ -74,7 +74,7 @@ export function CandidateSearch() {
 
           {/* Category Select */}
           <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-            <SelectTrigger className="w-full lg:w-64 border py-6 md:py-0  md:border-none shadow-none">
+            <SelectTrigger className="w-full md:flex-1 md:min-w-64 xl:flex-none xl:w-64 border py-6 md:py-0  md:border-none shadow-none">
               <SelectValue placeholder={t("category")} />
             </SelectTrigger>
             <SelectContent>
@@ -89,7 +89,9 @@ export function CandidateSearch() {
           </Select>
 
           {/* Location */}
-          <CountrySelect value={selectedLocation} onChange={setSelectedLocation} />
+          <div className="w-full md:flex-1 md:min-w-52 xl:flex-none xl:w-64">
+            <CountrySelect value={selectedLocation} onChange={setSelectedLocation} />
+          </div>
 
           {/* Search Button */}
           <Button

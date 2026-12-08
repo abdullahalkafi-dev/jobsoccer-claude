@@ -19,14 +19,14 @@ const CandidateHero = () => {
   const jobs: TJob[] = jobsData?.data || [];
 
   return (
-    <section className="grid grid-cols-1 lg:grid-cols-3 gap-4 py-6">
-      <div className="relative lg:col-span-2 overflow-hidden rounded-2xl bg-[#07111f] text-white flex flex-col justify-between">
+    <section className="grid grid-cols-1 lg:grid-cols-5 xl:grid-cols-3 gap-4 py-6">
+      <div className="relative lg:col-span-3 xl:col-span-2 overflow-hidden rounded-2xl bg-[#07111f] text-white flex flex-col justify-between">
         <Image
           src={heroImg}
           alt=""
           fill
           priority
-          sizes="(min-width: 1024px) 66vw, 100vw"
+          sizes="(min-width: 1024px) 65vw, 100vw"
           className="object-cover object-right-top"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#07111f] via-[#07111f]/40 to-transparent" />
@@ -53,7 +53,7 @@ const CandidateHero = () => {
             </Link>
           </div>
         </div>
-        <ul className="relative grid grid-cols-2 md:grid-cols-4 gap-4 bg-[#07111f]/85 p-4 md:p-6 text-center">
+        <ul className="relative grid grid-cols-2 md:grid-cols-4 gap-3 xl:gap-4 bg-[#07111f]/85 p-4 md:p-6 text-center">
           {FEATURES.map((n) => (
             <li key={n} className="flex flex-col items-center">
               <Image src={`/design/hero-${n}.svg`} alt="" width={44} height={44} unoptimized />
@@ -64,7 +64,7 @@ const CandidateHero = () => {
         </ul>
       </div>
 
-      <div className="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col">
+      <div className="lg:col-span-2 xl:col-span-1 rounded-2xl border border-gray-200 bg-white p-3 xl:p-4 flex flex-col">
         <div className="flex items-center justify-between gap-2 mb-3">
           <h2 className="text-xl font-bold text-gray-900">{t("jobPostings")}</h2>
           <Link href="/jobs" className="inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:underline">

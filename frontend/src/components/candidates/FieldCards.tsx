@@ -33,7 +33,7 @@ const FieldCards = () => {
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         {FIELDS.map((field) => (
           <Link
             key={field.key}
@@ -44,7 +44,7 @@ const FieldCards = () => {
               <Image
                 src={field.image}
                 alt=""
-                sizes="(min-width: 1280px) 16vw, (min-width: 768px) 33vw, 50vw"
+                sizes="(min-width: 1024px) 16vw, (min-width: 768px) 33vw, 50vw"
                 className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <Image
@@ -56,7 +56,7 @@ const FieldCards = () => {
               />
             </div>
             <div className="flex items-center justify-between gap-2 px-3 pt-6 pb-3">
-              <span className="text-sm font-semibold text-gray-900">{t(field.key)}</span>
+              <span className="min-w-0 text-sm font-semibold leading-snug text-gray-900 break-words">{t(field.key)}</span>
               <ArrowRight className="w-4 h-4 shrink-0 text-gray-700" />
             </div>
           </Link>

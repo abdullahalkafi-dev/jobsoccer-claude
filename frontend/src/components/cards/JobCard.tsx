@@ -196,8 +196,8 @@ export function JobCard({ job, variant = "card" }: JobCardProps) {
 
   if (variant === "row") {
     return (
-      <div className="flex items-center gap-3 rounded-xl border border-gray-200 p-3">
-        <Link href={`/jobs/${jobData.id}`} className="w-12 h-12 shrink-0 rounded-full overflow-hidden border border-gray-200 bg-white flex items-center justify-center">
+      <div className="flex items-center gap-2 xl:gap-3 rounded-xl border border-gray-200 p-2.5 xl:p-3">
+        <Link href={`/jobs/${jobData.id}`} className="w-10 h-10 xl:w-12 xl:h-12 shrink-0 rounded-full overflow-hidden border border-gray-200 bg-white flex items-center justify-center">
           {jobData.image ? (
             <Image
               src={imgError ? userPlaceholder : `${process.env.NEXT_PUBLIC_BASE_URL}${jobData.image}`}
@@ -212,7 +212,7 @@ export function JobCard({ job, variant = "card" }: JobCardProps) {
           )}
         </Link>
         <Link href={`/jobs/${jobData.id}`} className="flex-1 min-w-0" title={t("viewDetails")}>
-          <p className="font-semibold text-sm text-gray-900 truncate">{job.jobTitle}</p>
+          <p className="font-semibold text-sm leading-snug text-gray-900 line-clamp-2">{job.jobTitle}</p>
           <p className="flex items-center gap-1 text-xs text-gray-500 mt-1">
             <MapPin className="w-3 h-3 shrink-0" />
             <span className="truncate">{jobData.location}</span>

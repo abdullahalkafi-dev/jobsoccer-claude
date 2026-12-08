@@ -9,7 +9,7 @@ const Guide = ({ kind, image }: { kind: "interview" | "methodology"; image: Stat
   const t = useTranslations(`candidates.videoGuide.${kind}`);
 
   return (
-    <section className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] overflow-hidden rounded-2xl border border-gray-200 bg-white">
+    <section className="grid grid-cols-1 md:grid-cols-[3fr_2fr] overflow-hidden rounded-2xl border border-gray-200 bg-white">
       <div>
         <h2 className="bg-primary px-6 py-5 text-2xl md:text-3xl font-extrabold text-gray-900">{t("title")}</h2>
         <div className="p-6">
@@ -27,8 +27,8 @@ const Guide = ({ kind, image }: { kind: "interview" | "methodology"; image: Stat
           </ul>
         </div>
       </div>
-      <div className="relative min-h-96">
-        <Image src={image} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className={`object-cover ${kind === "interview" ? "object-[center_25%]" : "object-[center_45%]"}`} />
+      <div className="relative min-h-80 md:min-h-96">
+        <Image src={image} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" className={`object-cover ${kind === "interview" ? "object-[center_25%]" : "object-[center_45%]"}`} />
       </div>
     </section>
   );
