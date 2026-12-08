@@ -72,7 +72,7 @@ export function UnifiedSearch({
       <div className="container mx-auto pb-4 flex items-center justify-center">
         <div className="w-full xl:w-auto max-w-3xl lg:max-w-5xl xl:max-w-none flex flex-col p-2 md:flex-row md:flex-wrap lg:flex-nowrap gap-2 items-center justify-center rounded-2xl border border-gray-100 bg-white">
           {/* Search Input */}
-          <div className="relative w-full md:flex-1 md:min-w-72 lg:min-w-0 xl:flex-none xl:w-80 border md:border-none rounded-lg">
+          <div className="relative w-full md:basis-full lg:flex-[2] lg:min-w-0 xl:flex-none xl:w-80 border md:border-none rounded-lg">
             <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
             <Input
               placeholder={t("everything")}
@@ -86,7 +86,7 @@ export function UnifiedSearch({
 
           {/* What to search */}
           <Select value={type} onValueChange={(value) => setType(value as TSearchType)}>
-            <SelectTrigger className="w-full md:flex-1 md:min-w-40 lg:min-w-0 xl:flex-none xl:w-48 border py-6 md:py-0  md:border-none shadow-none">
+            <SelectTrigger className="w-full md:flex-1 md:min-w-40 lg:flex-none lg:w-40 lg:min-w-0 xl:w-48 border py-6 md:py-0  md:border-none shadow-none">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -108,7 +108,7 @@ export function UnifiedSearch({
           {/* Search Button */}
           <Button
             onClick={handleSearch}
-            className="h-12 w-full md:w-52 whitespace-normal bg-yellow-300 hover:scale-105 transition-transform duration-200 rounded-xl font-medium"
+            className="h-12 w-full md:w-52 lg:w-36 xl:w-52 whitespace-normal bg-yellow-300 hover:scale-105 transition-transform duration-200 rounded-xl font-medium"
           >
             <Search className="w-4 h-4 mr-1" />
             {t("search")}
