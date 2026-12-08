@@ -323,7 +323,7 @@ const getFeaturedEmployers = async (userId?: string) => {
         profileId: { $exists: true, $ne: null },
       })
         .sort({ createdAt: -1 })
-        .limit(4)
+        .limit(3)
         .lean();
 
       if (users.length === 0) {

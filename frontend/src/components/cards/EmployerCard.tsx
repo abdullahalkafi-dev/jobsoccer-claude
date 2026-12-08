@@ -109,8 +109,8 @@ export function EmployerCard({ employer }: { employer: IEmployer }) {
   const lastNameInitial = employer?.lastName?.charAt(0)?.toUpperCase() || "";
 
   return (
-    <div className="bg-white rounded-xl p-3 shadow-sm border border-gray-200 flex flex-col h-full">
-      <div className="flex items-start gap-3 flex-1 pb-3">
+    <div className="@container bg-white rounded-xl p-3 shadow-sm border border-gray-200 flex flex-col h-full">
+      <div className="flex flex-wrap items-start content-start gap-3 flex-1 pb-3">
         <Link href={`/employers/${employer._id}`} className="shrink-0">
           {logoUrl && !logoFailed ? (
             <div className="w-14 h-14 rounded-full overflow-hidden border border-gray-200 bg-white hover:opacity-80 transition-opacity">
@@ -149,7 +149,7 @@ export function EmployerCard({ employer }: { employer: IEmployer }) {
             {t("verified")}
           </span>
         </div>
-        <div className="shrink-0 border-l border-gray-200 pl-3 space-y-3 text-xs text-gray-500">
+        <div className="shrink-0 border-l border-gray-200 pl-3 space-y-3 text-xs text-gray-500 @max-[19rem]:flex @max-[19rem]:w-full @max-[19rem]:justify-around @max-[19rem]:space-y-0 @max-[19rem]:border-l-0 @max-[19rem]:border-t @max-[19rem]:pl-0 @max-[19rem]:pt-2 @max-[19rem]:text-center">
           <div>
             <p className="flex items-center gap-1 text-sm font-bold text-gray-900">
               <Briefcase className="w-4 h-4" />
