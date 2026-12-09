@@ -100,7 +100,7 @@
     "exploreJobs": "Explore Jobs",
     "feature1Title": "Professional Profile",
     "feature1Text": "Showcase your experience, skills and achievements",
-    "feature2Title": "AI Video Interview",
+    "feature2Title": "AI Interview Video",
     "feature2Text": "Answer role-specific questions and let your expertise speak for itself",
     "feature3Title": "AI Evaluation",
     "feature3Text": "Get an objective assessment based on our evaluation model",
@@ -122,7 +122,7 @@
   },
   "videoGuide": {
     "interview": {
-      "title": "What is a Video Interview?",
+      "title": "What is an Interview Video?",
       "intro": "Instead of waiting for a club to schedule a call, you record a short video answering key professional questions at your own pace, in your own time. Clubs and academies watch your video before they even contact you. That means they already know who you are, what you can bring, and whether you are a good fit.",
       "point1Title": "Record at your convenience",
       "point1Text": "Answer role-specific questions whenever and wherever you want.",

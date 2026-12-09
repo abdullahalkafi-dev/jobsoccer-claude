@@ -24,7 +24,7 @@ const searchCandidates = catchAsync(async (req: Request, res: Response) => {
 
 /**
  * Get featured candidates grouped by category
- * Returns max 4 candidates per category
+ * Returns max 3 candidates per category
  */
 const getFeaturedCandidates = catchAsync(async (req: Request, res: Response) => {
     const userId = req.user?.id; // Optional - may be undefined for unauthenticated users

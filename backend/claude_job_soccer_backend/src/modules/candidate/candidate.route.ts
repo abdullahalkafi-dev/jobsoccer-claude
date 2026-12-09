@@ -20,7 +20,7 @@ router.get("/search", optionalAuth, CandidateController.searchCandidates);
 /**
  * GET /api/v1/candidates/featured
  * Get featured candidates grouped by category
- * Returns max 4 candidates per category
+ * Returns max 3 candidates per category
  * Response format:
  * {
  *   "ProfessionalPlayer": [{...}, {...}],

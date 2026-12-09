@@ -176,11 +176,11 @@ const PINNED_FEATURED_CANDIDATE_IDS = [
   "8cfb63a228e5356eb4235651", // Tyler Brooks - College/University Player
 ].map((id) => new Types.ObjectId(id));
 
-const FEATURED_PER_CATEGORY = 4;
+const FEATURED_PER_CATEGORY = 3;
 
 /**
  * Get featured candidates grouped by category
- * Returns max 4 candidates per category, pinned candidates first, then oldest first
+ * Returns max 3 candidates per category, pinned candidates first, then oldest first
  * When authenticated, includes relationship fields for each candidate
  */
 const getFeaturedCandidates = async (userId?: string, lang: Lang = "en") => {

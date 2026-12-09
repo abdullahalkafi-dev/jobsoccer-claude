@@ -64,7 +64,7 @@ function SearchResults() {
   const base = searchParamsFor(term, country);
 
   const jobs = useGetJobsWithFiltersQuery({ ...base, limit: "4" });
-  const candidates = useGetCandidatesQuery({ ...base, limit: "4" });
+  const candidates = useGetCandidatesQuery({ ...base, limit: "3" });
   const clubs = useGetEmployersQuery({ ...base, limit: "3" });
   const queries = [jobs, candidates, clubs];
 
@@ -115,7 +115,7 @@ function SearchResults() {
             )}
 
             {candidateList.length > 0 && (
-              <Group {...group("candidates", candidates.currentData?.meta?.total, candidateList.length)} grid={FOUR}>
+              <Group {...group("candidates", candidates.currentData?.meta?.total, candidateList.length)} grid={THREE}>
                 {candidateList.map((candidate) => (
                   <CandidateCard key={candidate._id} candidate={candidate} />
                 ))}

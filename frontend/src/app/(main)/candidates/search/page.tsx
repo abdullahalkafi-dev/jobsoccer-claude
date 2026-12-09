@@ -107,7 +107,7 @@ function CandidateSearchPageContent() {
         )}
 
         {/* Candidates Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8">
           {isLoading ? (
             <>
               {Array.from({ length: 8 }).map((_, index) => (

@@ -100,7 +100,7 @@
     "exploreJobs": "Ver empleos",
     "feature1Title": "Perfil profesional",
     "feature1Text": "Muestra tu experiencia, habilidades y logros",
-    "feature2Title": "Entrevista en video con IA",
+    "feature2Title": "Video de entrevista con IA",
     "feature2Text": "Responde preguntas de tu puesto y deja que tu experiencia hable por ti",
     "feature3Title": "Evaluación con IA",
     "feature3Text": "Recibe una valoración objetiva basada en nuestro modelo de evaluación",
@@ -122,7 +122,7 @@
   },
   "videoGuide": {
     "interview": {
-      "title": "¿Qué es una entrevista en video?",
+      "title": "¿Qué es un video de entrevista?",
       "intro": "En lugar de esperar a que un club programe una llamada, grabas un video corto respondiendo preguntas profesionales clave, a tu ritmo y cuando quieras. Los clubes y academias ven tu video antes de contactarte, así que ya saben quién eres, qué puedes aportar y si encajas.",
       "point1Title": "Graba cuando te convenga",
       "point1Text": "Responde preguntas de tu puesto cuando y donde quieras.",
