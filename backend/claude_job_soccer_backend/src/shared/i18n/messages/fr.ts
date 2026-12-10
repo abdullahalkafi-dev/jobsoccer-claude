@@ -293,6 +293,7 @@ export const fr: Record<string, string> = {
   "Job is no longer premium": "L'offre n'est plus premium.",
   "Invalid job ID": "Identifiant d'offre non valide.",
   "Job not found": "Offre introuvable.",
+  "Contract type is required for staff jobs": "Le type de contrat est obligatoire pour les offres du personnel.",
   "Invalid employer ID": "Identifiant d'employeur non valide.",
   "You are not authorized to update this job": "Vous n'êtes pas autorisé à modifier cette offre.",
   "You are not authorized to delete this job": "Vous n'êtes pas autorisé à supprimer cette offre.",

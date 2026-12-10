@@ -25,7 +25,8 @@ const createJobDto = z.object({
       message: "Invalid candidate role for job category",
     }),
     position: z.string().min(2, "Position is required"),
-    contractType: z.enum(["FullTime", "PartTime","Contract"]),
+    // Staff jobs only; player jobs show their category instead (checked below)
+    contractType: z.enum(["FullTime", "PartTime","Contract"]).optional(),
     salary: z
       .object({
         min: z.number().min(0, "Minimum salary must be non-negative"),

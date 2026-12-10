@@ -15,6 +15,7 @@ import user4 from "@/assets/candidates/user4.png";
 import userPlaceholder from "@/assets/user-placeholder.png";
 import { useFormats } from "@/i18n/format";
 import { useOptionLabel } from "@/i18n/options";
+import { jobShowsContractType } from "@/utils/jobTags";
 import { useTranslations } from "next-intl";
 import { useAuthCheck } from "@/hooks/useAuthCheck";
 import { LoginRequiredModal } from "../modals/LoginRequiredModal";
@@ -246,7 +247,7 @@ export function HomeJobCard({ job }: HomeJobCardProps) {
             </div>
 
 
-            <div>     <span className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700">
+            <div>     {jobShowsContractType(job.jobCategory) && <span className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700">
               {jobData.contractType === "FullTime"
                 ? t("fullTime")
                 : jobData.contractType === "PartTime"
@@ -254,7 +255,7 @@ export function HomeJobCard({ job }: HomeJobCardProps) {
                   : jobData.contractType === "Contract"
                     ? t("contract")
                     : t("notSpecified")}
-            </span>
+            </span>}
               {job.jobCategory && (
                 <span className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700">
                   {label("role", job.jobCategory)}

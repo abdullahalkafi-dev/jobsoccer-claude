@@ -26,6 +26,7 @@ import { use } from "react";
 import { useTranslations } from "next-intl";
 import { useFormats } from "@/i18n/format";
 import { useOptionLabel } from "@/i18n/options";
+import { jobShowsContractType } from "@/utils/jobTags";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -226,7 +227,13 @@ const JobDetailsPage = ({ params }: PageProps) => {
                         <span>{jobData.location}</span>
                       </div>
                       <span>•</span>
-                      <span>{label("jobType", jobData.contractType)}</span>
+                      <span>{label("role", jobData.jobCategory)}</span>
+                      {jobShowsContractType(jobData.jobCategory) && (
+                        <>
+                          <span>•</span>
+                          <span>{label("jobType", jobData.contractType)}</span>
+                        </>
+                      )}
                     </div>
                   </div>
 
@@ -278,6 +285,7 @@ const JobDetailsPage = ({ params }: PageProps) => {
                             </div>
                           </div>
 
+                          {jobShowsContractType(jobData.jobCategory) && (
                           <div>
                             <div className="text-xs text-gray-500 mb-1">
                               {t("contractType")}
@@ -286,6 +294,7 @@ const JobDetailsPage = ({ params }: PageProps) => {
                               {label("jobType", jobData.contractType)}
                             </div>
                           </div>
+                          )}
 
                           <div>
                             <div className="text-xs text-gray-500 mb-1">
@@ -409,6 +418,7 @@ const JobDetailsPage = ({ params }: PageProps) => {
                           </div>
                         </div>
 
+                        {jobShowsContractType(jobData.jobCategory) && (
                         <div>
                           <div className="text-xs text-gray-500 mb-1">
                             {t("contractType")}
@@ -417,6 +427,7 @@ const JobDetailsPage = ({ params }: PageProps) => {
                             {label("jobType", jobData.contractType)}
                           </div>
                         </div>
+                        )}
 
                         <div>
                           <div className="text-xs text-gray-500 mb-1">

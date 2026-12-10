@@ -1,3 +1,4 @@
+import { isPlayerJobCategory } from "./job.fields";
 import { accentInsensitiveRegex } from "../../shared/util/searchRegex";
 import { model, Schema } from "mongoose";
 import { IJob, JobStatus } from "./job.interface";
@@ -53,7 +54,10 @@ const jobSchema = new Schema<IJob>(
     contractType: {
       type: String,
       enum: ["FullTime", "PartTime","Contract"],
-      required: true,
+      // staff jobs only: a player job shows its category instead (client, round 7)
+      required: function (this: { jobCategory?: string }) {
+        return !isPlayerJobCategory(this.jobCategory);
+      },
       index: true, // Filter by contract type
     },
     status: {

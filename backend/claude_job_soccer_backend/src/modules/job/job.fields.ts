@@ -43,6 +43,12 @@ const JOB_FIELDS: Record<string, { jobCategory?: string[]; position?: string[] }
   },
 };
 
+/** Player jobs show their category (Professional, Amateur, High School, College/University) and have no contract type. */
+export const PLAYER_JOB_CATEGORIES: readonly string[] = JOB_FIELDS.players.jobCategory!;
+
+export const isPlayerJobCategory = (category: unknown): boolean =>
+  typeof category === "string" && PLAYER_JOB_CATEGORIES.includes(category);
+
 /** Mongo conditions for a field card; null when the value is not one of the six. */
 export const jobFieldFilter = (field: unknown): Record<string, { $in: string[] }> | null => {
   if (typeof field !== "string" || !Object.prototype.hasOwnProperty.call(JOB_FIELDS, field)) return null;

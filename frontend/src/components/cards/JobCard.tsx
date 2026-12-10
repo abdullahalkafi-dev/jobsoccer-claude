@@ -13,6 +13,7 @@ import user4 from "@/assets/candidates/user4.png";
 import userPlaceholder from "@/assets/user-placeholder.png";
 import { useFormats } from "@/i18n/format";
 import { useOptionLabel } from "@/i18n/options";
+import { jobShowsContractType } from "@/utils/jobTags";
 import { useTranslations } from "next-intl";
 import { useAuthCheck } from "@/hooks/useAuthCheck";
 import { LoginRequiredModal } from "../modals/LoginRequiredModal";
@@ -219,9 +220,14 @@ export function JobCard({ job, variant = "card" }: JobCardProps) {
           </p>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-xs text-gray-500">
             {job.isPremium && <PremiumBadge />}
-            <span className="rounded bg-gray-100 px-2 py-0.5 text-gray-700">
-              {jobData.contractType === "FullTime" ? t("fullTime") : jobData.contractType === "PartTime" ? t("partTime") : jobData.contractType === "Contract" ? t("contract") : t("notSpecified")}
-            </span>
+            {job.jobCategory && (
+              <span className="rounded bg-gray-100 px-2 py-0.5 text-gray-700">{label("role", job.jobCategory)}</span>
+            )}
+            {jobShowsContractType(job.jobCategory) && (
+              <span className="rounded bg-gray-100 px-2 py-0.5 text-gray-700">
+                {jobData.contractType === "FullTime" ? t("fullTime") : jobData.contractType === "PartTime" ? t("partTime") : jobData.contractType === "Contract" ? t("contract") : t("notSpecified")}
+              </span>
+            )}
             <span>{jobData.postedTime}</span>
             <span>{t("applicants", { count: jobData.applicantCount ?? 0 })}</span>
           </div>
@@ -307,9 +313,16 @@ export function JobCard({ job, variant = "card" }: JobCardProps) {
           <span className="inline-flex items-center rounded-full bg-yellow-300 px-3 py-1 text-xs font-medium">
             {label("position", jobData.position)}
           </span>
-          <span className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700">
-            {jobData.contractType === "FullTime" ? t("fullTime") : jobData.contractType === "PartTime" ? t("partTime") : jobData.contractType === "Contract" ? t("contract") : t("notSpecified")}
-          </span>
+          {job.jobCategory && (
+            <span className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700">
+              {label("role", job.jobCategory)}
+            </span>
+          )}
+          {jobShowsContractType(job.jobCategory) && (
+            <span className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700">
+              {jobData.contractType === "FullTime" ? t("fullTime") : jobData.contractType === "PartTime" ? t("partTime") : jobData.contractType === "Contract" ? t("contract") : t("notSpecified")}
+            </span>
+          )}
         </div>
         <div className="flex items-center gap-2 mb-4">
           <div className="flex -space-x-4">

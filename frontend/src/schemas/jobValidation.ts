@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { englishValidation, type Translator } from "./translator";
+import { jobShowsContractType } from "@/utils/jobTags";
 
 export const getCreateJobSchema = (t: Translator) =>
   z
@@ -11,7 +12,8 @@ export const getCreateJobSchema = (t: Translator) =>
       jobOverview: z.string(t("invalid")).min(20, t("jobOverviewMin", { min: 20 })),
       jobCategory: z.string(t("invalid")).min(1, t("jobCategory")),
       position: z.string(t("invalid")).min(1, t("position")),
-      contractType: z.string(t("invalid")).min(1, t("contractType")),
+      // staff jobs only (checked below); a player job shows its category instead
+      contractType: z.string(t("invalid")).optional(),
       minSalary: z.string(t("invalid")).min(1, t("minSalary")),
       maxSalary: z.string(t("invalid")).min(1, t("maxSalary")),
       experience: z.enum(
@@ -33,7 +35,11 @@ export const getCreateJobSchema = (t: Translator) =>
         message: t("maxSalaryGreater"),
         path: ["maxSalary"],
       }
-    );
+    )
+    .refine((data) => !jobShowsContractType(data.jobCategory) || !!data.contractType, {
+      message: t("contractType"),
+      path: ["contractType"],
+    });
 
 export type CreateJobFormData = z.infer<ReturnType<typeof getCreateJobSchema>>;
 
@@ -46,7 +52,7 @@ export interface CreateJobPayload {
   jobOverview: string;
   jobCategory: string;
   position: string;
-  contractType: string;
+  contractType?: string;
   salary: {
     min: number;
     max: number;

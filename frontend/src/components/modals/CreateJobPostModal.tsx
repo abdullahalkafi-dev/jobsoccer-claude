@@ -36,6 +36,7 @@ import { useCreateJobMutation } from "@/redux/features/job/jobApi";
 import { toast } from "sonner";
 import { useLocale, useTranslations } from "next-intl";
 import { useOptionLabel } from "@/i18n/options";
+import { jobShowsContractType } from "@/utils/jobTags";
 import { sortByLabel } from "@/i18n/sort";
 import {
   countryList,
@@ -124,7 +125,7 @@ export default function CreateJobPostModal({
         jobOverview: data.jobOverview,
         jobCategory: data.jobCategory,
         position: data.position,
-        contractType: data.contractType,
+        contractType: jobShowsContractType(data.jobCategory) ? data.contractType : undefined,
         salary: {
           min: parseFloat(data.minSalary),
           max: parseFloat(data.maxSalary),
@@ -290,6 +291,8 @@ export default function CreateJobPostModal({
                           field.onChange(value);
                           // the position list depends on the category
                           form.setValue("position", "", { shouldValidate: false });
+                          // player jobs have no contract type
+                          if (!jobShowsContractType(value)) form.setValue("contractType", "", { shouldValidate: false });
                         }}
                         value={field.value}
                       >
@@ -345,7 +348,8 @@ export default function CreateJobPostModal({
                   )}
                 />
 
-                {/* Contract Type */}
+                {/* Contract Type (staff jobs only) */}
+                {jobShowsContractType(form.watch("jobCategory")) && (
                 <FormField
                   control={form.control}
                   name="contractType"
@@ -375,6 +379,8 @@ export default function CreateJobPostModal({
                     </FormItem>
                   )}
                 />
+
+                )}
 
                 {/* Experience */}
                 <FormField

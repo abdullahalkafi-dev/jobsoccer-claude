@@ -1,4 +1,4 @@
-import { jobFieldFilter } from "./job.fields";
+import { isPlayerJobCategory, jobFieldFilter } from "./job.fields";
 import { jobWordCondition, rankJobMatches, searchWords } from "../../shared/util/searchWords";
 import { findOrganisationUserIds } from "../employer/organisationSearch";
 import { accentInsensitiveRegex } from "../../shared/util/searchRegex";
@@ -23,6 +23,11 @@ import { CandidateRole } from "../user/user.interface";
 const createJob = async (jobData: Partial<IJob>): Promise<IJob> => {
   // The premium flag belongs to the admins; an employer cannot set it.
   const { isPremium: _ignored, ...employerData } = jobData;
+  // A player job has no contract type (it shows its category); a staff job needs one
+  if (isPlayerJobCategory(employerData.jobCategory)) delete employerData.contractType;
+  else if (!employerData.contractType) {
+    throw new AppError(StatusCodes.BAD_REQUEST, "Contract type is required for staff jobs");
+  }
   const job = await Job.create(employerData);
   return job.toObject();
 };
@@ -432,6 +437,7 @@ const updateJob = async (
   // Update job (the premium flag is never changed by an employer)
   const { isPremium: _ignored, ...employerUpdate } = updateData;
   Object.assign(job, employerUpdate);
+  if (isPlayerJobCategory(job.jobCategory)) job.contractType = undefined as any;
   await job.save(); // This triggers pre-save middleware
 
   return job.toObject();
