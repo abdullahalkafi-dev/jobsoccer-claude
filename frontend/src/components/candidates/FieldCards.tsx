@@ -47,11 +47,13 @@ const FieldCards = () => {
                 sizes="(min-width: 1024px) 16vw, (min-width: 768px) 33vw, 50vw"
                 className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-300"
               />
+              {/* Small icons are served as they are: the image resizer hung on one of them at 1x screens. */}
               <Image
                 src={`/design/field-${field.key}.png`}
                 alt=""
                 width={44}
                 height={44}
+                unoptimized
                 className="absolute left-3 -bottom-4"
               />
             </div>
