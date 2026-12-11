@@ -42,3 +42,41 @@ export const findOrganisationUserIds = async (words: string[]) => {
     profileId: { $in: profileIds },
   });
 };
+
+/**
+ * Jobs carry the account that posted them. Cards and the job page show the name of the club, school,
+ * university or company instead of the contact person's name. Agents are people, so their jobs keep
+ * the agent's own name.
+ */
+const NAMED_BY_ORGANISATION = ORGANISATIONS.filter(({ model }) => model !== AgentEmployerProfile);
+
+export const addOrganisationNames = async <T>(jobs: T[]): Promise<T[]> => {
+  const creators = jobs
+    .map((job: any) => job?.creator?.creatorId)
+    .filter((creator: any) => creator && typeof creator === "object" && creator._id);
+  if (creators.length === 0) return jobs;
+
+  const users = await User.find({ _id: { $in: creators.map((creator: any) => creator._id) } })
+    .select("profileId")
+    .lean();
+  const profileIdByUser = new Map(users.filter((user: any) => user.profileId).map((user: any) => [String(user._id), String(user.profileId)]));
+  const profileIds = [...new Set(profileIdByUser.values())];
+  if (profileIds.length === 0) return jobs;
+
+  const nameByProfile = new Map<string, string>();
+  await Promise.all(
+    NAMED_BY_ORGANISATION.map(async ({ model, nameField }) => {
+      const profiles = await model.find({ _id: { $in: profileIds } }).select(nameField).lean();
+      for (const profile of profiles) {
+        const name = typeof profile[nameField] === "string" ? profile[nameField].trim() : "";
+        if (name) nameByProfile.set(String(profile._id), name);
+      }
+    })
+  );
+
+  for (const creator of creators as any[]) {
+    const name = nameByProfile.get(profileIdByUser.get(String(creator._id)) ?? "");
+    if (name) creator.organisationName = name;
+  }
+  return jobs;
+};

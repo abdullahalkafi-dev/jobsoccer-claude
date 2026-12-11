@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
-import { employerHasField, employerName, employerNameLabel, usesCompanyWording } from "@/utils/employerRole";
+import { employerDisplayName, employerHasField, employerName, employerNameLabel, usesCompanyWording } from "@/utils/employerRole";
 import { useOptionLabel } from "@/i18n/options";
 import { useFormats } from "@/i18n/format";
 import {
@@ -160,9 +160,7 @@ export default function EmployerProfilePage() {
 
   // Prepare display data from Redux store
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "";
-  const displayName = currentUser
-    ? `${currentUser.firstName} ${currentUser.lastName}`.trim()
-    : t("page.fallbackUser");
+  const displayName = (currentUser && employerDisplayName(currentUser)) || t("page.fallbackUser");
 
   const displayAvatar = currentUser?.profileImage
     ? `${BASE_URL}${currentUser.profileImage}`

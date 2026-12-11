@@ -31,7 +31,7 @@ const CandidateHero = () => {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#07111f] via-[#07111f]/40 to-transparent" />
         <div className="relative p-6 md:p-8">
-          <h1 className="text-3xl md:text-4xl xl:text-5xl font-extrabold uppercase leading-tight max-w-lg">
+          <h1 className="text-3xl md:text-4xl xl:text-5xl font-extrabold uppercase italic leading-tight max-w-lg">
             {t.rich("title", {
               yellow: (chunks) => <span className="block text-yellow-300">{chunks}</span>,
             })}
@@ -67,7 +67,7 @@ const CandidateHero = () => {
       <div className="lg:col-span-2 xl:col-span-1 rounded-2xl border border-gray-200 bg-white p-3 xl:p-4 flex flex-col">
         <div className="flex items-center justify-between gap-2 mb-3">
           <h2 className="text-xl font-bold text-gray-900">{t("jobPostings")}</h2>
-          <Link href="/jobs" className="inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:underline">
+          <Link href="/jobs" className="inline-flex items-center gap-1 text-sm font-medium text-gray-900 hover:underline">
             {t("viewAllJobs")}
             <ArrowRight className="w-4 h-4" />
           </Link>

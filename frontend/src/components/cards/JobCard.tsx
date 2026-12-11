@@ -14,6 +14,7 @@ import userPlaceholder from "@/assets/user-placeholder.png";
 import { useFormats } from "@/i18n/format";
 import { useOptionLabel } from "@/i18n/options";
 import { jobShowsContractType } from "@/utils/jobTags";
+import { jobPosterInitials, jobPosterName } from "@/utils/jobPoster";
 import { useTranslations } from "next-intl";
 import { useAuthCheck } from "@/hooks/useAuthCheck";
 import { LoginRequiredModal } from "../modals/LoginRequiredModal";
@@ -60,7 +61,7 @@ export function JobCard({ job, variant = "card" }: JobCardProps) {
     id: job._id,
     creatorId: job.creator.creatorId?._id,
     company:
-      `${job.creator.creatorId?.firstName || ""} ${job.creator.creatorId?.lastName || ""}`.trim() ||
+      jobPosterName(job.creator.creatorId) ||
       t("notAvailable"),
     location: job.location,
     image: job.creator.creatorId?.profileImage,
@@ -209,7 +210,7 @@ export function JobCard({ job, variant = "card" }: JobCardProps) {
               onError={() => setImgError(true)}
             />
           ) : (
-            <span className="text-sm font-semibold">{job.creator.creatorId?.firstName?.charAt(0)}{job.creator.creatorId?.lastName?.charAt(0)}</span>
+            <span className="text-sm font-semibold">{jobPosterInitials(job.creator.creatorId)}</span>
           )}
         </Link>
         <Link href={`/jobs/${jobData.id}`} className="flex-1 min-w-0" title={t("viewDetails")}>
@@ -270,8 +271,7 @@ export function JobCard({ job, variant = "card" }: JobCardProps) {
           ) : (
             <Avatar className="w-12 h-12 rounded-xl">
               <AvatarFallback className="rounded-xl text-sm font-medium">
-                {job.creator.creatorId?.firstName?.charAt(0)}
-                {job.creator.creatorId?.lastName?.charAt(0)}
+                {jobPosterInitials(job.creator.creatorId)}
               </AvatarFallback>
             </Avatar>
           )}

@@ -28,7 +28,7 @@ const FieldCards = () => {
         <h2 className="text-2xl font-bold text-gray-900">
           {t.rich("title", { blue: (chunks) => <span className="text-[#0b2a55]">{chunks}</span> })}
         </h2>
-        <Link href="/jobs" className="inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:underline">
+        <Link href="/jobs" className="inline-flex items-center gap-1 text-sm font-medium text-gray-900 hover:underline">
           {t("browseAll")}
           <ArrowRight className="w-4 h-4" />
         </Link>

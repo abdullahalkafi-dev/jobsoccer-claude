@@ -62,3 +62,22 @@ export const employerLevelOptions = (role?: string | null): readonly string[] =>
   if (role === "Academy") return academyLevelOptions;
   return clubLevelOptions;
 };
+
+/**
+ * The big name on an employer's page: the club, school or university, not the contact person.
+ * Agents are people, so an agent's page keeps the agent's own name (the agency shows below it).
+ */
+export const employerDisplayName = (
+  employer: { role?: string | null; profile?: object | null; firstName?: string; lastName?: string } | null | undefined
+): string =>
+  (employer?.role !== "Agent" && employerName(employer?.role, employer?.profile).trim()) ||
+  `${employer?.firstName || ""} ${employer?.lastName || ""}`.trim();
+
+/** The organisation badge under the name, only when the name above is the person's. */
+export const showsOrganisationBadge = (role?: string | null): boolean => role === "Agent";
+
+export const nameInitials = (name: string): string => {
+  const words = name.split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "";
+  return (words.length === 1 ? words[0].slice(0, 2) : words[0][0] + words[1][0]).toUpperCase();
+};

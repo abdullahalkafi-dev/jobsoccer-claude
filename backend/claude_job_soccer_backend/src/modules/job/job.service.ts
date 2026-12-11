@@ -1,6 +1,6 @@
 import { isPlayerJobCategory, jobFieldFilter } from "./job.fields";
 import { jobWordCondition, rankJobMatches, searchWords } from "../../shared/util/searchWords";
-import { findOrganisationUserIds } from "../employer/organisationSearch";
+import { addOrganisationNames, findOrganisationUserIds } from "../employer/organisationSearch";
 import { accentInsensitiveRegex } from "../../shared/util/searchRegex";
 import { Job } from "./job.model";
 import { IJob, JobStatus } from "./job.interface";
@@ -131,10 +131,11 @@ const getAllJobs = async (query: Record<string, any>, userId?: string) => {
     const byId = new Map(loaded.map((job) => [String(job._id), job]));
     return ids.map((id) => byId.get(String(id))!).filter(Boolean);
   };
+  const findPageWithNames = async () => addOrganisationNames(await findPage());
 
   // Execute queries in parallel for better performance
   const [jobs, total, savedJobIds, appliedJobIds] = await Promise.all([
-    findPage(),
+    findPageWithNames(),
     Job.countDocuments(queryFilter).exec(),
     // Get saved job IDs if user is authenticated
     userId
@@ -258,6 +259,8 @@ const getActiveJobs = async (filters: {
     Job.countDocuments(queryFilter),
   ]);
 
+  await addOrganisationNames(jobs);
+
   return {
     data: jobs,
     meta: {
@@ -305,6 +308,7 @@ const getJobById = async (id: string, userId?: string) => {
   if (!job) {
     throw new AppError(StatusCodes.NOT_FOUND, "Job not found");
   }
+  await addOrganisationNames([job]);
 
   // Add isApplied and isSaved fields, and (premium jobs) whether this candidate may apply
   const jobWithStatus = {
@@ -368,6 +372,8 @@ const getTrendingJobs = async (limit: number = 10) => {
     .select("-searchKeywords")
     .lean();
 
+  await addOrganisationNames(jobs);
+
   return {
     data: jobs,
     meta: {
@@ -397,6 +403,8 @@ const getExpiringJobs = async (daysAhead: number = 7) => {
     .populate("creator.creatorId", "firstName lastName email profileImage")
     .select("-searchKeywords")
     .lean();
+
+  await addOrganisationNames(jobs);
 
   return {
     data: jobs,
@@ -507,6 +515,8 @@ const getJobsByCategories = async (categories: string[], limit: number = 20) => 
     .populate("creator.creatorId", "firstName lastName email profileImage")
     .select("-searchKeywords")
     .lean();
+
+  await addOrganisationNames(jobs);
 
   return {
     data: jobs,
@@ -681,6 +691,7 @@ const getLastFourJobs = async (userId?: string) => {
   const appliedJobIdSet = new Set(appliedJobIds.map(a => a.jobId.toString()));
 
   // Add isApplied and isSaved fields to each job
+  await addOrganisationNames(jobs);
   const jobsWithStatus = jobs.map(job => ({
     ...job,
     isApplied: appliedJobIdSet.has(job._id.toString()),
@@ -772,6 +783,7 @@ const getHomepageFeaturedJobs = async (userId?: string) => {
   const appliedJobIdSet = new Set(appliedJobIds.map(a => a.jobId.toString()));
 
   // Add isApplied and isSaved fields to each job
+  await addOrganisationNames(featuredJobs);
   const jobsWithStatus = featuredJobs.map(job => ({
     ...job,
     isApplied: appliedJobIdSet.has(job._id.toString()),

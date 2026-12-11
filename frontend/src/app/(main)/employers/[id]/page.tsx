@@ -30,7 +30,7 @@ import { useGetEmployerByIdQuery } from "@/redux/features/employer/employerApi";
 import { detectSocialPlatform, formatUrl } from "@/utils/socialMedia";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { employerHasField, employerName, employerNameLabel, usesCompanyWording } from "@/utils/employerRole";
+import { employerDisplayName, employerHasField, employerName, employerNameLabel, nameInitials, showsOrganisationBadge, usesCompanyWording } from "@/utils/employerRole";
 import { useFormats } from "@/i18n/format";
 import { useOptionLabel } from "@/i18n/options";
 
@@ -115,9 +115,7 @@ export default function EmployerDetailsPage() {
 
   // Prepare display data
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "";
-  const displayName = employer
-    ? `${employer.firstName} ${employer.lastName}`.trim()
-    : t("employer");
+  const displayName = (employer && employerDisplayName(employer)) || t("employer");
 
   const displayAvatar = employer?.profileImage
     ? `${BASE_URL}${employer.profileImage}`
@@ -193,8 +191,7 @@ export default function EmployerDetailsPage() {
             ) : (
               <Avatar className="w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 border-4 border-white shadow-lg mx-auto sm:mx-0">
                 <AvatarFallback className="text-2xl sm:text-3xl md:text-4xl font-medium bg-linear-to-br from-yellow-50 to-yellow-500">
-                  {employer?.firstName?.charAt(0)}
-                  {employer?.lastName?.charAt(0)}
+                  {employer ? nameInitials(displayName) : ""}
                 </AvatarFallback>
               </Avatar>
             )}
@@ -235,7 +232,7 @@ export default function EmployerDetailsPage() {
                   {displayRole}
                 </Badge>
               )}
-              {employerName(employer?.role, employer?.profile) && (
+              {showsOrganisationBadge(employer?.role) && employerName(employer?.role, employer?.profile) && (
                 <Badge className="bg-green-100 text-green-800 border-green-200 px-3 sm:px-4 h-9 rounded-md text-xs sm:text-sm">
                   {employerName(employer.role, employer.profile)}
                 </Badge>

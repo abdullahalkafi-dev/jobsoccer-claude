@@ -27,6 +27,7 @@ import { useTranslations } from "next-intl";
 import { useFormats } from "@/i18n/format";
 import { useOptionLabel } from "@/i18n/options";
 import { jobShowsContractType } from "@/utils/jobTags";
+import { jobPosterName } from "@/utils/jobPoster";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -217,10 +218,7 @@ const JobDetailsPage = ({ params }: PageProps) => {
                     </h1>
                     {jobData.isPremium && <PremiumBadge className="mb-2" />}
                     <div className="flex flex-wrap items-center gap-2 text-sm text-gray-600">
-                      <span>
-                        {jobData.creator.creatorId.firstName}{" "}
-                        {jobData.creator.creatorId.lastName}
-                      </span>
+                      <span>{jobPosterName(jobData.creator.creatorId)}</span>
                       <span>•</span>
                       <div className="flex items-center gap-1">
                         <MapPin className="w-4 h-4" />
@@ -239,7 +237,7 @@ const JobDetailsPage = ({ params }: PageProps) => {
 
                   <div className="text-sm">
                     <p>
-                      <span className="text-gray-600">{t("deadline")}</span>
+                      <span className="text-gray-600">{t("deadline")}</span>{" "}
                       <span className="text-gray-900 font-medium">
                         {formatDate(jobData.deadline)}
                       </span></p>

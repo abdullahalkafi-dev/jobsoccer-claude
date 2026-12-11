@@ -16,6 +16,7 @@ import userPlaceholder from "@/assets/user-placeholder.png";
 import { useFormats } from "@/i18n/format";
 import { useOptionLabel } from "@/i18n/options";
 import { jobShowsContractType } from "@/utils/jobTags";
+import { jobPosterInitials, jobPosterName } from "@/utils/jobPoster";
 import { useTranslations } from "next-intl";
 import { useAuthCheck } from "@/hooks/useAuthCheck";
 import { LoginRequiredModal } from "../modals/LoginRequiredModal";
@@ -62,7 +63,7 @@ export function HomeJobCard({ job }: HomeJobCardProps) {
     id: job._id,
     creatorId: job.creator?.creatorId?._id,
     company:
-      `${job.creator?.creatorId?.firstName || ""} ${job.creator?.creatorId?.lastName || ""}`.trim() ||
+      jobPosterName(job.creator?.creatorId) ||
       t("notAvailable"),
     location: job.location || "",
     image: job.creator?.creatorId?.profileImage,
@@ -201,8 +202,7 @@ export function HomeJobCard({ job }: HomeJobCardProps) {
             ) : (
               <Avatar className="w-12 h-12 rounded-xl">
                 <AvatarFallback className="rounded-xl text-sm font-medium">
-                  {job.creator?.creatorId?.firstName?.charAt(0) || "J"}
-                  {job.creator?.creatorId?.lastName?.charAt(0) || "S"}
+                  {jobPosterInitials(job.creator?.creatorId) || "JS"}
                 </AvatarFallback>
               </Avatar>
             )}

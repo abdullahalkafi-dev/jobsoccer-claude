@@ -138,7 +138,7 @@
     "additionalRequirements": "Conditions supplémentaires",
     "recommendedJobs": "Offres recommandées",
     "noRecommended": "Aucune offre recommandée",
-    "deadline": "Date limite : ",
+    "deadline": "Date limite :",
     "loginMessage": "Veuillez vous connecter pour postuler aux offres ou les enregistrer dans votre liste."
   },
   "mine": {

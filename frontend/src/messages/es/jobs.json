@@ -138,7 +138,7 @@
     "additionalRequirements": "Requisitos adicionales",
     "recommendedJobs": "Empleos recomendados",
     "noRecommended": "No se encontraron empleos recomendados",
-    "deadline": "Fecha límite: ",
+    "deadline": "Fecha límite:",
     "loginMessage": "Inicia sesión para postularte a empleos o guardarlos en tu lista."
   },
   "mine": {
