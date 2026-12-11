@@ -45,10 +45,8 @@ export const findOrganisationUserIds = async (words: string[]) => {
 
 /**
  * Jobs carry the account that posted them. Cards and the job page show the name of the club, school,
- * university or company instead of the contact person's name. Agents are people, so their jobs keep
- * the agent's own name.
+ * university, company or agency instead of the contact person's name.
  */
-const NAMED_BY_ORGANISATION = ORGANISATIONS.filter(({ model }) => model !== AgentEmployerProfile);
 
 export const addOrganisationNames = async <T>(jobs: T[]): Promise<T[]> => {
   const creators = jobs
@@ -65,7 +63,7 @@ export const addOrganisationNames = async <T>(jobs: T[]): Promise<T[]> => {
 
   const nameByProfile = new Map<string, string>();
   await Promise.all(
-    NAMED_BY_ORGANISATION.map(async ({ model, nameField }) => {
+    ORGANISATIONS.map(async ({ model, nameField }) => {
       const profiles = await model.find({ _id: { $in: profileIds } }).select(nameField).lean();
       for (const profile of profiles) {
         const name = typeof profile[nameField] === "string" ? profile[nameField].trim() : "";

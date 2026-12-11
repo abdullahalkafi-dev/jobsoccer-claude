@@ -1,6 +1,6 @@
 type TJobPoster = { firstName?: string; lastName?: string; organisationName?: string } | null | undefined;
 
-/** A job shows the club, school or university that posted it; the contact person's name only when it has none (and for agents). */
+/** A job shows the club, school, university, company or agency that posted it; the contact person's name only when it has none. */
 export const jobPosterName = (poster: TJobPoster): string =>
   poster?.organisationName?.trim() || `${poster?.firstName || ""} ${poster?.lastName || ""}`.trim();
 

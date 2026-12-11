@@ -25,7 +25,7 @@ export interface TJob {
       email: string;
       profileImage: string | null;
       role: string;
-      /** The club, school or university name (added by the server; not for agents). */
+      /** The club, school, university, company or agency name (added by the server). */
       organisationName?: string;
     };
     creatorRole: string;

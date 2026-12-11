@@ -30,7 +30,7 @@ import { useGetEmployerByIdQuery } from "@/redux/features/employer/employerApi";
 import { detectSocialPlatform, formatUrl } from "@/utils/socialMedia";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { employerDisplayName, employerHasField, employerName, employerNameLabel, nameInitials, showsOrganisationBadge, usesCompanyWording } from "@/utils/employerRole";
+import { employerDisplayName, employerHasField, employerName, employerNameLabel, nameInitials, usesCompanyWording } from "@/utils/employerRole";
 import { useFormats } from "@/i18n/format";
 import { useOptionLabel } from "@/i18n/options";
 
@@ -230,11 +230,6 @@ export default function EmployerDetailsPage() {
               {displayRole && (
                 <Badge className="bg-yellow-300  border-yellow-200 px-3 sm:px-4 h-9 rounded-md text-xs sm:text-sm">
                   {displayRole}
-                </Badge>
-              )}
-              {showsOrganisationBadge(employer?.role) && employerName(employer?.role, employer?.profile) && (
-                <Badge className="bg-green-100 text-green-800 border-green-200 px-3 sm:px-4 h-9 rounded-md text-xs sm:text-sm">
-                  {employerName(employer.role, employer.profile)}
                 </Badge>
               )}
             </div>
