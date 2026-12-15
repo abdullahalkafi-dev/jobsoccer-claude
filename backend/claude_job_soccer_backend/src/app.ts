@@ -19,7 +19,7 @@ app.set("trust proxy", 1); // Trust first proxy (nginx)
 // app.use(helmetConfig);
 
 // CORS configuration - Allow all origins in development, specific origins in production
-const corsOptions = {
+export const corsOptions = {
   origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
     // Allow requests with no origin (like mobile apps, Postman, or same-origin)
     if (!origin) return callback(null, true);

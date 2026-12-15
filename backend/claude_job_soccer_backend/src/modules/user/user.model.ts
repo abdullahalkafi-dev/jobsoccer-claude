@@ -73,6 +73,8 @@ const userSchema = new Schema<TBaseUser>(
     aiProfileScore: { type: Number, default: 0 },
     AiVideoVideoScore: { type: Number, default: 0 },
     isDeleted: { type: Boolean, default: false },
+    // Tokens issued before this moment are refused (set on password change/reset).
+    tokensValidAfter: { type: Date },
   },
   {
     timestamps: true,

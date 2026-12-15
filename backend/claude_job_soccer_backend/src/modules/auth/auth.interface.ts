@@ -32,6 +32,8 @@ export type TLoginData = {
   email: string;
   password: string;
   loginProvider: LoginProvider;
+  linkedinCode?: string;
+  redirectUri?: string;
   role?: CandidateRole | EmployerRole;
   firstName?: string;
   lastName?: string;

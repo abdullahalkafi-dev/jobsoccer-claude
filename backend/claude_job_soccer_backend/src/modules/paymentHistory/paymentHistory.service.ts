@@ -24,7 +24,6 @@ const createPaymentHistory = async (paymentData: {
       return null;
     }
     
-    console.log(`✅ User found: ${user._id} (${user.email})`);
 
     // Check if payment already exists to avoid duplicates
     const existingPayment = await PaymentHistory.findOne({

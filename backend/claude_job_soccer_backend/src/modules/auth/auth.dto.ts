@@ -49,6 +49,9 @@ const loginUserDto = z.object({
       email: z.email("Invalid email format"),
       password: z.string().optional(),
       loginProvider: z.enum(["linkedin", "email"]),
+      /** LinkedIn sign-in: the code LinkedIn gave the browser. The server checks it with LinkedIn. */
+      linkedinCode: z.string().min(1).optional(),
+      redirectUri: z.string().url().optional(),
       role: z.enum(allRoles, "Invalid role selected").optional(),
       firstName: z.string().optional(),
       lastName: z.string().optional(),

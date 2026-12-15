@@ -3,6 +3,7 @@ import { Secret } from "jsonwebtoken";
 import config from "../../config";
 import { jwtHelper } from "../util/jwtHelper";
 import { logger } from "../logger/logger";
+import { isSessionValid } from "../util/sessionCheck";
 
 /**
  * Optional authentication middleware
@@ -36,10 +37,10 @@ const optionalAuth = async (
           config.jwt.jwt_secret as Secret
         );
 
-        // Set user to request object if valid
-        req.user = verifyUser as typeof req.user;
-        
-        logger.info(`Optional auth: User ${verifyUser.id} authenticated`);
+        // Set user to request object only if the account is still valid
+        if (await isSessionValid(verifyUser)) {
+          req.user = verifyUser as typeof req.user;
+        }
       } catch (error) {
         // Invalid token - log but don't throw error
         logger.warn("Optional auth: Invalid token provided, continuing as unauthenticated");

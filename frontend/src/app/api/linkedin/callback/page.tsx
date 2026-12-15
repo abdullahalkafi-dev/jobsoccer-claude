@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "sonner";
-import { getLinkedInProfile, verifyOAuthState } from "@/lib/linkedinAuth";
+import { getLinkedInRedirectUri, verifyOAuthState } from "@/lib/linkedinAuth";
 import { useLoginMutation } from "@/redux/features/auth/authApi";
 
 export default function LinkedInCallbackPage() {
@@ -47,11 +47,6 @@ export default function LinkedInCallbackPage() {
           // Don't throw error for now, as state might be lost in some browsers
         }
 
-        // Exchange code for access token and get profile (server-side)
-        const linkedInProfile = await getLinkedInProfile(code);
-
-        // console.log("Profile received:", linkedInProfile);
-
         // Get role and userType from sessionStorage (set from signin/signup page)
         const role = sessionStorage.getItem("linkedin_role");
         const userType = sessionStorage.getItem("linkedin_userType");
@@ -63,22 +58,22 @@ export default function LinkedInCallbackPage() {
         sessionStorage.removeItem("linkedin_isSignup");
 
         // Prepare login payload
+        // The server checks the code with LinkedIn and takes the e-mail and name from LinkedIn.
+        // The browser never sends an e-mail address for LinkedIn sign-in.
         const payload: {
-          email: string;
           loginProvider: string;
-          firstName?: string;
-          lastName?: string;
+          linkedinCode: string;
+          redirectUri: string;
           role?: string;
           userType?: string;
         } = {
-          email: linkedInProfile.email,
           loginProvider: "linkedin",
+          linkedinCode: code,
+          redirectUri: getLinkedInRedirectUri(),
         };
 
-        // Add additional fields for new users
+        // Add the role for new users
         if (isSignup && role && userType) {
-          payload.firstName = linkedInProfile.firstName;
-          payload.lastName = linkedInProfile.lastName;
           payload.role = role;
           payload.userType = userType;
         }

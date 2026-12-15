@@ -63,13 +63,24 @@ const getChatsByUserId = async (
   return { chats, total };
 };
 
-const getChatById = async (chatId: string): Promise<IChatDocument> => {
+/** When viewerId is given, only the two people in the chat may read it. */
+const getChatById = async (chatId: string, viewerId?: string): Promise<IChatDocument> => {
   const chat = await Chat.findById(chatId)
     .populate("users", "firstName lastName profileImage userType role")
     .populate("latestMessage");
 
   if (!chat) {
     throw new AppError(StatusCodes.NOT_FOUND, "Chat not found");
+  }
+
+  if (viewerId !== undefined) {
+    const isMember = chat.users.some((user) => {
+      const id = (user as unknown as { _id?: unknown })._id ?? user;
+      return String(id) === String(viewerId);
+    });
+    if (!isMember) {
+      throw new AppError(StatusCodes.FORBIDDEN, "You are not authorized to view this chat");
+    }
   }
 
   return chat;

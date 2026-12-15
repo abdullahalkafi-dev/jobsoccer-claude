@@ -40,12 +40,13 @@ const createMessage = catchAsync(async (req: Request, res: Response) => {
     mediaUrl,
     messageType,
   });
-  console.log("res------->",message);
 
   // Emit Socket.IO events for real-time delivery
   // Find receiver's socket and send message
+  // The receiver is the other person in the chat (decided by the server), not the request value
+  const realReceiver = String((message.receiverId as unknown as { _id?: unknown })._id ?? message.receiverId);
   const receiverSocketId = Array.from(onlineUsers.values()).find(
-    (user) => user.userId === receiverId
+    (user) => user.userId === realReceiver
   )?.socketId;
 
   if (receiverSocketId) {

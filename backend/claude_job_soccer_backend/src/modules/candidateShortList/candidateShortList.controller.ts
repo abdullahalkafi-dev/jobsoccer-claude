@@ -8,6 +8,15 @@ import {
   EmployerRole,
   UserType,
 } from "../user/user.interface";
+import AppError from "../../errors/AppError";
+
+/** Who shortlisted a candidate is private: only that candidate and admins may read it. */
+const assertOwnerOrAdmin = (req: Request, ownerId: string) => {
+  const isOwner = String(req.user?.id) === String(ownerId);
+  if (!isOwner && req.user?.userType !== UserType.ADMIN) {
+    throw new AppError(StatusCodes.FORBIDDEN, "You are not allowed to see this");
+  }
+};
 
 const shortlistCandidate = catchAsync(async (req: Request, res: Response) => {
   const shortlistedById = req.user?.id;
@@ -116,6 +125,7 @@ const checkIfCandidateShortlisted = catchAsync(
 const getCandidateShortlistedBy = catchAsync(
   async (req: Request, res: Response) => {
     const { candidateId } = req.params as any;
+    assertOwnerOrAdmin(req, candidateId);
 
     const result = await CandidateShortListService.getCandidateShortlistedBy(
       candidateId,
@@ -140,6 +150,7 @@ const getCandidateShortlistedBy = catchAsync(
 const getCandidateShortlistedByCount = catchAsync(
   async (req: Request, res: Response) => {
     const { candidateId } = req.params as any;
+    assertOwnerOrAdmin(req, candidateId);
 
     const count =
       await CandidateShortListService.getCandidateShortlistedByCount(

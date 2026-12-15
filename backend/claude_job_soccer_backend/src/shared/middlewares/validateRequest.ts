@@ -5,7 +5,6 @@ const validateRequest =
   (schema: any) => async (req: Request, res: Response, next: NextFunction) => {
     try {
       logger.info(req.body);
-      console.log(req.body);
       await schema.parseAsync({
         body: req.body || {},
         params: req.params,

@@ -2,6 +2,16 @@ import { Socket } from "socket.io";
 import { MessageService } from "./message.service";
 import { MessageType } from "./message.interface";
 import { ChatService } from "../chat/chat.service";
+import { Chat } from "../chat/chat.model";
+
+/** The other person in a chat, only if the sender is in that chat. */
+const otherMemberOf = async (chatId: string, senderId: string): Promise<string | null> => {
+  const chat = await Chat.findById(chatId).select("users").lean();
+  if (!chat) return null;
+  const members = chat.users.map((id) => String(id));
+  if (!members.includes(String(senderId))) return null;
+  return members.find((id) => id !== String(senderId)) ?? null;
+};
 
 interface ISocketUser {
   userId: string;
@@ -41,7 +51,6 @@ export const messageSocketHandlers = (
       try {
         const userId = socket.data.userId;
 
-        console.log(payload);
 
         if (!userId) {
           const error = { message: "Unauthorized: User not authenticated" };
@@ -88,9 +97,10 @@ export const messageSocketHandlers = (
           callback({ success: true, message });
         }
 
-        // Find receiver's socket and send message
+        // The receiver is the other person in the chat (decided by the server), not the request value
+        const realReceiver = String((message.receiverId as unknown as { _id?: unknown })._id ?? message.receiverId);
         const receiverSocketId = Array.from(onlineUsers.values()).find(
-          (user) => user.userId === payload.receiverId
+          (user) => user.userId === realReceiver
         )?.socketId;
 
         if (receiverSocketId) {
@@ -190,17 +200,20 @@ export const messageSocketHandlers = (
   );
 
   // Typing indicator
-  socket.on("typing_start", (payload: ITypingPayload) => {
+  socket.on("typing_start", async (payload: ITypingPayload) => {
     try {
       const userId = socket.data.userId;
 
-      if (!userId || !payload.chatId || !payload.receiverId) {
+      if (!userId || !payload.chatId) {
         return;
       }
+      // Typing signals go only to the other person of a chat the sender belongs to
+      const otherId = await otherMemberOf(payload.chatId, userId);
+      if (!otherId) return;
 
       // Find receiver's socket
       const receiverSocketId = Array.from(onlineUsers.values()).find(
-        (user) => user.userId === payload.receiverId
+        (user) => user.userId === otherId
       )?.socketId;
 
       if (receiverSocketId) {
@@ -214,17 +227,20 @@ export const messageSocketHandlers = (
     }
   });
 
-  socket.on("typing_stop", (payload: ITypingPayload) => {
+  socket.on("typing_stop", async (payload: ITypingPayload) => {
     try {
       const userId = socket.data.userId;
 
-      if (!userId || !payload.chatId || !payload.receiverId) {
+      if (!userId || !payload.chatId) {
         return;
       }
+      // Typing signals go only to the other person of a chat the sender belongs to
+      const otherId = await otherMemberOf(payload.chatId, userId);
+      if (!otherId) return;
 
       // Find receiver's socket
       const receiverSocketId = Array.from(onlineUsers.values()).find(
-        (user) => user.userId === payload.receiverId
+        (user) => user.userId === otherId
       )?.socketId;
 
       if (receiverSocketId) {

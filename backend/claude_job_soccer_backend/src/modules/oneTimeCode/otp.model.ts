@@ -10,6 +10,7 @@ const oneTimeCodeSchema = new Schema<TOneTimeCode>({
   },
   oneTimeCodeHash: { type: String, required: true },
   expireAt: { type: Date, required: true },
+  attempts: { type: Number, default: 0 },
 });
 
 oneTimeCodeSchema.index({ expireAt: 1 }, { expireAfterSeconds: 0 });

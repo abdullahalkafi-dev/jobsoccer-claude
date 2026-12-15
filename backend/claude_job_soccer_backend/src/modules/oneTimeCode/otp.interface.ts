@@ -5,4 +5,6 @@ export type TOneTimeCode = {
   reason: "account_verification" | "password_reset";
   oneTimeCodeHash: string;
   expireAt: Date;
+  /** Wrong guesses so far; after 5 the code is cancelled. */
+  attempts?: number;
 };

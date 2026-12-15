@@ -8,6 +8,7 @@ import {
   cleanupUploadedFiles 
 } from "../../shared/util/videoHelper";
 import AppError from "../../errors/AppError";
+import { UserType } from "./user.interface";
 
 
 
@@ -44,6 +45,15 @@ const updateUser = catchAsync(async (req: Request, res: Response) => {
     ...data,
     profileImage: image ?? undefined, //? If image is null, we don't want to set it to null in the database, we want to ignore it
   };
+
+  // Only the account owner or an admin may change a user.
+  if (req.user.id !== req.params.id && req.user.userType !== UserType.ADMIN) {
+    throw new AppError(StatusCodes.FORBIDDEN, "You can only update your own account");
+  }
+  // Role, type and scores are never set from this request.
+  for (const protectedField of ["role", "userType", "profileQuality", "interviewScore", "isVerified", "profileId", "authId"]) {
+    delete (userData as Record<string, unknown>)[protectedField];
+  }
 
   const user = await UserServices.updateUser(req.params.id as string, userData);
   sendResponse(res, {

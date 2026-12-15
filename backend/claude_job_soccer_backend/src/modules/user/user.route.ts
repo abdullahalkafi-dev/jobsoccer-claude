@@ -5,6 +5,7 @@ import fileUploadHandler from "../../shared/middlewares/fileUploadHandler";
 import auth from "../../shared/middlewares/auth";
 import validateRequest from "../../shared/middlewares/validateRequest";
 import optionalAuth from "../../shared/middlewares/optionalAuth";
+import { UserType } from "./user.interface";
 
 const router = express.Router();
 
@@ -17,7 +18,7 @@ const router = express.Router();
  *   - role: string (filter by user role)
  * Response: Paginated array of user objects
  */
-router.get("/", UserController.getAllUsers);
+router.get("/", auth(UserType.ADMIN), UserController.getAllUsers);
 
 /**
  * GET /api/v1/user/me
@@ -124,7 +125,8 @@ router.delete(
  * Response: Updated user object
  */
 router.patch(
-  "/:id", 
+  "/:id",
+  auth(),
   fileUploadHandler,
   validateRequest(UserValidation.updateUser),
   UserController.updateUser
@@ -141,6 +143,7 @@ router.patch(
  */
 router.patch(
   "/:id/status",
+  auth(UserType.ADMIN),
   validateRequest(UserValidation.updateUserActivationStatus),
   UserController.updateUserActivationStatus
 );
@@ -156,6 +159,7 @@ router.patch(
  */
 router.patch(
   "/:id/role",
+  auth(UserType.ADMIN),
   validateRequest(UserValidation.updateUserRole),
   UserController.updateUserRole
 );

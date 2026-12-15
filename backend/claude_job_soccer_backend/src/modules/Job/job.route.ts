@@ -155,7 +155,7 @@ router.get("/:id", optionalAuth, JobController.getJobById);
  */
 router.post(
   "/",
-  auth(),
+  auth(UserType.EMPLOYER, UserType.ADMIN),
   validateRequest(JobValidation.createJobDto),
   JobController.createJob
 );
@@ -192,7 +192,8 @@ router.delete("/:id", auth(), JobController.deleteJob);
  * POST /api/v1/job/:id/apply
  * Increment application count for a job (when someone applies)
  */
-router.post("/:id/apply", auth(), JobController.incrementApplicationCount);
+// The website counts applications itself when a candidate applies; this raw counter is admin only.
+router.post("/:id/apply", auth(UserType.ADMIN), JobController.incrementApplicationCount);
 
 /**
  * ADMIN ROUTES

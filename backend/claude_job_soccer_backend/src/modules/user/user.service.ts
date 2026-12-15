@@ -193,7 +193,6 @@ const updateUserActivationStatus = async (
     { status: status },
     { new: true }
   );
-  console.log(user);
   if (!user) {
     throw new AppError(StatusCodes.NOT_FOUND, "User not found");
   }

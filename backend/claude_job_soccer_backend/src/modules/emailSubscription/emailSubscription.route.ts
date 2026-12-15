@@ -58,10 +58,11 @@ router.get(
 /**
  * @route   GET /api/v1/email-subscriptions/check/:email
  * @desc    Check if an email is subscribed
- * @access  Public
+ * @access  Private (Admin only): it must not tell visitors who is subscribed
  */
 router.get(
   "/check/:email",
+  auth(UserType.ADMIN),
   EmailSubscriptionController.checkIfEmailSubscribed
 );
 

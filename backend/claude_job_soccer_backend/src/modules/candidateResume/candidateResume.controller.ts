@@ -6,6 +6,19 @@ import sendResponse from "../../shared/util/sendResponse";
 import AppError from "../../errors/AppError";
 import unlinkFile from "../../shared/util/unlinkFile";
 import path from "path";
+import { UserType } from "../user/user.interface";
+
+/** A candidate's CVs may be read by that candidate, by employers and by admins. Nobody else. */
+const assertCanReadResumes = (req: Request, ownerId: string) => {
+  const viewer = req.user;
+  const allowed =
+    String(viewer?.id) === String(ownerId) ||
+    viewer?.userType === UserType.EMPLOYER ||
+    viewer?.userType === UserType.ADMIN;
+  if (!allowed) {
+    throw new AppError(StatusCodes.FORBIDDEN, "You are not allowed to see these resumes");
+  }
+};
 
 /**
  * Add a new resume for a candidate
@@ -23,7 +36,9 @@ const addResume = catchAsync(async (req: Request, res: Response) => {
       "Invalid JSON format in data field"
     );
   }
-  const { userId, setAsActive } = parsedData;
+  // The CV always goes into the signed-in candidate's own account, whatever the request says.
+  const userId = req.user.id;
+  const { setAsActive } = parsedData;
 
   // Check if file was uploaded
   if (!req.files || !("doc" in req.files)) {
@@ -64,6 +79,7 @@ const addResume = catchAsync(async (req: Request, res: Response) => {
  */
 const getAllResumes = catchAsync(async (req: Request, res: Response) => {
   const { userId } = req.params as any;
+  assertCanReadResumes(req, userId);
 
   const result = await CandidateResumeService.getAllResumes(userId);
 
@@ -83,6 +99,7 @@ const getResumeById = catchAsync(async (req: Request, res: Response) => {
   const { resumeId } = req.params as any;
 
   const result = await CandidateResumeService.getResumeById(resumeId);
+  assertCanReadResumes(req, String(result.userId));
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -98,6 +115,7 @@ const getResumeById = catchAsync(async (req: Request, res: Response) => {
  */
 const getActiveResume = catchAsync(async (req: Request, res: Response) => {
   const { userId } = req.params as any;
+  assertCanReadResumes(req, userId);
 
   const result = await CandidateResumeService.getActiveResume(userId);
 
@@ -208,6 +226,7 @@ const getResumesByUsers = catchAsync(async (req: Request, res: Response) => {
  */
 const checkHasResume = catchAsync(async (req: Request, res: Response) => {
   const { userId } = req.params as any;
+  assertCanReadResumes(req, userId);
 
   const hasResume = await CandidateResumeService.hasResume(userId);
   const count = await CandidateResumeService.getResumeCount(userId);

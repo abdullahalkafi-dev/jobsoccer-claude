@@ -102,7 +102,7 @@ export const seedSuperAdmin = async (): Promise<void> => {
 
       logger.info("🎉 Super Admin created successfully");
       logger.info(`📧 Email: ${superAdminData.email}`);
-      logger.info(`🔑 Password: ${superAdminData.password}`);
+      // The password is never written to the log.
       logger.info("⚠️  Please change the password after first login");
     });
   } catch (error) {

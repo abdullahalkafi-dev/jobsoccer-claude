@@ -4,7 +4,8 @@ import { Message } from "./message.model";
 import { IMessageDocument, MessageType } from "./message.interface";
 import { Chat } from "../chat/chat.model";
 import { User } from "../user/user.model";
-import { logger } from "../../shared/logger/logger";
+
+const escapeRegex = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 interface ICreateMessagePayload {
   chatId: string;
@@ -18,25 +19,22 @@ interface ICreateMessagePayload {
 const createMessage = async (
   payload: ICreateMessagePayload
 ): Promise<IMessageDocument> => {
-  const { chatId, senderId, receiverId } = payload;
- console.log(payload);
+  const { chatId, senderId } = payload;
   // Verify chat exists
   const chat = await Chat.findById(chatId);
   if (!chat) {
     throw new AppError(StatusCodes.NOT_FOUND, "Chat not found");
   }
-console.log(chat);
-  // Verify users are part of the chat
-  const isUserInChat = chat.users.some(
-    (userId) =>
-      userId.toString() === senderId || userId.toString() === receiverId
-  );
 
-  if (!isUserInChat) {
-    throw new AppError(
-      StatusCodes.FORBIDDEN,
-      "Users are not part of this chat"
-    );
+  // The sender must be one of the two people in the chat. The receiver is always the
+  // other person in the chat, whatever the request says.
+  const memberIds = chat.users.map((userId) => userId.toString());
+  if (!memberIds.includes(String(senderId))) {
+    throw new AppError(StatusCodes.FORBIDDEN, "You are not part of this chat");
+  }
+  const receiverId = memberIds.find((id) => id !== String(senderId));
+  if (!receiverId) {
+    throw new AppError(StatusCodes.BAD_REQUEST, "This chat has no other person");
   }
 
   // Check if chat is blocked
@@ -52,19 +50,16 @@ console.log(chat);
   }
 
   // Verify sender and receiver exist
-  const sender = await User.findById(senderId);
-  const receiver = await User.findById(receiverId);
-logger.info(sender)
-logger.info(receiver)
+  const [sender, receiver] = await Promise.all([
+    User.exists({ _id: senderId }),
+    User.exists({ _id: receiverId }),
+  ]);
   if (!sender || !receiver) {
-    throw new AppError(
-      StatusCodes.NOT_FOUND,
-      "Sender or receiver not found"
-    );
+    throw new AppError(StatusCodes.NOT_FOUND, "Sender or receiver not found");
   }
 
-  // Create message
-  const message = await Message.create(payload);
+  // Create message (receiver comes from the chat, not from the request)
+  const message = await Message.create({ ...payload, receiverId });
 
   // Update chat's latest message
   chat.latestMessage = message._id;
@@ -195,7 +190,7 @@ const searchMessages = async (
   const messages = await Message.find({
     chatId,
     isDeleted: false,
-    content: { $regex: searchTerm, $options: "i" },
+    content: { $regex: escapeRegex(searchTerm), $options: "i" },
   })
     .sort({ createdAt: -1 })
     .limit(50)
