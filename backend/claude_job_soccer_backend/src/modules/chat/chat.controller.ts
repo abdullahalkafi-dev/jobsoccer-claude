@@ -42,7 +42,7 @@ const getUserChats = catchAsync(async (req: Request, res: Response) => {
 const getChatById = catchAsync(async (req: Request, res: Response) => {
   const { chatId } = req.params as any;
 
-  const chat = await ChatService.getChatById(chatId);
+  const chat = await ChatService.getChatById(chatId, req.user.id);
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,

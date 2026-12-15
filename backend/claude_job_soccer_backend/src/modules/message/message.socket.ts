@@ -3,6 +3,16 @@ import { MessageService } from "./message.service";
 import { MessageType } from "./message.interface";
 import { ChatService } from "../chat/chat.service";
 import { userRoom } from "../../socket/emitToUser";
+import { Chat } from "../chat/chat.model";
+
+/** The other person in a chat, only if the sender is in that chat. Typing signals go nowhere else. */
+const otherMemberOf = async (chatId: string, senderId: string): Promise<string | null> => {
+  const chat = await Chat.findById(chatId).select("users").lean();
+  if (!chat) return null;
+  const members = chat.users.map((id) => String(id));
+  if (!members.includes(String(senderId))) return null;
+  return members.find((id) => id !== String(senderId)) ?? null;
+};
 
 interface ISendMessagePayload {
   chatId: string;
@@ -85,12 +95,13 @@ export const messageSocketHandlers = (socket: Socket, io: any) => {
 
         // Deliver to every open tab/device of the receiver (their room), and to the
         // sender's other tabs, so the conversation is the same everywhere.
-        io.to(userRoom(payload.receiverId)).emit("new_message", { message });
+        const realReceiver = String((message.receiverId as unknown as { _id?: unknown })._id ?? message.receiverId);
+        io.to(userRoom(realReceiver)).emit("new_message", { message });
         socket.to(userRoom(userId)).emit("new_message", { message });
 
         // Both users' chat lists move this conversation to the top
         io.to(userRoom(userId)).emit("chat_updated", { chatId: payload.chatId });
-        io.to(userRoom(payload.receiverId)).emit("chat_updated", { chatId: payload.chatId });
+        io.to(userRoom(realReceiver)).emit("chat_updated", { chatId: payload.chatId });
       } catch (error: any) {
         console.error("Error sending message:", error);
         const errorResponse = {
@@ -168,15 +179,17 @@ export const messageSocketHandlers = (socket: Socket, io: any) => {
   );
 
   // Typing indicator
-  socket.on("typing_start", (payload: ITypingPayload) => {
+  socket.on("typing_start", async (payload: ITypingPayload) => {
     try {
       const userId = socket.data.userId;
 
-      if (!userId || !payload.chatId || !payload.receiverId) {
+      if (!userId || !payload.chatId) {
         return;
       }
+      const receiverId = await otherMemberOf(payload.chatId, userId);
+      if (!receiverId) return;
 
-      io.to(userRoom(payload.receiverId)).emit("user_typing", {
+      io.to(userRoom(receiverId)).emit("user_typing", {
         chatId: payload.chatId,
         userId,
       });
@@ -185,15 +198,17 @@ export const messageSocketHandlers = (socket: Socket, io: any) => {
     }
   });
 
-  socket.on("typing_stop", (payload: ITypingPayload) => {
+  socket.on("typing_stop", async (payload: ITypingPayload) => {
     try {
       const userId = socket.data.userId;
 
-      if (!userId || !payload.chatId || !payload.receiverId) {
+      if (!userId || !payload.chatId) {
         return;
       }
+      const receiverId = await otherMemberOf(payload.chatId, userId);
+      if (!receiverId) return;
 
-      io.to(userRoom(payload.receiverId)).emit("user_stopped_typing", {
+      io.to(userRoom(receiverId)).emit("user_stopped_typing", {
         chatId: payload.chatId,
         userId,
       });

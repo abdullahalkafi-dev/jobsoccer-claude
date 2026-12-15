@@ -21,7 +21,7 @@ const router: Router = express.Router();
  */
 router.post(
   "/",
-  auth(),
+  auth(UserType.CANDIDATE),
   fileUploadHandler,
   validateRequest(addResumeSchema),
   CandidateResumeController.addResume

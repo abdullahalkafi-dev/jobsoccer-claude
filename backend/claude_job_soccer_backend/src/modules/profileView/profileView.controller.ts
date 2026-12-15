@@ -3,6 +3,16 @@ import { ProfileViewService } from "./profileView.service";
 import catchAsync from "../../shared/util/catchAsync";
 import sendResponse from "../../shared/util/sendResponse";
 import { StatusCodes } from "http-status-codes";
+import AppError from "../../errors/AppError";
+import { UserType } from "../user/user.interface";
+
+/** Who viewed a profile is private: only the owner and admins may read it. */
+const assertOwnerOrAdmin = (req: Request, ownerId: string) => {
+  const isOwner = String(req.user?.id) === String(ownerId);
+  if (!isOwner && req.user?.userType !== UserType.ADMIN) {
+    throw new AppError(StatusCodes.FORBIDDEN, "You are not allowed to see this");
+  }
+};
 
 /**
  * Track a profile view
@@ -75,6 +85,7 @@ const getMyProfileViewStats = catchAsync(
 const getProfileViewsByUserId = catchAsync(
   async (req: Request, res: Response) => {
     const { userId } = req.params as any;
+    assertOwnerOrAdmin(req, userId);
     const { days, page, limit } = req.query;
 
     const result = await ProfileViewService.getProfileViews(userId, {
@@ -103,6 +114,7 @@ const getProfileViewsByUserId = catchAsync(
 const getProfileViewStatsByUserId = catchAsync(
   async (req: Request, res: Response) => {
     const { userId } = req.params as any;
+    assertOwnerOrAdmin(req, userId);
 
     const result = await ProfileViewService.getProfileViewStats(userId);
 

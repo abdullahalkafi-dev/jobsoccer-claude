@@ -43,7 +43,9 @@ const createMessage = catchAsync(async (req: Request, res: Response) => {
 
   // Real-time delivery to every open tab/device of both users (screens drop duplicates by message id)
   if (io) {
-    for (const id of [receiverId, userId]) {
+    // The receiver is the other person in the chat (decided by the server), not the request value
+    const realReceiver = String((message.receiverId as unknown as { _id?: unknown })._id ?? message.receiverId);
+    for (const id of [realReceiver, userId]) {
       io.to(userRoom(String(id))).emit("new_message", { message });
       io.to(userRoom(String(id))).emit("chat_updated", { chatId });
     }

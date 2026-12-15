@@ -5,6 +5,8 @@ import { Secret } from "jsonwebtoken";
 import { messageSocketHandlers } from "../modules/message/message.socket";
 import { userRoom } from "./emitToUser";
 import { logger } from "../shared/logger/logger";
+import { isSessionValid } from "../shared/util/sessionCheck";
+import { Chat } from "../modules/chat/chat.model";
 
 interface ISocketUser {
   userId: string;
@@ -28,9 +30,22 @@ export const hasConnection = (userId: string): boolean => {
   return false;
 };
 
+/** The people this user has a chat with. Only they may see when this user is online (and vice versa). */
+const getChatPartnerIds = async (userId: string): Promise<string[]> => {
+  const chats = await Chat.find({ users: userId }).select("users").lean();
+  const ids = new Set<string>();
+  for (const chat of chats) {
+    for (const member of chat.users) {
+      const id = String(member);
+      if (id !== userId) ids.add(id);
+    }
+  }
+  return [...ids];
+};
+
 const socketInit = (io: Server) => {
   // Middleware for authentication
-  io.use((socket: IAuthenticatedSocket, next) => {
+  io.use(async (socket: IAuthenticatedSocket, next) => {
     try {
 
       // Check multiple sources for token: auth object, headers, or query parameters
@@ -52,6 +67,10 @@ const socketInit = (io: Server) => {
         actualToken,
         config.jwt.jwt_secret as Secret
       );
+
+      if (!(await isSessionValid(decoded))) {
+        return next(new Error("Authentication error: Invalid token"));
+      }
 
       // Attach user data to socket (handle both 'id' and 'userId' from JWT)
       socket.data.userId = decoded.userId || decoded.id;
@@ -101,11 +120,13 @@ const socketInit = (io: Server) => {
       message: "Connected successfully",
     });
 
-    // Broadcast to other users that this user is now online
+    // Tell only the people this user chats with that they are now online
     if (!wasOnline) {
-      socket.broadcast.emit("user_online", {
-        userId,
-      });
+      getChatPartnerIds(userId)
+        .then((partnerIds) => {
+          for (const id of partnerIds) io.to(userRoom(id)).emit("user_online", { userId });
+        })
+        .catch((error: Error) => logger.warn("Could not announce presence", { message: error.message }));
     }
 
     // Register message socket handlers
@@ -126,9 +147,11 @@ const socketInit = (io: Server) => {
       // Remove this connection; the user is offline only when their last one has closed
       onlineUsers.delete(socket.id);
       if (!hasConnection(userId)) {
-        socket.broadcast.emit("user_offline", {
-          userId,
-        });
+        getChatPartnerIds(userId)
+          .then((partnerIds) => {
+            for (const id of partnerIds) io.to(userRoom(id)).emit("user_offline", { userId });
+          })
+          .catch((error: Error) => logger.warn("Could not announce presence", { message: error.message }));
       }
     });
 
@@ -148,8 +171,14 @@ const socketInit = (io: Server) => {
     });
 
     // Get online users
-    socket.on("get_online_users", (callback?: Function) => {
-      const onlineUserIds = [...new Set(Array.from(onlineUsers.values()).map((user) => user.userId))];
+    // Only people this user has a chat with are listed (not every signed-in user)
+    socket.on("get_online_users", async (callback?: Function) => {
+      let onlineUserIds: string[] = [];
+      try {
+        onlineUserIds = (await getChatPartnerIds(userId)).filter((id) => hasConnection(id));
+      } catch (error) {
+        logger.warn("Could not read online users");
+      }
 
       const response = {
         success: true,
