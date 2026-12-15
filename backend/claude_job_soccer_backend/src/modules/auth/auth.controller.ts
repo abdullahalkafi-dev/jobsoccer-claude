@@ -78,12 +78,13 @@ const changePassword = catchAsync(async (req: Request, res: Response) => {
   const user = req.user;
   const passwordData = req.body;
 
-  await AuthService.changePasswordToDB(user, passwordData);
+  const result = await AuthService.changePasswordToDB(user, passwordData);
 
   sendResponse(res, {
     success: true,
     statusCode: StatusCodes.OK,
     message: "Password changed successfully",
+    data: result,
   });
 });
 

@@ -53,6 +53,7 @@ export type TBaseUser = {
   userType: UserType;
   isVerified: boolean;
   isDeleted?: boolean;
+  tokensValidAfter?: Date;
   activeSubscriptionId?: Types.ObjectId;
   stripeCustomerId?: string;
   authId: Types.ObjectId;

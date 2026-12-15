@@ -85,6 +85,8 @@ const userSchema = new Schema<TBaseUser>(
     // Language the user chose (en, es, fr): API messages, emails and notifications are sent in it.
     language: { type: String, enum: ["en", "es", "fr"], default: "en" },
     isDeleted: { type: Boolean, default: false },
+    // Tokens issued before this moment are refused (set on password change/reset).
+    tokensValidAfter: { type: Date },
   },
   {
     timestamps: true,

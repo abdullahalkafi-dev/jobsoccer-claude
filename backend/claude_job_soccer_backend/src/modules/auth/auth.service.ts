@@ -26,6 +26,8 @@ import { generateCryptoToken } from "../../shared/util/generateCryptoToken";
 import { OneTimeCode } from "../oneTimeCode/otp.model";
 import { logger } from "../../shared/logger/logger";
 import { DEFAULT_LANG, isLang, Lang } from "../../shared/i18n";
+import { verifyLinkedInCode } from "../../shared/util/linkedinVerify";
+import { signOutEverywhere } from "../../shared/util/sessionCheck";
 
 export type TCreateUser = {
   firstName: string;
@@ -73,7 +75,18 @@ const getUserType = (
 };
 
 // signup
-const createUser = async (user: TCreateUser) => {
+const createUser = async (
+  user: TCreateUser,
+  options: { verifiedByLinkedIn?: boolean } = {}
+) => {
+  // A LinkedIn account may only be created or entered after the server has checked the sign-in with LinkedIn.
+  // Without that check anyone could take over any account just by knowing its e-mail address.
+  if (user.loginProvider === LoginProvider.LINKEDIN && !options.verifiedByLinkedIn) {
+    throw new AppError(
+      StatusCodes.BAD_REQUEST,
+      "Please use the Continue with LinkedIn button to sign in with LinkedIn"
+    );
+  }
   // Use transaction to prevent race conditions
   const session = await mongoose.startSession();
   try {
@@ -231,7 +244,7 @@ const createUser = async (user: TCreateUser) => {
         );
 
         const otp = generateOTP();
-        logger.info("mail sending for account verification",{email: newUser[0].email, otp: otp});
+        logger.info("mail sending for account verification", { userId: newUser[0]._id.toString() });
         const emailHtml = emailTemplate.createAccount({
           email: newUser[0].email,
           name: newUser[0].firstName,
@@ -270,22 +283,28 @@ const loginUser = async (payload: TLoginData, lang?: Lang) => {
     );
   }
 
-  if (loginProvider === LoginProvider.LINKEDIN ) {
-    // For LinkedIn, we just want to ensure user exists and return token
-    const existingUser = await User.findOne({ email });
+  if (loginProvider === LoginProvider.LINKEDIN) {
+    // The e-mail address comes from LinkedIn, never from the browser.
+    if (!payload.linkedinCode || !payload.redirectUri) {
+      throw new AppError(
+        StatusCodes.BAD_REQUEST,
+        "Please use the Continue with LinkedIn button to sign in with LinkedIn"
+      );
+    }
+    const linkedIn = await verifyLinkedInCode(payload.linkedinCode, payload.redirectUri);
+    const linkedInEmail = linkedIn.email;
+    const existingUser = await User.findOne({ email: linkedInEmail });
 
     if (existingUser) {
       // Check if user was created with the same login provider
-      const auth = await Auth.findOne({ email });
+      const auth = await Auth.findOne({ email: linkedInEmail });
       if (auth && auth.loginProvider !== LoginProvider.LINKEDIN) {
         throw new AppError(
           StatusCodes.BAD_REQUEST,
           `This account was created using ${auth.loginProvider}. Please login with ${auth.loginProvider}.`
         );
       }
-      
 
-      // User exists, return token
       const accessToken = jwtHelper.createToken(
         {
           id: existingUser._id,
@@ -298,9 +317,6 @@ const loginUser = async (payload: TLoginData, lang?: Lang) => {
       );
       return { accessToken, user: existingUser };
     } else {
-
-
-
       if (!payload.role) {
         throw new AppError(
           StatusCodes.BAD_REQUEST,
@@ -310,9 +326,9 @@ const loginUser = async (payload: TLoginData, lang?: Lang) => {
       }
 
       const createUserPayload: TCreateUser = {
-        firstName: payload.firstName || "",
-        lastName: payload.lastName || "",
-        email,
+        firstName: linkedIn.firstName,
+        lastName: linkedIn.lastName,
+        email: linkedInEmail,
         role: payload.role,
         loginProvider: LoginProvider.LINKEDIN,
         password: "",
@@ -320,7 +336,7 @@ const loginUser = async (payload: TLoginData, lang?: Lang) => {
         language: lang,
       };
 
-      return createUser(createUserPayload);
+      return createUser(createUserPayload, { verifiedByLinkedIn: true });
     }
   } else if (loginProvider === LoginProvider.EMAIL || loginProvider === "email") {
     if (!password) {
@@ -513,6 +529,8 @@ const resetPasswordToDB = async (
   await Auth.findByIdAndUpdate(isExistUser.authId, updateData, { new: true });
   // Invalidate the reset token after successful use
   await ResetToken.findOneAndDelete({ token });
+  // A reset means the old password may be known to someone else: end every old session.
+  await signOutEverywhere(isExistUser._id.toString());
 
   return { message: "Password reset successfully" };
 };
@@ -567,7 +585,22 @@ const changePasswordToDB = async (
   await Auth.findByIdAndUpdate(authEntry._id, updateData, { new: true });
   //TODO: send email notification about password change
 
-  return null;
+  // End every old session, and give this device a fresh token so the user stays signed in here.
+  await signOutEverywhere(String(isExistUser._id));
+  const fullUser = await User.findById(isExistUser._id).select("role email userType");
+  const accessToken = fullUser
+    ? jwtHelper.createToken(
+        {
+          id: fullUser._id,
+          role: fullUser.role,
+          email: fullUser.email,
+          userType: fullUser.userType,
+        },
+        (config.jwt.jwt_secret as Secret) || "JWT_SECRET",
+        config.jwt.jwt_expire_in || "1d"
+      )
+    : null;
+  return accessToken ? { accessToken } : null;
 };
 
 const deleteAccountToDB = async (user: JwtPayload) => {

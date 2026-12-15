@@ -4,12 +4,14 @@ import { AuthValidation } from "./auth.dto";
 import validateRequest from "../../shared/middlewares/validateRequest";
 import auth from "../../shared/middlewares/auth";
 import { UserType } from "../user/user.interface";
+import { authAttemptLimiter, sendCodeLimiter } from "../../shared/util/ratelimiter";
 
 const router = express.Router();
 
 // Signup route
 router.post(
   "/signup",
+  authAttemptLimiter,
   validateRequest(AuthValidation.createUserDto),
   AuthController.createUser
 );
@@ -17,6 +19,7 @@ router.post(
 // Login route
 router.post(
   "/login",
+  authAttemptLimiter,
   validateRequest(AuthValidation.loginUserDto),
   AuthController.loginUser
 );
@@ -24,6 +27,7 @@ router.post(
 // Verify email route
 router.post(
   "/verify-email",
+  authAttemptLimiter,
   validateRequest(AuthValidation.verifyEmailDto),
   AuthController.verifyEmail
 );
@@ -31,6 +35,7 @@ router.post(
 // Forgot password route
 router.post(
   "/forgot-password",
+  sendCodeLimiter,
   validateRequest(AuthValidation.forgetPasswordDto),
   AuthController.forgetPassword
 );
@@ -53,6 +58,7 @@ router.post(
 // Resend OTP route
 router.post(
   "/resend-otp",
+  sendCodeLimiter,
   validateRequest(AuthValidation.resendOtpDto),
   AuthController.resendOtp
 );

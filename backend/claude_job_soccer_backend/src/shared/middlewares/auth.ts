@@ -4,6 +4,7 @@ import { Secret } from "jsonwebtoken";
 import config from "../../config";
 import { jwtHelper } from "../util/jwtHelper";
 import AppError from "../../errors/AppError";
+import { isSessionValid } from "../util/sessionCheck";
 
 /**
  * Require a valid "Authorization: Bearer <token>" header and, when roles are
@@ -20,6 +21,10 @@ const auth =
       }
 
       const verified = jwtHelper.verifyToken(header.split(" ")[1], config.jwt.jwt_secret as Secret);
+      // The token must still belong to a live account and not be cancelled by a password change.
+      if (!(await isSessionValid(verified))) {
+        throw new AppError(StatusCodes.UNAUTHORIZED, "You are not authorized");
+      }
       req.user = verified as typeof req.user;
 
       if (roles.length && !roles.includes(verified.userType)) {

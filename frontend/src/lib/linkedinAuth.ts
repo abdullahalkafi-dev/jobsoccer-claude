@@ -9,7 +9,7 @@ const LINKEDIN_CLIENT_ID = process.env.NEXT_PUBLIC_CLIENT_ID!;
 const LINKEDIN_SCOPE = "openid profile email";
 
 // Get redirect URI from environment or construct it
-function getRedirectUri(): string {
+export function getLinkedInRedirectUri(): string {
   // Use environment variable if set, otherwise construct from window.location
   if (process.env.NEXT_PUBLIC_LINKEDIN_REDIRECT_URI) {
     return process.env.NEXT_PUBLIC_LINKEDIN_REDIRECT_URI;
@@ -27,7 +27,7 @@ function getRedirectUri(): string {
  */
 export function getLinkedInAuthUrl(): string {
   const state = generateRandomState();
-  const redirectUri = getRedirectUri();
+  const redirectUri = getLinkedInRedirectUri();
 
   // Store state in sessionStorage for verification
   if (typeof window !== "undefined") {
@@ -54,43 +54,6 @@ function generateRandomState(): string {
   return Array.from(array, (dec) => ("0" + dec.toString(16)).slice(-2)).join(
     ""
   );
-}
-
-/**
- * Exchange authorization code for LinkedIn profile via server-side API
- * This avoids CORS issues and keeps the client secret secure
- */
-export async function getLinkedInProfile(code: string) {
-  console.log("Calling exchange API with code:", code.substring(0, 20) + "...");
-
-  const response = await fetch("/api/linkedin/exchange", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ code }),
-  });
-
-  console.log("Exchange API response status:", response.status);
-
-  if (!response.ok) {
-    const errorText = await response.text();
-    console.error("Exchange API error response:", errorText);
-    let error;
-    try {
-      error = JSON.parse(errorText);
-    } catch {
-      error = { error: errorText };
-    }
-    throw new Error(
-      error.error ||
-        `Failed to exchange authorization code (${response.status})`
-    );
-  }
-
-  const data = await response.json();
-  console.log("Exchange API success:", data);
-  return data.profile;
 }
 
 /**

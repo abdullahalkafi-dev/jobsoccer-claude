@@ -7,6 +7,8 @@ import {
 import { TOneTimeCode } from "./otp.interface";
 import { OneTimeCode } from "./otp.model";
 import bcrypt from "bcryptjs";
+
+const MAX_OTP_ATTEMPTS = 5;
 const createOtpEntry = async (
   otpEntry: TCreateOneTimeCodeDto
 ): Promise<Partial<TOneTimeCode>> => {
@@ -54,6 +56,13 @@ const validateOtp = async ({
   }
   const isValid = bcrypt.compareSync(oneTimeCode, otpEntry.oneTimeCodeHash);
   if (!isValid) {
+    // Five wrong guesses cancel the code, so it cannot be found by trying all 900,000 numbers.
+    const attempts = (otpEntry.attempts ?? 0) + 1;
+    if (attempts >= MAX_OTP_ATTEMPTS) {
+      await OneTimeCode.findByIdAndDelete(otpEntry._id);
+      throw new AppError(429, "Too many wrong codes. Please request a new code.", { code: "OTP_INVALID" });
+    }
+    await OneTimeCode.findByIdAndUpdate(otpEntry._id, { attempts });
     throw new AppError(400, "Invalid OTP", { code: "OTP_INVALID" });
   }
   const expireAt = otpEntry.expireAt ? new Date(otpEntry.expireAt) : null;
