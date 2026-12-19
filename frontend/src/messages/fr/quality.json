@@ -72,8 +72,6 @@
     "hideVideo": "Masquer la vidéo",
     "videoMissing": "La vidéo de l'entretien n'est pas disponible.",
     "translatedQuotes": "Les citations proviennent de la traduction anglaise de l'entretien.",
-    "scaleTitle": "Comment fonctionnent les scores",
-    "scaleHelp": "Chaque question est notée de 0 à 4. Un 2 signifie pertinent mais général. Un 4 demande un exemple réel : la situation, ce que vous avez fait et le résultat. Les réponses courtes peuvent obtenir un bon score ; les réponses générales restent au milieu. Les questions sans réponse obtiennent 0 point.",
     "scale": {
       "0": "Incorrecte / préoccupante",
       "1": "Faible",

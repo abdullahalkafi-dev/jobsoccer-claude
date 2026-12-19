@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ChevronDown, Info, Play } from "lucide-react";
+import { ChevronDown, Play } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
@@ -190,34 +190,7 @@ function Overview({ report }: { report: TAssessmentReport }) {
         <p className="text-sm leading-relaxed text-gray-700">{report.summary}</p>
       </section>
 
-      <ScaleHelp />
       {report.disclaimer && <p className="border-t pt-3 text-xs text-gray-500">{report.disclaimer}</p>}
-    </div>
-  );
-}
-
-function ScaleHelp() {
-  const t = useTranslations("quality");
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="rounded-lg border p-3 text-sm">
-      <button type="button" className="flex w-full items-center gap-2 text-left font-medium text-gray-800" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
-        <Info className="size-4 shrink-0" />
-        {t("report.scaleTitle")}
-        <ChevronDown className={cn("ml-auto size-4 transition-transform", open && "rotate-180")} />
-      </button>
-      {open && (
-        <div className="mt-2 space-y-2 text-gray-700">
-          <p>{t("report.scaleHelp")}</p>
-          <div className="flex flex-wrap gap-2">
-            {[4, 3, 2, 1, 0].map((score) => (
-              <span key={score} className={cn("rounded-full px-2 py-0.5 text-xs font-medium", scoreStyle({ status: "scored", score }))}>
-                {score}/4 {t(`report.scale.${score}`)}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 }
