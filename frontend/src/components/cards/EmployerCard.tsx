@@ -24,7 +24,7 @@ import { employerHasField, employerName as organisationName } from "@/utils/empl
 export function EmployerCard({ employer }: { employer: IEmployer }) {
   const t = useTranslations("cards.employer");
   const dispatch = useAppDispatch();
-  const { checkAuth, showLoginModal, handleLogin, handleCloseModal } =
+  const { checkAuth, showLoginModal, handleLogin, handleSignup, handleCloseModal } =
     useAuthCheck();
 
   const [followEmployer, { isLoading: isFollowLoading }] =
@@ -198,6 +198,7 @@ export function EmployerCard({ employer }: { employer: IEmployer }) {
         isOpen={showLoginModal}
         onClose={handleCloseModal}
         onLogin={handleLogin}
+        onSignup={handleSignup}
         message={t("loginMessage")}
       />
     </div>

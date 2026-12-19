@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { MapPin } from "lucide-react";
+import { MapPin, Share2 } from "lucide-react";
 import {
   useGetSingleJobQuery,
   useGetJobsWithFiltersQuery,
@@ -42,7 +42,7 @@ const JobDetailsPage = ({ params }: PageProps) => {
   const [showResumeModal, setShowResumeModal] = useState(false);
   const [localIsSaved, setLocalIsSaved] = useState<boolean | null>(null);
   const [localIsApplied, setLocalIsApplied] = useState<boolean | null>(null);
-  const { checkAuth, showLoginModal, handleLogin, handleCloseModal } =
+  const { checkAuth, showLoginModal, handleLogin, handleSignup, handleCloseModal } =
     useAuthCheck();
 
   const [applyJob, { isLoading: isApplying }] = useApplyJobMutation();
@@ -118,6 +118,22 @@ const JobDetailsPage = ({ params }: PageProps) => {
       })
     ) {
       return;
+    }
+  };
+
+  // Share: the phone's own share sheet where it exists, otherwise copy the link
+  const handleShare = async () => {
+    const url = window.location.href;
+    try {
+      if (typeof navigator.share === "function") {
+        await navigator.share({ title: label("position", jobData.position), url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      toast.success(t("linkCopied"));
+    } catch (error) {
+      // The visitor closed the share sheet: nothing to report
+      if ((error as { name?: string })?.name !== "AbortError") toast.error(t("shareFailed"));
     }
   };
 
@@ -357,6 +373,14 @@ const JobDetailsPage = ({ params }: PageProps) => {
                     {/* Mobile Action Buttons */}
                     <div className="lg:hidden flex flex-col sm:flex-row gap-3 pt-6">
                       <button
+                        type="button"
+                        onClick={handleShare}
+                        className="flex-1 px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors inline-flex items-center justify-center gap-2"
+                      >
+                        <Share2 className="h-4 w-4" />
+                        {t("shareJob")}
+                      </button>
+                      <button
                         onClick={handleSaveJob}
                         disabled={isSaving || isUnsaving}
                         className={`flex-1 px-6 py-2 border rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${isSaved
@@ -449,6 +473,14 @@ const JobDetailsPage = ({ params }: PageProps) => {
 
                       {/* Desktop Action Buttons */}
                       <div className="mt-6 flex flex-col gap-3">
+                        <button
+                          type="button"
+                          onClick={handleShare}
+                          className="w-full px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors text-sm inline-flex items-center justify-center gap-2"
+                        >
+                          <Share2 className="h-4 w-4" />
+                          {t("shareJob")}
+                        </button>
                         {jobData.isPremium && <PremiumNotice access={jobData.premiumAccess} />}
                         <button
                           onClick={handleSaveJob}
@@ -501,6 +533,7 @@ const JobDetailsPage = ({ params }: PageProps) => {
         isOpen={showLoginModal}
         onClose={handleCloseModal}
         onLogin={handleLogin}
+        onSignup={handleSignup}
         message={t("loginMessage")}
       />
     </div>

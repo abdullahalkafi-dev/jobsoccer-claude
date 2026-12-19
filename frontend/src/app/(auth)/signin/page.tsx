@@ -25,11 +25,13 @@ import { useLoginMutation } from "@/redux/features/auth/authApi";
 import { LinkedInButton } from "@/components/auth/LinkedInButton";
 import { getLinkedInAuthUrl } from "@/lib/linkedinAuth";
 import { useAppSelector } from "@/redux/hooks";
-import { safeNextPath, writeTokenCookie } from "@/lib/authCookie";
+import { clearReturnPath, peekReturnPath, rememberReturnPath, safeNextPath, writeTokenCookie } from "@/lib/authCookie";
 
 /** The page the route guard sent the user away from (?next=/messages), if any. */
 const readNextPath = (): string | null =>
-  typeof window === "undefined" ? null : safeNextPath(new URLSearchParams(window.location.search).get("next"));
+  typeof window === "undefined"
+    ? null
+    : safeNextPath(new URLSearchParams(window.location.search).get("next")) ?? peekReturnPath();
 
 export default function SignInPage() {
   const t = useTranslations("auth");
@@ -53,7 +55,9 @@ export default function SignInPage() {
     checkedSavedLogin.current = true;
     if (!savedToken) return;
     writeTokenCookie(savedToken);
-    router.replace(readNextPath() ?? "/");
+    const back = readNextPath();
+    clearReturnPath();
+    router.replace(back ?? "/");
   }, [loginRestored, savedToken, router]);
 
   const form = useForm<SignInFormData>({
@@ -85,8 +89,13 @@ export default function SignInPage() {
         });
 
         form.reset();
+        // Keep the page the visitor wanted, in case they still have to create their profile first
+        const wanted = safeNextPath(new URLSearchParams(window.location.search).get("next"));
+        if (wanted) rememberReturnPath(wanted);
         if (res.data.user?.profileId) {
-          router.push(readNextPath() ?? "/");
+          const back = readNextPath();
+          clearReturnPath();
+          router.push(back ?? "/");
         } else if (res.data.user?.userType === "employer") {
           router.push("/create-profile/employer");
         } else {

@@ -139,7 +139,10 @@
     "recommendedJobs": "Recommended Jobs",
     "noRecommended": "No recommended jobs found",
     "deadline": "Deadline:",
-    "loginMessage": "Please log in to apply for jobs or save them to your list."
+    "loginMessage": "Please log in to apply for jobs or save them to your list.",
+    "shareJob": "Share job",
+    "linkCopied": "Link copied",
+    "shareFailed": "Could not share this job"
   },
   "mine": {
     "saved": "Saved",

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAppSelector } from "@/redux/hooks";
+import { rememberReturnPath } from "@/lib/authCookie";
 
 export function useAuthCheck() {
   const [showLoginModal, setShowLoginModal] = useState(false);
@@ -19,9 +20,21 @@ export function useAuthCheck() {
     return true;
   };
 
+  const currentPath = () =>
+    typeof window === "undefined" ? "/" : window.location.pathname + window.location.search;
+
+  // The visitor comes back to this same page after signing in (or after creating an account)
   const handleLogin = () => {
     setShowLoginModal(false);
-    router.push("/signin");
+    const here = currentPath();
+    rememberReturnPath(here);
+    router.push(`/signin?next=${encodeURIComponent(here)}`);
+  };
+
+  const handleSignup = () => {
+    setShowLoginModal(false);
+    rememberReturnPath(currentPath());
+    router.push("/signup");
   };
 
   const handleCloseModal = () => {
@@ -33,6 +46,7 @@ export function useAuthCheck() {
     showLoginModal,
     checkAuth,
     handleLogin,
+    handleSignup,
     handleCloseModal,
   };
 }

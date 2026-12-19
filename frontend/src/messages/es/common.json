@@ -16,7 +16,8 @@
   "loginRequired": {
     "title": "Inicio de sesión necesario",
     "message": "Inicia sesión para continuar con esta acción.",
-    "login": "Iniciar sesión"
+    "login": "Iniciar sesión",
+    "signup": "Crear cuenta gratis"
   },
   "logout": {
     "closeAria": "Cerrar ventana",

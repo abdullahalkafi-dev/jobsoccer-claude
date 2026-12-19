@@ -44,7 +44,7 @@ export function JobCard({ job, variant = "card" }: JobCardProps) {
   const [localIsSaved, setLocalIsSaved] = useState<boolean | null>(null);
   const [localIsApplied, setLocalIsApplied] = useState<boolean | null>(null);
   const [imgError, setImgError] = useState(false);
-  const { checkAuth, showLoginModal, handleLogin, handleCloseModal } =
+  const { checkAuth, showLoginModal, handleLogin, handleSignup, handleCloseModal } =
     useAuthCheck();
 
   const [saveJob, { isLoading: isSavingLoading }] = useSaveJobMutation();
@@ -191,6 +191,7 @@ export function JobCard({ job, variant = "card" }: JobCardProps) {
         isOpen={showLoginModal}
         onClose={handleCloseModal}
         onLogin={handleLogin}
+        onSignup={handleSignup}
         message={t("loginMessage")}
       />
     </>

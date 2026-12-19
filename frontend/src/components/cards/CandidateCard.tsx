@@ -38,7 +38,7 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
   const shortlistedIds = useAppSelector(
     (state) => state.candidateShortlist.shortlistedIds,
   );
-  const { checkAuth, showLoginModal, handleLogin, handleCloseModal } =
+  const { checkAuth, showLoginModal, handleLogin, handleSignup, handleCloseModal } =
     useAuthCheck();
 
   // Local state for optimistic updates
@@ -337,6 +337,7 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
         isOpen={showLoginModal}
         onClose={handleCloseModal}
         onLogin={handleLogin}
+        onSignup={handleSignup}
         message={t("loginMessage")}
       />
     </div>

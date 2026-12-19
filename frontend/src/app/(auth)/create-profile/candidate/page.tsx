@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from "react";
 import { PersonalInfoForm } from "@/components/forms/PersonalInfoForm";
 import { toast } from "sonner";
+import { takeReturnPath } from "@/lib/authCookie";
 import { useTranslations } from "next-intl";
 import {
   type TPersonalInfo,
@@ -243,7 +244,7 @@ export default function CandidateProfilePage() {
           steps={steps}
           onFinish={() => {
             toast.success(t("profile.completed"));
-            router.push("/");
+            router.push(takeReturnPath() ?? "/");
           }}
         />
       )}

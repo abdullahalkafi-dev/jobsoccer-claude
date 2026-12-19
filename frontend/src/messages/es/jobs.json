@@ -139,7 +139,10 @@
     "recommendedJobs": "Empleos recomendados",
     "noRecommended": "No se encontraron empleos recomendados",
     "deadline": "Fecha límite:",
-    "loginMessage": "Inicia sesión para postularte a empleos o guardarlos en tu lista."
+    "loginMessage": "Inicia sesión para postularte a empleos o guardarlos en tu lista.",
+    "shareJob": "Compartir empleo",
+    "linkCopied": "Enlace copiado",
+    "shareFailed": "No se pudo compartir este empleo"
   },
   "mine": {
     "saved": "Guardados",

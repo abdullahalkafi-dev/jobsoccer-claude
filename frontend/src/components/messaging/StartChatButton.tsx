@@ -29,7 +29,7 @@ export function StartChatButton({
   const t = useTranslations("messages");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
-  const { checkAuth, showLoginModal, handleLogin, handleCloseModal } =
+  const { checkAuth, showLoginModal, handleLogin, handleSignup, handleCloseModal } =
     useAuthCheck();
 
   const handleStartChat = async () => {
@@ -82,6 +82,7 @@ export function StartChatButton({
         isOpen={showLoginModal}
         onClose={handleCloseModal}
         onLogin={handleLogin}
+        onSignup={handleSignup}
         message={t("startChat.loginRequired")}
       />
     </>

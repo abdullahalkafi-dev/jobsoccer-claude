@@ -15,6 +15,7 @@ interface LoginRequiredModalProps {
   isOpen: boolean;
   onClose: () => void;
   onLogin: () => void;
+  onSignup?: () => void;
   message?: string;
 }
 
@@ -22,6 +23,7 @@ export function LoginRequiredModal({
   isOpen,
   onClose,
   onLogin,
+  onSignup,
   message,
 }: LoginRequiredModalProps) {
   const t = useTranslations("common");
@@ -46,6 +48,11 @@ export function LoginRequiredModal({
           <Button type="button" onClick={onLogin} className="hover:scale-105">
             {t("loginRequired.login")}
           </Button>
+          {onSignup && (
+            <Button type="button" variant="outline" onClick={onSignup} className="hover:scale-105">
+              {t("loginRequired.signup")}
+            </Button>
+          )}
         </DialogFooter>
       </DialogContent>
     </Dialog>

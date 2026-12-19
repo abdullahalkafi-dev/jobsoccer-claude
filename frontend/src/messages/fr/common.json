@@ -16,7 +16,8 @@
   "loginRequired": {
     "title": "Connexion requise",
     "message": "Veuillez vous connecter pour poursuivre cette action.",
-    "login": "Se connecter"
+    "login": "Se connecter",
+    "signup": "Créer un compte gratuit"
   },
   "logout": {
     "closeAria": "Fermer la fenêtre",

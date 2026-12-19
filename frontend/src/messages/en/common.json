@@ -16,7 +16,8 @@
   "loginRequired": {
     "title": "Login Required",
     "message": "Please log in to continue with this action.",
-    "login": "Login"
+    "login": "Login",
+    "signup": "Create free account"
   },
   "logout": {
     "closeAria": "Close modal",

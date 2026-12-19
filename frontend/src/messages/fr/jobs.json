@@ -139,7 +139,10 @@
     "recommendedJobs": "Offres recommandées",
     "noRecommended": "Aucune offre recommandée",
     "deadline": "Date limite :",
-    "loginMessage": "Veuillez vous connecter pour postuler aux offres ou les enregistrer dans votre liste."
+    "loginMessage": "Veuillez vous connecter pour postuler aux offres ou les enregistrer dans votre liste.",
+    "shareJob": "Partager l'offre",
+    "linkCopied": "Lien copié",
+    "shareFailed": "Impossible de partager cette offre"
   },
   "mine": {
     "saved": "Enregistrées",

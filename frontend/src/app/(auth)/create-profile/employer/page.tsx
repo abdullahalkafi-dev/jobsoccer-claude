@@ -25,6 +25,7 @@ import { AgentEmployerProfileForm } from "@/components/forms/AgentEmployerProfil
 import { AmateurClubEmployerProfileForm } from "@/components/forms/AmateurClubEmployerProfileForm";
 import { CollegeOrUniversityEmployerProfileForm } from "@/components/forms/CollegeOrUniversityEmployerProfileForm";
 import { ConsultingCompanyEmployerProfileForm } from "@/components/forms/ConsultingCompanyEmployerProfileForm";
+import { takeReturnPath } from "@/lib/authCookie";
 import { HighSchoolEmployerProfileForm } from "@/components/forms/HighSchoolEmployerProfileForm";
 import { ProfessionalClubEmployerProfileForm } from "@/components/forms/ProfessionalClubEmployerProfileForm";
 
@@ -121,7 +122,7 @@ export default function EmployerProfilePage() {
     const userProfile = "data" in response ? response.data : undefined;
     if (userProfile?.data.profileId) {
       toast.success(t("profile.completed"));
-      router.push("/");
+      router.push(takeReturnPath() ?? "/");
     } else {
       // Show the server's own reason (for example an unreadable logo) instead of one generic sentence
       const errorData = "error" in response
