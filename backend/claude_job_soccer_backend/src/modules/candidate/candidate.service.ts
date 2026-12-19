@@ -20,6 +20,8 @@ import { CandidateResume } from "../candidateResume/candidateResume.model";
 import { personNameCondition, searchWords } from "../../shared/util/searchWords";
 import { hideFromGuest } from "../../shared/util/guestView";
 
+const MAX_SEARCH_PAGE_SIZE = 50;
+
 /**
  * Search candidates by name, category, and country, best Profile Quality first
  * Supports pagination and filtering
@@ -35,7 +37,9 @@ const searchCandidates = async (
   userId?: string,
   lang: Lang = "en"
 ) => {
-  const { searchTerm, role, country, page = 1, limit = 10 } = query;
+  const { searchTerm, role, country, page = 1 } = query;
+  // One call cannot list every candidate: the page size is capped.
+  const limit = Math.min(Math.max(Number(query.limit) || 10, 1), MAX_SEARCH_PAGE_SIZE);
 
   const words = searchWords(searchTerm);
 
