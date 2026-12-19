@@ -7,7 +7,7 @@ import compression from "compression";
 import globalErrorHandler from "./shared/middlewares/globalErrorHandler";
 import rateLimiter from "./shared/util/ratelimiter";
 import { requestIdMiddleware } from "./shared/middlewares/requestIdAdder";
-// import { helmetConfig } from "./shared/middlewares/security";
+import { helmetConfig } from "./shared/middlewares/security";
 import winstonLogger from "./shared/logger/winstonExpressLogger";
 // import { logger } from "./shared/logger/logger";
 import { stripeWebhook } from "./modules/subscription/subscription.webhook";
@@ -19,7 +19,7 @@ const app: express.Application = express();
 
 app.set("trust proxy", 1); // Trust first proxy (nginx)
 //middlewares
-// app.use(helmetConfig);
+app.use(helmetConfig);
 
 // CORS configuration - Allow all origins in development, specific origins in production
 export const corsOptions = {

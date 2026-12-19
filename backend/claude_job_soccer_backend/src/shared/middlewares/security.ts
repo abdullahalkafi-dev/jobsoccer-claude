@@ -3,22 +3,25 @@ import rateLimit from 'express-rate-limit';
 import compression from 'compression';
 import { Request, Response, NextFunction, RequestHandler } from 'express';
 
-// Helmet configuration for security headers
+/**
+ * Security headers for the API (security item D7). The API only answers JSON and serves uploaded
+ * images, videos and documents to the website, so:
+ *  - content-security-policy "default-src 'none'; frame-ancestors 'none'": nothing here may run
+ *    scripts or be shown inside another page;
+ *  - cross-origin-resource-policy "cross-origin": the website (another address) must still be able
+ *    to show the images and videos this server hands out. Helmet's default would block them;
+ *  - HSTS for 180 days (no subdomains, no preload) so browsers keep using https.
+ */
 export const helmetConfig = helmet({
   contentSecurityPolicy: {
     directives: {
-      defaultSrc: ["'self'"],
-      styleSrc: ["'self'", "'unsafe-inline'"],
-      scriptSrc: ["'self'"],
-      imgSrc: ["'self'", "data:", "https:"],
-      connectSrc: ["'self'"],
-      fontSrc: ["'self'"],
-      objectSrc: ["'none'"],
-      mediaSrc: ["'self'"],
-      frameSrc: ["'none'"],
+      defaultSrc: ["'none'"],
+      frameAncestors: ["'none'"],
     },
   },
-  crossOriginEmbedderPolicy: false, // Disable for API-only backend
+  crossOriginResourcePolicy: { policy: "cross-origin" },
+  crossOriginEmbedderPolicy: false,
+  strictTransportSecurity: { maxAge: 15552000, includeSubDomains: false, preload: false },
 });
 
 //  Rate limiting configuration
