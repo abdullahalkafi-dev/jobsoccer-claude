@@ -165,6 +165,9 @@
     "assessmentEmpty": "Tu evaluación de la entrevista aparecerá aquí después de que subas tu vídeo de entrevista.",
     "myVideos": "Mis vídeos",
     "rootTitle": "Página de perfil",
-    "resumeUploaded": "Currículum subido"
+    "resumeUploaded": "Currículum subido",
+    "shareProfile": "Compartir mi perfil",
+    "linkCopied": "Enlace copiado",
+    "shareFailed": "No se pudo compartir tu perfil"
   }
 }

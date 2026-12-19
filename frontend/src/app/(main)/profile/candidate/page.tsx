@@ -12,6 +12,7 @@ import {
   BadgeCheck,
   Clock,
   XCircle,
+  Share2,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
@@ -62,6 +63,21 @@ export default function MyProfilePage() {
   useEffect(() => {
     if (currentUser && !currentUser.profileId) router.replace("/create-profile/candidate");
   }, [currentUser, router]);
+  // Share my profile: the public page of this candidate (visitors only see the name, photo and basics)
+  const handleShareProfile = async () => {
+    if (!currentUser?._id) return;
+    const url = `${window.location.origin}/candidates/${currentUser._id}`;
+    try {
+      if (typeof navigator.share === "function") {
+        await navigator.share({ title: `${currentUser.firstName} ${currentUser.lastName}`.trim(), url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      toast.success(t("page.linkCopied"));
+    } catch (error) {
+      if ((error as { name?: string })?.name !== "AbortError") toast.error(t("page.shareFailed"));
+    }
+  };
   // A resume exists: the button shows a green check instead of the plain upload icon
   const { data: myResumes } = useGetUserResumeQuery(currentUser?._id || "", { skip: !currentUser?._id });
   const hasResume = (myResumes?.data?.length ?? 0) > 0;
@@ -293,6 +309,9 @@ export default function MyProfilePage() {
               </Badge>
             )}
             {renderVerificationBadge()}
+            <Button variant="outline" className="flex items-center gap-2" onClick={handleShareProfile}>
+              <Share2 size={20} /> {t("page.shareProfile")}
+            </Button>
             <Button
               variant="outline"
               className="flex items-center"

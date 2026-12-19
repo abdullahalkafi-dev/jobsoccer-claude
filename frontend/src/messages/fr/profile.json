@@ -165,6 +165,9 @@
     "assessmentEmpty": "Votre évaluation d'entretien apparaîtra ici après le téléversement de votre vidéo d'entretien.",
     "myVideos": "Mes vidéos",
     "rootTitle": "Page de profil",
-    "resumeUploaded": "CV téléversé"
+    "resumeUploaded": "CV téléversé",
+    "shareProfile": "Partager mon profil",
+    "linkCopied": "Lien copié",
+    "shareFailed": "Impossible de partager votre profil"
   }
 }

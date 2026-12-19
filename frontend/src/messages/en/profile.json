@@ -165,6 +165,9 @@
     "assessmentEmpty": "Your interview assessment will appear here after you upload your interview video.",
     "myVideos": "My videos",
     "rootTitle": "Profile Page",
-    "resumeUploaded": "Resume uploaded"
+    "resumeUploaded": "Resume uploaded",
+    "shareProfile": "Share my profile",
+    "linkCopied": "Link copied",
+    "shareFailed": "Could not share your profile"
   }
 }
