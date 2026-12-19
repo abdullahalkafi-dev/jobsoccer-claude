@@ -41,14 +41,6 @@ const createJob = async (jobData: Partial<IJob>): Promise<IJob> => {
  * @param userId - Optional user ID for authenticated filtering
  */
 const getAllJobs = async (query: Record<string, any>, userId?: string) => {
-  // Track search term for history if provided
-  if (query.searchTerm && typeof query.searchTerm === 'string') {
-    // Don't await - fire and forget to avoid slowing down the query
-    SearchHistoryService.recordSearch(SearchEntityType.JOB, query.searchTerm).catch(err => 
-      console.error('Failed to record search history:', err)
-    );
-  }
-
   // Build base query object
   const queryFilter: any = {};
 
@@ -159,7 +151,7 @@ const getAllJobs = async (query: Record<string, any>, userId?: string) => {
 
   // Only searches that found a job feed "popular searches" (not awaited: it must not slow the list)
   if (words.length && total > 0 && page === 1) {
-    SearchHistoryService.recordSearch(SearchEntityType.JOB, words.join(" ")).catch(err =>
+    SearchHistoryService.recordSearch(SearchEntityType.JOB, words.join(" "), userId).catch(err =>
       console.error('Failed to record search history:', err)
     );
   }

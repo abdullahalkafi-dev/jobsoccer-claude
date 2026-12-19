@@ -225,7 +225,7 @@ const searchEmployers = async (
 
   // Only searches that found someone feed "popular searches"
   if (words.length && total > 0 && Number(page) === 1) {
-    await SearchHistoryService.recordSearch(SearchEntityType.EMPLOYER, words.join(" "));
+    await SearchHistoryService.recordSearch(SearchEntityType.EMPLOYER, words.join(" "), userId);
   }
 
   return {

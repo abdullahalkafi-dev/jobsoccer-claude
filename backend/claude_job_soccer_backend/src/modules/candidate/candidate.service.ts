@@ -157,7 +157,7 @@ const searchCandidates = async (
 
   // Only searches that found someone feed "popular searches"
   if (words.length && total > 0 && Number(page) === 1) {
-    await SearchHistoryService.recordSearch(SearchEntityType.CANDIDATE, words.join(" "));
+    await SearchHistoryService.recordSearch(SearchEntityType.CANDIDATE, words.join(" "), userId);
   }
 
   return {
