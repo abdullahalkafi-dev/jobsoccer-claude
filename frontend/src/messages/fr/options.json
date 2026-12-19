@@ -39,6 +39,8 @@
     "left_back": "Arrière gauche",
     "right_back": "Arrière droit",
     "defensive_midfielder": "Milieu défensif",
+    "central_midfielder": "Milieu central",
+    "attacking_midfielder": "Milieu offensif",
     "offensive_midfielder": "Milieu offensif",
     "midfielder": "Milieu de terrain",
     "right_winger": "Ailier droit",

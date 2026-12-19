@@ -20,6 +20,9 @@ enum PlayerPosition {
   LEFT_BACK = "Left back",
   RIGHT_BACK = "Right back",
   DEFENSIVE_MIDFIELDER = "Defensive midfielder",
+  CENTRAL_MIDFIELDER = "Central midfielder",
+  ATTACKING_MIDFIELDER = "Attacking midfielder",
+  // Old name, no longer offered. Kept so profiles saved before 2026-12 still validate until their data is moved.
   OFFENSIVE_MIDFIELDER = "Offensive midfielder",
   RIGHT_WINGER = "Right winger",
   LEFT_WINGER = "Left winger",

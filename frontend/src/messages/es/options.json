@@ -39,6 +39,8 @@
     "left_back": "Lateral izquierdo",
     "right_back": "Lateral derecho",
     "defensive_midfielder": "Mediocentro defensivo",
+    "central_midfielder": "Mediocentro",
+    "attacking_midfielder": "Mediapunta",
     "offensive_midfielder": "Mediapunta",
     "midfielder": "Centrocampista",
     "right_winger": "Extremo derecho",
