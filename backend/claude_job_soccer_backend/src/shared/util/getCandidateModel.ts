@@ -5,6 +5,7 @@ import { HighSchoolPlayerProfile } from "../../modules/candidate/highSchoolPlaye
 import { OfficeStaffProfile } from "../../modules/candidate/officeStaffProfile/officeStaffProfile.model";
 import { OnFieldStaffProfile } from "../../modules/candidate/onFieldStaffProfile/onFieldStaffProfile.model";
 import { ProfessionalPlayerProfile } from "../../modules/candidate/professionalPlayerProfile/professionalPlayerProfile.model";
+import { SemiProfessionalPlayerProfile } from "../../modules/candidate/semiProfessionalPlayerProfile/semiProfessionalPlayerProfile.model";
 import { CandidateRole } from "../../modules/user/user.interface";
 import AppError from "../../errors/AppError";
 
@@ -15,6 +16,8 @@ export const getCandidateModel = (role: any): any => {
   switch (role) {
     case CandidateRole.PROFESSIONAL_PLAYER:
       return ProfessionalPlayerProfile;
+    case CandidateRole.SEMI_PROFESSIONAL_PLAYER:
+      return SemiProfessionalPlayerProfile;
     case CandidateRole.AMATEUR_PLAYER:
       return AmateurPlayerProfile;
     case CandidateRole.HIGH_SCHOOL:

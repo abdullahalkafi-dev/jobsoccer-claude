@@ -62,7 +62,7 @@ export type TProfessionalPlayerProfile = {
   videos: TProfileVideo[];
 };
 
-const professionalPlayerProfileSchema = new Schema<TProfessionalPlayerProfile>(
+export const professionalPlayerProfileSchema = new Schema<TProfessionalPlayerProfile>(
     {
         dateOfBirth: { type: Date, required: true },
         placeOfBirth: { type: String, required: true, trim: true },

@@ -10,6 +10,7 @@ import { getProfileEntry } from "./profile.registry";
 const CANDIDATE_COLLECTIONS: Record<CandidateRole, string> = {
   [CandidateRole.AMATEUR_PLAYER]: "amateurplayercans",
   [CandidateRole.PROFESSIONAL_PLAYER]: "professionalplayercans",
+  [CandidateRole.SEMI_PROFESSIONAL_PLAYER]: "semiprofessionalplayercans",
   [CandidateRole.HIGH_SCHOOL]: "highschoolcans",
   [CandidateRole.COLLEGE_UNIVERSITY]: "collegeoruniversitycans",
   [CandidateRole.ON_FIELD_STAFF]: "onfieldstaffcans",

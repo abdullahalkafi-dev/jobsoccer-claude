@@ -274,7 +274,7 @@ describe("calculateProfileQuality (players)", () => {
   it("verifies players by identity only (20 of 20): no reference letter for any player role", () => {
     const verification = (r: ReturnType<typeof calculateProfileQuality>) => r.categories.find((c) => c.key === "verification")!;
     const completion = (r: ReturnType<typeof calculateProfileQuality>) => r.categories.find((c) => c.key === "completion")!;
-    for (const role of [CandidateRole.PROFESSIONAL_PLAYER, CandidateRole.AMATEUR_PLAYER, CandidateRole.HIGH_SCHOOL, CandidateRole.COLLEGE_UNIVERSITY]) {
+    for (const role of [CandidateRole.PROFESSIONAL_PLAYER, CandidateRole.SEMI_PROFESSIONAL_PLAYER, CandidateRole.AMATEUR_PLAYER, CandidateRole.HIGH_SCHOOL, CandidateRole.COLLEGE_UNIVERSITY]) {
       const result = calculateProfileQuality(player(role));
       expect(verification(result).items.map((i) => [i.key, i.max])).toEqual([["identity", 20]]);
       expect(result.tips.join(" ")).not.toMatch(/reference letter/i);

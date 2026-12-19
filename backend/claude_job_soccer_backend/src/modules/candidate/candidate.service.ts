@@ -191,6 +191,7 @@ const FEATURED_PER_CATEGORY = 3;
 const getFeaturedCandidates = async (userId?: string, lang: Lang = "en") => {
   const categories = [
     CandidateRole.PROFESSIONAL_PLAYER,
+    CandidateRole.SEMI_PROFESSIONAL_PLAYER,
     CandidateRole.AMATEUR_PLAYER,
     CandidateRole.HIGH_SCHOOL,
     CandidateRole.COLLEGE_UNIVERSITY,

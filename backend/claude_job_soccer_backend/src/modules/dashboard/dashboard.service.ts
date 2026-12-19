@@ -5,6 +5,7 @@ import mongoose from "mongoose";
 import { CandidateRole, EmployerRole } from "../user/user.interface";
 import { AmateurPlayerProfile } from "../candidate/amateurPlayerProfile/amateurPlayerProfile.model";
 import { ProfessionalPlayerProfile } from "../candidate/professionalPlayerProfile/professionalPlayerProfile.model";
+import { SemiProfessionalPlayerProfile } from "../candidate/semiProfessionalPlayerProfile/semiProfessionalPlayerProfile.model";
 import { OnFieldStaffProfile } from "../candidate/onFieldStaffProfile/onFieldStaffProfile.model";
 import { OfficeStaffProfile } from "../candidate/officeStaffProfile/officeStaffProfile.model";
 import { HighSchoolPlayerProfile } from "../candidate/highSchoolPlayerProfile/highSchoolPlayerProfile.model";
@@ -270,6 +271,9 @@ const getUserDetails = async (userId: string) => {
           break;
         case CandidateRole.PROFESSIONAL_PLAYER:
           profile = await ProfessionalPlayerProfile.findById(user.profileId).lean();
+          break;
+        case CandidateRole.SEMI_PROFESSIONAL_PLAYER:
+          profile = await SemiProfessionalPlayerProfile.findById(user.profileId).lean();
           break;
         case CandidateRole.ON_FIELD_STAFF:
           profile = await OnFieldStaffProfile.findById(user.profileId).lean();

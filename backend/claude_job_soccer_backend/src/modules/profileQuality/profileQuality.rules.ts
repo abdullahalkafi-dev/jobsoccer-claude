@@ -67,6 +67,7 @@ type TItemSpec = {
 
 const PLAYER_ROLES: CandidateRole[] = [
   CandidateRole.PROFESSIONAL_PLAYER,
+  CandidateRole.SEMI_PROFESSIONAL_PLAYER,
   CandidateRole.AMATEUR_PLAYER,
   CandidateRole.HIGH_SCHOOL,
   CandidateRole.COLLEGE_UNIVERSITY,
@@ -222,6 +223,7 @@ const PLAYER_BASIC_FIELDS = ["dateOfBirth", "placeOfBirth", "nationality", "coun
 const PLAYER_BACKGROUND_FIELDS: Partial<Record<CandidateRole, string[]>> = {
   // National team games and category are optional, so they do not count.
   [CandidateRole.PROFESSIONAL_PLAYER]: ["teamsJoined", "contractExpires"],
+  [CandidateRole.SEMI_PROFESSIONAL_PLAYER]: ["teamsJoined", "contractExpires"],
   // Client rounds 5 and 6: SAT/ACT for High School (it has no Category); GPA and the college name for College.
   [CandidateRole.HIGH_SCHOOL]: ["schoolName", "satOrAct"],
   [CandidateRole.COLLEGE_UNIVERSITY]: ["collegeOrUniversity", "gpa"],
@@ -230,6 +232,7 @@ const PLAYER_BACKGROUND_FIELDS: Partial<Record<CandidateRole, string[]>> = {
 /** The field that says where a player plays: Division (professional), League (amateur) or Level (school players). */
 const COMPETITION_FIELD: Partial<Record<CandidateRole, string>> = {
   [CandidateRole.PROFESSIONAL_PLAYER]: "division",
+  [CandidateRole.SEMI_PROFESSIONAL_PLAYER]: "division",
   [CandidateRole.AMATEUR_PLAYER]: "league",
 };
 
@@ -257,7 +260,7 @@ const playerCompletion = (s: TQualitySnapshot): TItemSpec[] => {
       ...(background ? missingTip(s.profile, background) : {}),
     },
     // Only professional players list their clubs here; the other player roles put them on the CV (client, 2026-11-20).
-    { key: "history", labelKey: "clubHistory", max: 5, fraction: s.experiences.length ? 1 : 0, applicable: s.role === CandidateRole.PROFESSIONAL_PLAYER, tipKey: "addClubs" },
+    { key: "history", labelKey: "clubHistory", max: 5, fraction: s.experiences.length ? 1 : 0, applicable: s.role === CandidateRole.PROFESSIONAL_PLAYER || s.role === CandidateRole.SEMI_PROFESSIONAL_PLAYER, tipKey: "addClubs" },
     { key: "cv", labelKey: "cv", max: 5, fraction: s.resume ? 1 : 0, tipKey: "uploadCv" },
   ];
 };

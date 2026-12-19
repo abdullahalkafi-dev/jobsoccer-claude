@@ -16,6 +16,7 @@ const createJobDto = z.object({
       .min(10, "Job overview must be at least 10 characters"),
     jobCategory: z.enum([
       CandidateRole.PROFESSIONAL_PLAYER,
+      CandidateRole.SEMI_PROFESSIONAL_PLAYER,
       CandidateRole.AMATEUR_PLAYER,
       CandidateRole.HIGH_SCHOOL,
       CandidateRole.COLLEGE_UNIVERSITY,
@@ -70,6 +71,7 @@ const updateJobDto = z.object({
     jobOverview: z.string().min(10).optional(),
     jobCategory: z.enum([
       CandidateRole.PROFESSIONAL_PLAYER,
+      CandidateRole.SEMI_PROFESSIONAL_PLAYER,
       CandidateRole.AMATEUR_PLAYER,
       CandidateRole.HIGH_SCHOOL,
       CandidateRole.COLLEGE_UNIVERSITY,
@@ -106,6 +108,7 @@ const getAllJobsDto = z.object({
     searchTerm: z.string().optional(),
     jobCategory: z.enum([
       CandidateRole.PROFESSIONAL_PLAYER,
+      CandidateRole.SEMI_PROFESSIONAL_PLAYER,
       CandidateRole.AMATEUR_PLAYER,
       CandidateRole.HIGH_SCHOOL,
       CandidateRole.COLLEGE_UNIVERSITY,

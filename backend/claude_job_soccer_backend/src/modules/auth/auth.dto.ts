@@ -3,6 +3,7 @@ import { z } from "zod";
 // Role enums
 export enum CandidateRole {
   PROFESSIONAL_PLAYER = "Professional Player",
+  SEMI_PROFESSIONAL_PLAYER = "Semi-Professional Player",
   AMATEUR_PLAYER = "Amateur Player",
   HIGH_SCHOOL = "High School Player",
   COLLEGE_UNIVERSITY = "College/University Player",

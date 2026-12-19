@@ -9,6 +9,7 @@ const searchCandidatesDto = z.object({
     role: z
       .enum([
         "Professional Player",
+        "Semi-Professional Player",
         "Amateur Player",
         "High School Player",
         "College/University Player",

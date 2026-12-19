@@ -611,6 +611,7 @@ const getJobCountsByRole = async () => {
   // Define all possible candidate roles
   const allCandidateRoles = [
     "Professional Player",
+    "Semi-Professional Player",
     "Amateur Player",
     "High School Player",
     "College/University Player",

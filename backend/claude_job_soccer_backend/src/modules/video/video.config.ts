@@ -269,6 +269,7 @@ const highlightsSlot = (): TVideoSlot => ({
 const isPlayerRole = (role: CandidateRole): boolean =>
   [
     CandidateRole.PROFESSIONAL_PLAYER,
+    CandidateRole.SEMI_PROFESSIONAL_PLAYER,
     CandidateRole.AMATEUR_PLAYER,
     CandidateRole.HIGH_SCHOOL,
     CandidateRole.COLLEGE_UNIVERSITY,

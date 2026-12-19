@@ -14,6 +14,7 @@ import { OnFieldStaffProfileDto } from "../candidate/onFieldStaffProfile/onField
 import { OnFieldStaffProfile } from "../candidate/onFieldStaffProfile/onFieldStaffProfile.model";
 import { ProfessionalPlayerProfileDto } from "../candidate/professionalPlayerProfile/professionalPlayerProfile.dto";
 import { ProfessionalPlayerProfile } from "../candidate/professionalPlayerProfile/professionalPlayerProfile.model";
+import { SemiProfessionalPlayerProfile } from "../candidate/semiProfessionalPlayerProfile/semiProfessionalPlayerProfile.model";
 
 import { AcademyEmployerProfileDto } from "../employer/academyEmployerProfile/academyEmployerProfile.dto";
 import { AcademyEmployerProfile } from "../employer/academyEmployerProfile/academyEmployerProfile.model";
@@ -49,6 +50,12 @@ const CANDIDATE_PROFILES: Record<CandidateRole, TProfileEntry> = {
   },
   [CandidateRole.PROFESSIONAL_PLAYER]: {
     model: ProfessionalPlayerProfile,
+    createSchema: ProfessionalPlayerProfileDto.createProfessionalPlayerProfileDto,
+    updateSchema: ProfessionalPlayerProfileDto.updateProfessionalPlayerProfileDto,
+  },
+  // Same fields as a professional player; its own collection
+  [CandidateRole.SEMI_PROFESSIONAL_PLAYER]: {
+    model: SemiProfessionalPlayerProfile,
     createSchema: ProfessionalPlayerProfileDto.createProfessionalPlayerProfileDto,
     updateSchema: ProfessionalPlayerProfileDto.updateProfessionalPlayerProfileDto,
   },
