@@ -140,6 +140,7 @@ export default function CandidateProfilePage() {
     switch (userRole) {
       // Professional Player
       case CandidateRole.PROFESSIONAL_PLAYER:
+      case CandidateRole.SEMI_PROFESSIONAL_PLAYER: // same fields as a professional player
         return (
           <ProfessionalPlayerProfessionalInfoForm
             {...baseProps}

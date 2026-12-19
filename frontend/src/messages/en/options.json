@@ -1,6 +1,7 @@
 {
   "role": {
     "professional_player": "Professional Player",
+    "semi_professional_player": "Semi-Professional Player",
     "amateur_player": "Amateur Player",
     "high_school_player": "High School Player",
     "college_university_player": "College/University Player",

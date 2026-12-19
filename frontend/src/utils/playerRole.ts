@@ -5,8 +5,8 @@ import {
   staffLevelOptions,
 } from "@/constants/selectOptions";
 
-/** The four player roles. Players have simpler forms than staff (no descriptions, a Diploma instead of a Degree, no contracts). */
-const PLAYER_ROLES = ["Professional Player", "Amateur Player", "High School Player", "College/University Player"];
+/** The five player roles. Players have simpler forms than staff (no descriptions, a Diploma instead of a Degree, no contracts). */
+const PLAYER_ROLES = ["Professional Player", "Semi-Professional Player", "Amateur Player", "High School Player", "College/University Player"];
 
 export const isPlayerRole = (role?: string | null): boolean => !!role && PLAYER_ROLES.includes(role);
 
@@ -15,7 +15,7 @@ export const isPlayerRole = (role?: string | null): boolean => !!role && PLAYER_
  * all follow this list. Fields that are not listed here are not restricted by role.
  */
 const ROLE_FIELDS: Record<string, readonly string[]> = {
-  availability: ["Professional Player", "Amateur Player", "On field staff", "Office Staff"],
+  availability: ["Professional Player", "Semi-Professional Player", "Amateur Player", "On field staff", "Office Staff"],
   league: ["Amateur Player", "On field staff"],
   level: ["High School Player", "College/University Player", "On field staff"],
   category: ["On field staff"],
@@ -50,7 +50,7 @@ export const isSchoolPlayerRole = (role?: string | null): boolean => role === "H
  * professional players have contracts, the other players can say "No Contract", staff have neither.
  */
 export const employmentTypesFor = (role?: string | null): readonly string[] => {
-  if (role === "Professional Player") return ["FullTime", "PartTime", "Contract"];
+  if (role === "Professional Player" || role === "Semi-Professional Player") return ["FullTime", "PartTime", "Contract"];
   if (isPlayerRole(role)) return ["FullTime", "PartTime", "NoContract"];
   return ["FullTime", "PartTime"];
 };

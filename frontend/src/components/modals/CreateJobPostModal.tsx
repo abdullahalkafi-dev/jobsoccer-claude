@@ -53,6 +53,7 @@ interface CreateJobPostModalProps {
 
 const jobCategories = [
   { value: "Professional Player", label: "Professional Player" },
+  { value: "Semi-Professional Player", label: "Semi-Professional Player" },
   { value: "Amateur Player", label: "Amateur Player" },
   { value: "High School Player", label: "High School Player" },
   { value: "College/University Player", label: "College/University Player" }, 

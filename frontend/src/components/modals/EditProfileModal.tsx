@@ -215,7 +215,8 @@ export default function EditProfileModal({
   };
 
   // Determine which fields to show based on role
-  const isProfessionalPlayer = userRole === "Professional Player";
+  // A semi-professional player has the same fields as a professional player
+  const isProfessionalPlayer = userRole === "Professional Player" || userRole === "Semi-Professional Player";
   const isAmateurPlayer = userRole === "Amateur Player";
   const isHighSchool = userRole === "High School Player";
   const isCollegeUniversity = userRole === "College/University Player";

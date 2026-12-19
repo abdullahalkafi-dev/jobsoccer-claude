@@ -24,6 +24,7 @@ interface FeaturedCandidatesData {
   HighSchoolPlayer?: ICandidate[];
   "College/UniversityPlayer"?: ICandidate[];
   ProfessionalPlayer?: ICandidate[];
+  "Semi-ProfessionalPlayer"?: ICandidate[];
   AmateurPlayer?: ICandidate[];
   Onfieldstaff?: ICandidate[];
   OfficeStaff?: ICandidate[];
@@ -72,6 +73,11 @@ function CandidatesPage() {
         title: t("professionalPlayers"),
         dataKey: "ProfessionalPlayer",
         searchRole: CandidateRole.PROFESSIONAL_PLAYER,
+      },
+      {
+        title: t("semiProfessionalPlayers"),
+        dataKey: "Semi-ProfessionalPlayer",
+        searchRole: CandidateRole.SEMI_PROFESSIONAL_PLAYER,
       },
       {
         title: t("amateurPlayers"),
