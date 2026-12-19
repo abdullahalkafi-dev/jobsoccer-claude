@@ -9,6 +9,7 @@ import redisOperations from "../../shared/redis/redisClient";
 import { ProfileService } from "../profile/profile.service";
 import { qualityFor } from "../profileQuality/profileQuality.view";
 import { hideVerificationDetails } from "../credentialVerification/credentialVerification.fields";
+import { hideFromGuest } from "../../shared/util/guestView";
 import { Subscription } from "../subscription/subscription.model";
 import { CandidateEducationService } from "../candidateEducation/candidateEducation.service";
 import { CandidateExperienceService } from "../candidateExperience/candidateExperience.service";
@@ -50,7 +51,7 @@ const getUserById = async (userId: string, viewerId?: string, lang: Lang = "en")
   const { profileQuality, videoConsent, ...publicUser } = user;
   const isOwner = viewerId === String(user._id);
   const viewer = { id: viewerId };
-  return {
+  const result = {
     ...publicUser,
     profileQuality: qualityFor(profileQuality as any, user._id, viewerId, lang),
     ...(isOwner ? { videoConsent } : {}),
@@ -59,6 +60,8 @@ const getUserById = async (userId: string, viewerId?: string, lang: Lang = "en")
     experiences: hideVerificationDetails(experiences as object[], userId, viewer),
     certifications: hideVerificationDetails(certifications as object[], userId, viewer),
   };
+  // Visitors get the candidate card details, not contact details, birth date, CV or videos.
+  return user.userType === "candidate" ? hideFromGuest(result, viewerId) : result;
 };
 const updateUser = async (id: string, updateData: any) => {
   const user = await User.findById(id);

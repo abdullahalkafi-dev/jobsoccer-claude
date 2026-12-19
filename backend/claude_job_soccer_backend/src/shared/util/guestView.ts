@@ -1,0 +1,55 @@
+/**
+ * What a visitor without an account may see of a candidate.
+ *
+ * Client decision (2026-12-17, option B): name, photo and the card details stay visible.
+ * Contact details, birth date, CV and videos are hidden. Signed-in viewers are not changed
+ * here; the privacy modes (category 2) will refine what each signed-in viewer sees.
+ *
+ * One rule for every door (search, featured list, candidate page, user page), so a field
+ * cannot stay open in one place. The test next to this file checks every candidate model:
+ * a new contact-like field fails the test until it is classified here.
+ */
+
+/** Fields of the user record a visitor never gets. */
+export const GUEST_HIDDEN_USER_FIELDS = ["email"] as const;
+
+/** Fields of a candidate profile a visitor never gets. */
+export const GUEST_HIDDEN_PROFILE_FIELDS = ["phoneNumber", "dateOfBirth", "socialMedia"] as const;
+
+/** Contact-like profile fields that visitors may see on purpose (shown as a location on the cards). */
+export const GUEST_ALLOWED_PERSONAL_FIELDS = ["placeOfBirth"] as const;
+
+/** Credential fields (licence number and link) hidden from visitors. */
+export const GUEST_HIDDEN_CREDENTIAL_FIELDS = ["credentialId", "credentialUrl"] as const;
+
+type Loose = Record<string, any>;
+
+export const isGuest = (viewerId?: string): boolean => !viewerId;
+
+/** A candidate as returned by the candidate and user routes: user fields plus `profile`, `resume`. */
+export const hideFromGuest = <T extends object>(candidate: T, viewerId?: string): T => {
+  if (!isGuest(viewerId)) return candidate;
+
+  const copy: Loose = { ...candidate };
+  for (const field of GUEST_HIDDEN_USER_FIELDS) delete copy[field];
+
+  if (copy.profile && typeof copy.profile === "object") {
+    const profile: Loose = { ...copy.profile };
+    for (const field of GUEST_HIDDEN_PROFILE_FIELDS) delete profile[field];
+    if ("videos" in profile) profile.videos = [];
+    copy.profile = profile;
+  }
+
+  if ("resume" in copy) copy.resume = null;
+  return copy as T;
+};
+
+/** Licence and certificate records: a visitor does not get the licence number or its link. */
+export const hideCredentialNumbersFromGuest = <T extends object>(records: T[], viewerId?: string): T[] => {
+  if (!isGuest(viewerId)) return records;
+  return records.map((record) => {
+    const copy: Loose = { ...record };
+    for (const field of GUEST_HIDDEN_CREDENTIAL_FIELDS) delete copy[field];
+    return copy as T;
+  });
+};

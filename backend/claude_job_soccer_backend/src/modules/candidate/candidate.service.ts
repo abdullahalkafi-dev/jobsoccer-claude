@@ -18,6 +18,7 @@ import { Follow } from "../follow/follow.model";
 import { AdminVerification } from "../adminVerification/adminVerification.model";
 import { CandidateResume } from "../candidateResume/candidateResume.model";
 import { personNameCondition, searchWords } from "../../shared/util/searchWords";
+import { hideFromGuest } from "../../shared/util/guestView";
 
 /**
  * Search candidates by name, category, and country, best Profile Quality first
@@ -156,7 +157,7 @@ const searchCandidates = async (
   }
 
   return {
-    result: candidatesWithProfiles,
+    result: candidatesWithProfiles.map((candidate) => hideFromGuest(candidate, userId)),
     meta: {
       page: Number(page),
       limit: Number(limit),
@@ -306,7 +307,7 @@ const getFeaturedCandidates = async (userId?: string, lang: Lang = "en") => {
 
       // Use a more readable key name
       const categoryKey = category.replace(/\s+/g, "");
-      featuredCandidates[categoryKey] = candidatesWithProfiles;
+      featuredCandidates[categoryKey] = candidatesWithProfiles.map((candidate) => hideFromGuest(candidate, userId));
     })
   );
 
@@ -394,7 +395,7 @@ const getCandidateById = async (id: string, userId?: string, lang: Lang = "en") 
     }
   }
 
-  return {
+  return hideFromGuest({
     _id: user._id,
     firstName: user.firstName,
     lastName: user.lastName,
@@ -415,7 +416,7 @@ const getCandidateById = async (id: string, userId?: string, lang: Lang = "en") 
     followerCount,
     isAdminVerified: adminVerification?.status === "approved",
     resume: resume ? { fileName: resume.resumeFileName, url: resume.resumeUrl } : null,
-  };
+  }, userId);
 };
 
 export const CandidateServices = {
