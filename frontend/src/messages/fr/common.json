@@ -62,5 +62,10 @@
     "nextMonth": "Mois suivant",
     "selectMonth": "Choisir le mois",
     "selectYear": "Choisir l'année"
+  },
+  "guestLock": {
+    "title": "Connectez-vous pour en voir plus",
+    "candidate": "Les vidéos, le CV et les coordonnées sont visibles par les membres connectés. Connectez-vous ou créez un compte gratuit pour les voir.",
+    "employer": "Les coordonnées sont visibles par les membres connectés. Connectez-vous ou créez un compte gratuit pour les voir."
   }
 }

@@ -53,3 +53,38 @@ export const hideCredentialNumbersFromGuest = <T extends object>(records: T[], v
     return copy as T;
   });
 };
+
+/**
+ * A job (or a list of jobs) as returned by the job routes: the employer who posted it comes with
+ * `creator.creatorId` populated. A visitor does not get that employer's e-mail address.
+ */
+export const hidePosterEmailFromGuest = <T>(jobs: T, viewerId?: string): T => {
+  if (!isGuest(viewerId) || jobs === null || jobs === undefined) return jobs;
+  const strip = (job: unknown): unknown => {
+    if (!job || typeof job !== "object") return job;
+    const copy: Loose = { ...(job as Loose) };
+    const poster = copy.creator?.creatorId;
+    if (poster && typeof poster === "object" && "email" in poster) {
+      const { email: _email, ...rest } = poster as Loose;
+      copy.creator = { ...copy.creator, creatorId: rest };
+    }
+    return copy;
+  };
+  return (Array.isArray(jobs) ? jobs.map(strip) : strip(jobs)) as T;
+};
+
+/** An employer's contact details a visitor does not get. The organisation's name, logo, website and basics stay visible. */
+export const GUEST_HIDDEN_EMPLOYER_USER_FIELDS = ["email"] as const;
+export const GUEST_HIDDEN_EMPLOYER_PROFILE_FIELDS = ["phoneNumber"] as const;
+
+export const hideEmployerContactFromGuest = <T extends object>(employer: T, viewerId?: string): T => {
+  if (!isGuest(viewerId)) return employer;
+  const copy: Loose = { ...employer };
+  for (const field of GUEST_HIDDEN_EMPLOYER_USER_FIELDS) delete copy[field];
+  if (copy.profile && typeof copy.profile === "object") {
+    const profile: Loose = { ...copy.profile };
+    for (const field of GUEST_HIDDEN_EMPLOYER_PROFILE_FIELDS) delete profile[field];
+    copy.profile = profile;
+  }
+  return copy as T;
+};

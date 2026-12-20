@@ -35,6 +35,7 @@ import Link from "next/link";
 import ResumeDownloadButton from "@/components/profile/ResumeDownloadButton";
 import { QualityStars } from "@/features/profileQuality/QualityStars";
 import { candidateHasField } from "@/utils/playerRole";
+import { GuestLockNotice } from "@/components/shared/GuestLockNotice";
 
 export default function UserProfilePage() {
   const t = useTranslations("candidates.detail");
@@ -42,6 +43,7 @@ export default function UserProfilePage() {
   const params = useParams();
   const userId = params?.id as string;
   const currentUser = useAppSelector((state) => state.auth.user);
+  const isGuest = !useAppSelector((state) => state.auth.token);
 
   const [isAccessModalOpen, setIsAccessModalOpen] = useState(true);
 
@@ -560,11 +562,16 @@ export default function UserProfilePage() {
               readOnly={!isOwnProfile}
               candidateRole={user?.role}
             />
-            <VideoSection
-              videos={user?.profile?.videos || []}
-              userId={user?._id || ""}
-              readOnly={!isOwnProfile}
-            />
+            {isGuest ? (
+              // Videos and CV are kept for signed-in members: say so, do not show an empty list
+              <GuestLockNotice kind="candidate" />
+            ) : (
+              <VideoSection
+                videos={user?.profile?.videos || []}
+                userId={user?._id || ""}
+                readOnly={!isOwnProfile}
+              />
+            )}
           </div>
         ) : (
           // Restricted view placeholder for non-friends

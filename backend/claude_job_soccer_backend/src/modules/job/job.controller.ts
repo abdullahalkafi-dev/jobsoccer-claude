@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
 import { JobService } from "./job.service";
+import { hidePosterEmailFromGuest } from "../../shared/util/guestView";
 import catchAsync from "../../shared/util/catchAsync";
 import sendResponse from "../../shared/util/sendResponse";
 
@@ -38,6 +39,7 @@ const createJob = catchAsync(async (req: Request, res: Response) => {
 const getAllJobs = catchAsync(async (req: Request, res: Response) => {
   const userId = req.user?.id; // Optional - may be undefined for unauthenticated users
   const result = await JobService.getAllJobs(req.query, userId);
+  result.data = hidePosterEmailFromGuest(result.data, userId);
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -126,7 +128,7 @@ const getExpiringJobs = catchAsync(async (req: Request, res: Response) => {
  */
 const getJobById = catchAsync(async (req: Request, res: Response) => {
   const userId = req.user?.id; // Optional - may be undefined for unauthenticated users
-  const result = await JobService.getJobById(req.params.id as string, userId);
+  const result = hidePosterEmailFromGuest(await JobService.getJobById(req.params.id as string, userId), userId);
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -324,7 +326,7 @@ const getJobCountsByRole = catchAsync(async (req: Request, res: Response) => {
  */
 const getLastFourJobs = catchAsync(async (req: Request, res: Response) => {
   const userId = req.user?.id; // Optional - may be undefined for unauthenticated users
-  const result = await JobService.getLastFourJobs(userId);
+  const result = hidePosterEmailFromGuest(await JobService.getLastFourJobs(userId), userId);
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -341,7 +343,7 @@ const getLastFourJobs = catchAsync(async (req: Request, res: Response) => {
  */
 const getHomepageJobs = catchAsync(async (req: Request, res: Response) => {
   const userId = req.user?.id;
-  const result = await JobService.getHomepageFeaturedJobs(userId);
+  const result = hidePosterEmailFromGuest(await JobService.getHomepageFeaturedJobs(userId), userId);
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,

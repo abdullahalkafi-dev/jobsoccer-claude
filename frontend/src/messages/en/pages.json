@@ -75,5 +75,14 @@
     "title": "Find Your <highlight>Ultimate Job</highlight><br></br>Search Companion",
     "allJobs": "All Jobs",
     "loading": "Loading..."
+  },
+  "candidatesPage": {
+    "metaTitle": "Candidates | Jobsoccer"
+  },
+  "employersPage": {
+    "metaTitle": "Employers | Jobsoccer"
+  },
+  "jobsPage": {
+    "metaTitle": "Job Board | Jobsoccer"
   }
 }

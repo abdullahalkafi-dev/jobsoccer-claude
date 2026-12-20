@@ -29,6 +29,7 @@ import { AgentRatingComponent } from "@/components/shared/AgentRatingComponent";
 import { useGetEmployerByIdQuery } from "@/redux/features/employer/employerApi";
 import { detectSocialPlatform, formatUrl } from "@/utils/socialMedia";
 import Link from "next/link";
+import { GuestLockNotice } from "@/components/shared/GuestLockNotice";
 import { useTranslations } from "next-intl";
 import { employerDisplayName, employerHasField, employerName, employerNameLabel, nameInitials, usesCompanyWording } from "@/utils/employerRole";
 import { useFormats } from "@/i18n/format";
@@ -343,6 +344,13 @@ export default function EmployerDetailsPage() {
                 <p className="text-gray-900 font-medium text-sm sm:text-base">
                   {label("country", employer.profile.country)}
                 </p>
+              </div>
+            )}
+
+            {/* Contact details are kept for signed-in members */}
+            {!employer?.email && !employer?.profile?.phoneNumber && !currentUser && (
+              <div className="sm:col-span-2">
+                <GuestLockNotice kind="employer" />
               </div>
             )}
 

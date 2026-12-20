@@ -75,5 +75,14 @@
     "title": "Tu compañero definitivo<br></br>para <highlight>buscar empleo</highlight>",
     "allJobs": "Todos los empleos",
     "loading": "Cargando..."
+  },
+  "candidatesPage": {
+    "metaTitle": "Candidatos | Jobsoccer"
+  },
+  "employersPage": {
+    "metaTitle": "Empleadores | Jobsoccer"
+  },
+  "jobsPage": {
+    "metaTitle": "Bolsa de empleo | Jobsoccer"
   }
 }

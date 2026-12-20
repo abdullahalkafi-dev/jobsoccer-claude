@@ -55,11 +55,12 @@ router.get(
 /**
  * @route   GET /api/v1/follow/followers/:employerId
  * @desc    Get all followers of a specific employer
- * @access  Public
+ * @access  Private: the employer themselves or an admin (the list carries followers' e-mail addresses)
  * @query   page, limit, followerType, followerRole
  */
 router.get(
   "/followers/:employerId",
+  auth(),
   FollowController.getFollowers
 );
 

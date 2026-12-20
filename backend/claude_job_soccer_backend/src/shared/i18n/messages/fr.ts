@@ -245,6 +245,7 @@ export const fr: Record<string, string> = {
   "Employer unfollowed successfully": "Vous ne suivez plus cet employeur.",
   "Following list retrieved successfully": "Liste des abonnements récupérée avec succès.",
   "Followers list retrieved successfully": "Liste des abonnés récupérée avec succès.",
+  "You can only see your own followers": "Vous ne pouvez voir que vos propres abonnés.",
   "Follow status retrieved successfully": "Statut d'abonnement récupéré avec succès.",
   "Following count retrieved successfully": "Nombre d'abonnements récupéré avec succès.",
   "Followers count retrieved successfully": "Nombre d'abonnés récupéré avec succès.",

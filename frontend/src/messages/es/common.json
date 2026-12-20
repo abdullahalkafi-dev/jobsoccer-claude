@@ -62,5 +62,10 @@
     "nextMonth": "Mes siguiente",
     "selectMonth": "Seleccionar mes",
     "selectYear": "Seleccionar año"
+  },
+  "guestLock": {
+    "title": "Inicia sesión para ver más",
+    "candidate": "Los vídeos, el CV y los datos de contacto son visibles para los miembros con sesión iniciada. Inicia sesión o crea una cuenta gratis para verlos.",
+    "employer": "Los datos de contacto son visibles para los miembros con sesión iniciada. Inicia sesión o crea una cuenta gratis para verlos."
   }
 }

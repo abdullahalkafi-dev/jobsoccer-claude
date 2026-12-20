@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
 import { FollowService } from "./follow.service";
+import AppError from "../../errors/AppError";
 import catchAsync from "../../shared/util/catchAsync";
 import sendResponse from "../../shared/util/sendResponse";
 
@@ -76,6 +77,12 @@ const getFollowing = catchAsync(async (req: Request, res: Response) => {
  */
 const getFollowers = catchAsync(async (req: Request, res: Response) => {
   const { employerId } = req.params as any;
+
+  // The list shows followers' e-mail addresses: only the employer who is followed, or an admin, may read it
+  const isAdmin = req.user?.userType === "admin" || req.user?.role === "admin";
+  if (!isAdmin && req.user?.id !== employerId) {
+    throw new AppError(StatusCodes.FORBIDDEN, "You can only see your own followers");
+  }
 
   const result = await FollowService.getFollowers(employerId, req.query);
 

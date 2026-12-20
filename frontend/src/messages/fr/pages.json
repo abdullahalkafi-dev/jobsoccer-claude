@@ -75,5 +75,14 @@
     "title": "Votre compagnon idéal<br></br>pour <highlight>trouver un emploi</highlight>",
     "allJobs": "Toutes les offres",
     "loading": "Chargement..."
+  },
+  "candidatesPage": {
+    "metaTitle": "Candidats | Jobsoccer"
+  },
+  "employersPage": {
+    "metaTitle": "Employeurs | Jobsoccer"
+  },
+  "jobsPage": {
+    "metaTitle": "Offres d'emploi | Jobsoccer"
   }
 }

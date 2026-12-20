@@ -1,3 +1,4 @@
+import { hideEmployerContactFromGuest } from "../../shared/util/guestView";
 import { StatusCodes } from "http-status-codes";
 import AppError from "../../errors/AppError";
 import { User } from "../user/user.model";
@@ -229,7 +230,7 @@ const searchEmployers = async (
   }
 
   return {
-    result: employersWithProfiles,
+    result: employersWithProfiles.map((employer) => hideEmployerContactFromGuest(employer, userId)),
     meta: {
       page: Number(page),
       limit: Number(limit),
@@ -355,7 +356,7 @@ const getFeaturedEmployers = async (userId?: string) => {
         };
       });
 
-      return { category, employers: employersWithProfiles };
+      return { category, employers: employersWithProfiles.map((employer) => hideEmployerContactFromGuest(employer, userId)) };
     })
   );
 
@@ -412,7 +413,7 @@ const getEmployerById = async (id: string, userId?: string) => {
   ]);
 
     
-  return {
+  return hideEmployerContactFromGuest({
     _id: user._id,
     firstName: user.firstName,
     lastName: user.lastName,
@@ -421,11 +422,11 @@ const getEmployerById = async (id: string, userId?: string) => {
     profileImage: user.profileImage,
     userType: user.userType,
     isVerified: user.isVerified,
-    
+
     profile,
     isFollowing,
     followerCount,
-  };
+  }, userId);
 };
 
 export const EmployerServices = {

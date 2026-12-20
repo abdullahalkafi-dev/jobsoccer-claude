@@ -62,5 +62,10 @@
     "nextMonth": "Next month",
     "selectMonth": "Select month",
     "selectYear": "Select year"
+  },
+  "guestLock": {
+    "title": "Sign in to see more",
+    "candidate": "Videos, CV and contact details are visible to signed-in members. Sign in, or create a free account, to see them.",
+    "employer": "Contact details are visible to signed-in members. Sign in, or create a free account, to see them."
   }
 }
