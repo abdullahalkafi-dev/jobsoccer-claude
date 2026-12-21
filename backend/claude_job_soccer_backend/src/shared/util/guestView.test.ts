@@ -46,6 +46,20 @@ describe("hideFromGuest", () => {
     expect(JSON.stringify(seen)).not.toMatch(/ana@example|5511999|2001-02-03|cv\.pdf|a\.mp4|instagram/);
   });
 
+  it("gives a visitor only the mini profile: name, photo, position and country", () => {
+    const full = candidate();
+    Object.assign(full.profile, { club: "FC Test", league: "Premier", agent: "J. Agent", height: 180, weight: 75, division: "2", bio: "long text", experience: [{ club: "X" }] });
+    const seen = hideFromGuest(full);
+    expect(Object.keys(seen.profile).sort()).toEqual(["country", "placeOfBirth", "position", "videos"]);
+    expect(seen.profile.videos).toEqual([]);
+    expect(JSON.stringify(seen)).not.toMatch(/FC Test|Premier|J\. Agent|long text/);
+  });
+
+  it("a field nobody classified stays hidden from a visitor", () => {
+    const seen = hideFromGuest({ _id: "u9", profile: { position: "GK", brandNewField: "secret" } });
+    expect(seen.profile).toEqual({ position: "GK" });
+  });
+
   it("does not change the original object", () => {
     const original = candidate();
     hideFromGuest(original);

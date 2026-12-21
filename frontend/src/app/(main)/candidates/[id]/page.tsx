@@ -29,6 +29,7 @@ import InterviewAssessmentCard from "@/components/ai/InterviewAssessmentCard";
 import { useGetCandidateAssessmentQuery } from "@/redux/features/aiEvaluation/aiEvaluationApi";
 import { useAppSelector } from "@/redux/hooks";
 import { StartChatButton } from "@/components/messaging/StartChatButton";
+import { ShareButton } from "@/components/shared/ShareButton";
 import { useGetCandidateByIdQuery } from "@/redux/features/candidate/candidateApi";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -275,9 +276,10 @@ export default function UserProfilePage() {
               )}
           </div>
         </div>
-        {/* Action Buttons - Hide on own profile */}
+        {/* Action Buttons - Hide on own profile (Share stays for everyone) */}
+        <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
         {!isOwnProfile && (
-          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+          <>
             <StartChatButton
               userId={userId}
               userName={displayName}
@@ -309,13 +311,24 @@ export default function UserProfilePage() {
                 </>
               )}
             </Button>
-          </div>
+          </>
         )}
+          <ShareButton
+            path={`/candidates/${userId}`}
+            title={displayName}
+            className="flex items-center justify-center gap-2 flex-1 sm:flex-none text-sm"
+          />
+        </div>
       </div>
 
       {/* Profile Information Section - Conditional Rendering */}
       <div className={!hasAccess ? "filter blur-sm pointer-events-none" : ""}>
-        {hasAccess ? (
+        {isGuest ? (
+          // Visitors only see the mini profile above (client decision 2026-12-20)
+          <div className="p-4 sm:p-6 border rounded-lg sm:rounded-2xl shadow">
+            <GuestLockNotice kind="candidate" />
+          </div>
+        ) : hasAccess ? (
           // Full profile view for friends
           <div className="p-4 sm:p-6 border rounded-lg sm:rounded-2xl shadow">
             {/* Profile Information Section */}

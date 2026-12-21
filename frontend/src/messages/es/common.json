@@ -65,7 +65,12 @@
   },
   "guestLock": {
     "title": "Inicia sesión para ver más",
-    "candidate": "Los vídeos, el CV y los datos de contacto son visibles para los miembros con sesión iniciada. Inicia sesión o crea una cuenta gratis para verlos.",
+    "candidate": "El perfil completo (datos deportivos, experiencia, formación, licencias, vídeos, CV y datos de contacto) lo ven los miembros con sesión iniciada. Inicia sesión o crea una cuenta gratuita para verlo.",
     "employer": "Los datos de contacto son visibles para los miembros con sesión iniciada. Inicia sesión o crea una cuenta gratis para verlos."
+  },
+  "share": {
+    "button": "Compartir",
+    "linkCopied": "Enlace copiado",
+    "failed": "No se pudo compartir. Inténtalo de nuevo."
   }
 }

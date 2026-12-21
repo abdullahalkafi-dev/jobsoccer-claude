@@ -110,6 +110,7 @@ const getAllExperiencesByUser = catchAsync(
 const getExperienceById = catchAsync(async (req: Request, res: Response) => {
   const { experienceId } = req.params as any;
 
+  if (!req.user?.id) throw new AppError(StatusCodes.UNAUTHORIZED, "You are not authorized");
   const result = await CandidateExperienceService.getExperienceById(experienceId);
 
   sendResponse(res, {

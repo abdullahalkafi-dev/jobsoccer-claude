@@ -110,6 +110,7 @@ const getAllLicensesAndCertificationsByUser = catchAsync(
 const getLicenseAndCertificationById = catchAsync(async (req: Request, res: Response) => {
   const { licenseId } = req.params as any;
 
+  if (!req.user?.id) throw new AppError(StatusCodes.UNAUTHORIZED, "You are not authorized");
   const result = await CandidateLicensesAndCertificationService.getLicenseAndCertificationById(licenseId);
 
   sendResponse(res, {

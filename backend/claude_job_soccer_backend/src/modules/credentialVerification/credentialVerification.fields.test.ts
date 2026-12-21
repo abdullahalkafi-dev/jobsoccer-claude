@@ -19,8 +19,12 @@ describe("hideVerificationDetails", () => {
     expect(hideVerificationDetails([record], "u1", { id: "admin-1", userType: "admin" })[0]).toEqual(record);
   });
 
-  it("shows other people (and visitors) the status but never the document, reviewer or note", () => {
-    for (const viewer of [{ id: "someone-else", userType: "employer" }, undefined]) {
+  it("gives a visitor no records at all (mini profile only)", () => {
+    expect(hideVerificationDetails([record], "u1", undefined)).toEqual([]);
+  });
+
+  it("shows other signed-in people the status but never the document, reviewer or note", () => {
+    for (const viewer of [{ id: "someone-else", userType: "employer" }]) {
       const visible = hideVerificationDetails([record], "u1", viewer)[0] as Record<string, unknown>;
       expect(visible.verificationStatus).toBe("approved");
       expect(visible.club).toBe("FC Test");

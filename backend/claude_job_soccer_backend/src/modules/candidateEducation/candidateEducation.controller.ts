@@ -110,6 +110,7 @@ const getAllEducationsByUser = catchAsync(
 const getEducationById = catchAsync(async (req: Request, res: Response) => {
   const { educationId } = req.params as any;
 
+  if (!req.user?.id) throw new AppError(StatusCodes.UNAUTHORIZED, "You are not authorized");
   const result = await CandidateEducationService.getEducationById(educationId);
 
   sendResponse(res, {

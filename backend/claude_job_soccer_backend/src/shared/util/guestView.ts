@@ -1,8 +1,9 @@
 /**
  * What a visitor without an account may see of a candidate.
  *
- * Client decision (2026-12-17, option B): name, photo and the card details stay visible.
- * Contact details, birth date, CV and videos are hidden. Signed-in viewers are not changed
+ * Client decision (2026-12-17 option B, confirmed 2026-12-20 question 7 option B): a visitor only sees
+ * the mini profile: name, photo, position and country. Everything else (contact details, birth date,
+ * CV, videos, experience, education, licences, sports details) needs an account. Signed-in viewers are not changed
  * here; the privacy modes (category 2) will refine what each signed-in viewer sees.
  *
  * One rule for every door (search, featured list, candidate page, user page), so a field
@@ -15,6 +16,12 @@ export const GUEST_HIDDEN_USER_FIELDS = ["email"] as const;
 
 /** Fields of a candidate profile a visitor never gets. */
 export const GUEST_HIDDEN_PROFILE_FIELDS = ["phoneNumber", "dateOfBirth", "socialMedia"] as const;
+
+/**
+ * The only profile fields a visitor gets (the mini profile). A field not on this list is hidden, so a
+ * new field is private until someone decides to show it. Ids and dates are kept for the page to work.
+ */
+export const GUEST_VISIBLE_PROFILE_FIELDS = ["_id", "id", "userId", "createdAt", "updatedAt", "position", "country", "nationality", "placeOfBirth"] as const;
 
 /** Contact-like profile fields that visitors may see on purpose (shown as a location on the cards). */
 export const GUEST_ALLOWED_PERSONAL_FIELDS = ["placeOfBirth"] as const;
@@ -34,9 +41,10 @@ export const hideFromGuest = <T extends object>(candidate: T, viewerId?: string)
   for (const field of GUEST_HIDDEN_USER_FIELDS) delete copy[field];
 
   if (copy.profile && typeof copy.profile === "object") {
-    const profile: Loose = { ...copy.profile };
-    for (const field of GUEST_HIDDEN_PROFILE_FIELDS) delete profile[field];
-    if ("videos" in profile) profile.videos = [];
+    const full: Loose = copy.profile;
+    const profile: Loose = {};
+    for (const field of GUEST_VISIBLE_PROFILE_FIELDS) if (field in full) profile[field] = full[field];
+    if ("videos" in full) profile.videos = [];
     copy.profile = profile;
   }
 

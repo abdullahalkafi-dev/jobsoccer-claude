@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { ShareButton } from "@/components/shared/ShareButton";
 import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
 import {
@@ -227,6 +228,10 @@ export default function EmployerProfilePage() {
               </Badge>
             )}
             {renderVerificationBadge()}
+          </div>
+
+          <div className="mt-4">
+            <ShareButton path={`/employers/${currentUser?._id}`} title={displayName} className="flex items-center gap-2" />
           </div>
 
 

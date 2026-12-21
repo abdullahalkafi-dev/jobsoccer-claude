@@ -1,5 +1,5 @@
 import { SchemaDefinition } from "mongoose";
-import { hideCredentialNumbersFromGuest } from "../../shared/util/guestView";
+import { hideCredentialNumbersFromGuest, isGuest } from "../../shared/util/guestView";
 
 /**
  * Verification of a record (experience, education, licence) by an admin:
@@ -77,6 +77,8 @@ export const editUpdate = (current: object, changes: object) =>
 export const hideVerificationDetails = <T extends object>(records: T[], ownerId: string, viewer?: { id?: string; userType?: string }): T[] =>
   viewer?.id === ownerId || viewer?.userType === "admin"
     ? records
+    : isGuest(viewer?.id)
+    ? [] // client decision 2026-12-20 (question 7, option B): visitors only see the mini profile
     : hideCredentialNumbersFromGuest(records.map((record) => {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const { documentUrl, verificationNote, verifiedBy, ...visible } = record as Record<string, unknown>;

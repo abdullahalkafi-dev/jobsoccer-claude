@@ -21,6 +21,7 @@ import { toast } from "sonner";
 import { ProfileSkeleton } from "@/components/skeleton/ProfileSkeleton";
 import { useAppSelector } from "@/redux/hooks";
 import { StartChatButton } from "@/components/messaging/StartChatButton";
+import { ShareButton } from "@/components/shared/ShareButton";
 import {
   useFollowUserMutation,
   useUnfollowUserMutation,
@@ -236,9 +237,10 @@ export default function EmployerDetailsPage() {
             </div>
           </div>
 
-          {/* Action Buttons - Hide on own profile */}
+          {/* Action Buttons - Hide on own profile (Share stays for everyone) */}
+          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
           {!isOwnProfile && (
-            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+            <>
               <StartChatButton
                 userId={employerId}
                 userName={displayName}
@@ -271,8 +273,14 @@ export default function EmployerDetailsPage() {
                   </>
                 )}
               </Button>
-            </div>
+            </>
           )}
+            <ShareButton
+              path={`/employers/${employerId}`}
+              title={displayName}
+              className="flex items-center justify-center gap-2 flex-1 sm:flex-none text-sm"
+            />
+          </div>
         </div>
       </div>
       <div className="p-4 sm:p-6 border rounded-lg sm:rounded-2xl shadow bg-white">

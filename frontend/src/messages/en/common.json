@@ -65,7 +65,12 @@
   },
   "guestLock": {
     "title": "Sign in to see more",
-    "candidate": "Videos, CV and contact details are visible to signed-in members. Sign in, or create a free account, to see them.",
+    "candidate": "The full profile (sports details, experience, education, licences, videos, CV and contact details) is visible to signed-in members. Sign in, or create a free account, to see it.",
     "employer": "Contact details are visible to signed-in members. Sign in, or create a free account, to see them."
+  },
+  "share": {
+    "button": "Share",
+    "linkCopied": "Link copied",
+    "failed": "Could not share. Please try again."
   }
 }
