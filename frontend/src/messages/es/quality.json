@@ -72,6 +72,8 @@
     "hideVideo": "Ocultar vídeo",
     "videoMissing": "El vídeo de la entrevista no está disponible.",
     "translatedQuotes": "Las citas provienen de la traducción al inglés de la entrevista.",
+    "scaleTitle": "Cómo funcionan las puntuaciones",
+    "scaleHelp": "Cada pregunta se puntúa de 0 a 4. Un 2 significa relevante pero general. Un 4 necesita un ejemplo real: la situación, lo que hiciste y el resultado. Las respuestas cortas pueden puntuar alto; las respuestas generales se quedan en el medio. Las preguntas sin responder obtienen 0 puntos.",
     "scale": {
       "0": "Incorrecta / preocupante",
       "1": "Débil",

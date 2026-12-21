@@ -72,6 +72,8 @@
     "hideVideo": "Hide video",
     "videoMissing": "The interview video is not available.",
     "translatedQuotes": "Quotes are from the English translation of the interview.",
+    "scaleTitle": "How scores work",
+    "scaleHelp": "Each question is scored from 0 to 4. A 2 means relevant but general. A 4 needs a real example: the situation, what you did and the result. Short answers can score high; general answers stay in the middle. Unanswered questions get 0 points.",
     "scale": {
       "0": "Incorrect / concerning",
       "1": "Weak",
