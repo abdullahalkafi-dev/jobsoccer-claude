@@ -569,7 +569,7 @@ export default function EditProfileModal({
                 >
                   <Input
                     {...register("socialMedia")}
-                    placeholder="https://www.example.com"
+                    placeholder="https://www.instagram.com/yourname"
                     className="bg-gray-50 border-0"
                   />
                 </FormField>

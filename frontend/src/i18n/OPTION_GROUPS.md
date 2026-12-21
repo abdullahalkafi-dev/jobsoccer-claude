@@ -15,7 +15,7 @@ Run `npm run i18n:options` (stored values from `src/constants` all have labels) 
 | unit | cm, m, in, ft, kg, lb | heightUnitOptions/weightUnitOptions | player forms (height/weight selects) |
 | category | U14..U21 (also slug u_19 style), Current International, Adult, Senior | national team category lists | player forms, EditProfileModal.tsx:608,659, profile/candidate:478 |
 | foot | Right, Left, Both | footOptions | player forms, EditProfileModal.tsx:491, candidates/[id]:407, profile/candidate:400 |
-| division | "1".."4" and "Division 1".."Division 4" | divisionLevelOptions; employer forms hard-code `SelectItem value="Division n"` | *EmployerProfileForm.tsx (Academy:192-195, AmateurClub:172-175, College:183-186, Consulting:192-195, HighSchool:196-199, ProfessionalClub:185-188) |
+| division | "1".."5" (player division) and "Division 1".."Division 4" (employer forms) | divisionLevelOptions; employer forms hard-code `SelectItem value="Division n"` | *EmployerProfileForm.tsx (Academy:192-195, AmateurClub:172-175, College:183-186, Consulting:192-195, HighSchool:196-199, ProfessionalClub:185-188) |
 | jobType | FullTime, PartTime, Contract (+ Full Time, Part Time, Internship) | backend job.model contractType | HomeJobCard.tsx:247, JobCard.tsx:244, AddExperienceModal.tsx:156-158, EditExperienceModal.tsx:184-186, CreateJobPostModal.tsx:66-68, jobs/[id]:216,273,404 |
 | experience | Entry Level, Intermediate, Mid-Level, Mid-Senior, Senior | backend job.model experience | JobFilters.tsx:138, CreateJobPostModal.tsx:72, jobs/[id]:282,413 |
 | postedDate | Last Week, Last Month, Last 3 Months, Last 6 Months, This Month, Any Time | JobFilters.tsx:126-129, backend job.constants DateFilterEnum | JobFilters.tsx |

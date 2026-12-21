@@ -314,5 +314,5 @@ export const weightUnitOptions = ["kg", "lb"] as const;
 export type TWeightUnit = (typeof weightUnitOptions)[number];
 
 // Division Level options
-export const divisionLevelOptions = ["1", "2", "3", "4"] as const;
+export const divisionLevelOptions = ["1", "2", "3", "4", "5"] as const;
 export type TDivisionLevel = (typeof divisionLevelOptions)[number];
