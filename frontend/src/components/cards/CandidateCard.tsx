@@ -241,13 +241,16 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
             {(playerFacts.length > 0 || quality !== null) && (
               <div className="flex w-fit max-w-full flex-col gap-2">
               {playerFacts.length > 0 && (
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-600">
-                  {playerFacts.map((fact, i) => (
-                    <React.Fragment key={fact.key}>
-                      {i > 0 && <span className="text-gray-300">|</span>}
-                      <span>{fact.label} {fact.value}</span>
-                    </React.Fragment>
-                  ))}
+                // Each value carries a divider on its left; the row is shifted left by one divider and
+                // clipped, so a value that wraps to a new line (narrow cards) starts without a divider.
+                <div className="overflow-hidden text-sm text-gray-600">
+                  <div className="-ml-[9px] flex flex-wrap gap-y-1">
+                    {playerFacts.map((fact) => (
+                      <span key={fact.key} className="whitespace-nowrap border-l border-gray-300 px-2 leading-5">
+                        {fact.label} {fact.value}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               )}
               {quality !== null && (
