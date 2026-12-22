@@ -42,7 +42,7 @@ const AuthSync = () => {
         if (token) {
           writeTokenCookie(token);
           // Lists requested before the login was restored got the visitor view: ask again signed in
-          refetchLoadedQueries();
+          void refetchLoadedQueries();
         } else clearTokenCookie();
         return;
       }
@@ -51,7 +51,7 @@ const AuthSync = () => {
       const signedOut = !!previous && !token;
       previous = token;
       router.refresh();
-      if (token) refetchLoadedQueries(); // data cached while signed out is the visitor view
+      if (token) void refetchLoadedQueries(); // data cached while signed out is the visitor view
       if (signedOut && !fromOtherTab) channel?.postMessage({ type: "logout" });
       fromOtherTab = false;
     };

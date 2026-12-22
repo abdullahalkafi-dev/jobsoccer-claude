@@ -8,8 +8,12 @@ type TEndpoint = { initiate?: (args: unknown, options: { subscribe: boolean; for
  * Asks the API again for every query already in the cache, with the current sign-in and language.
  * Used when the saved login is restored after a page load (the first requests went out as a visitor
  * and got the visitor view), after signing in, and after a language change (texts the API translates).
+ * Requests still running are awaited first: RTK Query ignores a refetch while the same request runs.
  */
-export const refetchLoadedQueries = () => {
+export const refetchLoadedQueries = async () => {
+  const running = store.dispatch(baseApi.util.getRunningQueriesThunk()) as unknown as Promise<unknown>[];
+  await Promise.allSettled(running);
+
   const queries = store.getState()[baseApi.reducerPath].queries as Record<string, TCachedQuery | undefined>;
   const endpoints = baseApi.endpoints as unknown as Record<string, TEndpoint>;
   for (const query of Object.values(queries)) {
