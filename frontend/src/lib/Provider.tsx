@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { logout } from "@/redux/features/auth/authSlice";
 import { baseApi } from "@/redux/api/baseApi";
 import { clearTokenCookie, writeTokenCookie } from "./authCookie";
+import { refetchLoadedQueries } from "@/redux/api/refetchLoadedQueries";
 
 const AUTH_CHANNEL = "jobsoccer-auth";
 
@@ -38,8 +39,11 @@ const AuthSync = () => {
 
       if (previous === undefined) {
         previous = token;
-        if (token) writeTokenCookie(token);
-        else clearTokenCookie();
+        if (token) {
+          writeTokenCookie(token);
+          // Lists requested before the login was restored got the visitor view: ask again signed in
+          refetchLoadedQueries();
+        } else clearTokenCookie();
         return;
       }
       if (token === previous) return;
@@ -47,6 +51,7 @@ const AuthSync = () => {
       const signedOut = !!previous && !token;
       previous = token;
       router.refresh();
+      if (token) refetchLoadedQueries(); // data cached while signed out is the visitor view
       if (signedOut && !fromOtherTab) channel?.postMessage({ type: "logout" });
       fromOtherTab = false;
     };

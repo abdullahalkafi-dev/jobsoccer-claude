@@ -8,6 +8,7 @@ import { isLocale, localeNames, locales, type Locale } from "@/i18n/config";
 import { writeLocaleCookie } from "@/i18n/cookie";
 import { useAppSelector } from "@/redux/hooks";
 import { useSetLanguageMutation } from "@/redux/features/auth/languageApi";
+import { refetchLoadedQueries } from "@/redux/api/refetchLoadedQueries";
 
 /** English / Español / Français. Works on every page and every screen size. */
 /** True when the screen is at least this wide (false on the server and for the first paint). */
@@ -46,8 +47,11 @@ export default function LanguageSwitcher({ className = "", compactBelowXl = fals
     if (timer.current) clearTimeout(timer.current);
     // One refresh and one save for the LAST choice, so quick switching can never end on an older language
     timer.current = setTimeout(() => {
-      if (token) saveLanguage({ language: value }).catch(() => undefined); // remembered on the account (emails, notifications)
+      // Remembered on the account (emails, notifications). The API answers signed-in people in the
+      // saved language, so data is asked again only after the save (texts the API translates).
+      const saved = token ? saveLanguage({ language: value }).unwrap().catch(() => undefined) : Promise.resolve();
       startTransition(() => router.refresh());
+      void saved.then(() => refetchLoadedQueries());
     }, 250);
   };
 
