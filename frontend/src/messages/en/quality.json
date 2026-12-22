@@ -1,6 +1,6 @@
 {
-  "title": "Profile Quality",
-  "tooltip": "Profile Quality: {label}",
+  "title": "Profile Quality Score",
+  "tooltip": "Profile Quality Score: {label}",
   "starsAria": "{stars} out of 5 stars",
   "levels": {
     "incomplete": "Incomplete",
@@ -21,11 +21,11 @@
   },
   "premium": {
     "badge": "Premium",
-    "badgeTitle": "Premium opportunity: candidates need a 5-star Profile Quality to apply",
+    "badgeTitle": "Premium opportunity: candidates need a 5-star Profile Quality Score to apply",
     "canApply": "This is a premium opportunity. Your Premium Qualified profile can apply.",
     "title": "Premium opportunity",
-    "needMore": "Premium opportunities are open to candidates with a 5-star (Premium Qualified) Profile Quality. You need <b>{points, plural, one {# more point} other {# more points}}</b>. <link>See how to improve your profile</link>",
-    "guest": "Everyone can view this job. To apply, you need a candidate profile with a 5-star (Premium Qualified) Profile Quality."
+    "needMore": "Premium opportunities are open to candidates with a 5-star (Premium Qualified) Profile Quality Score. You need <b>{points, plural, one {# more point} other {# more points}}</b>. <link>See how to improve your profile</link>",
+    "guest": "Everyone can view this job. To apply, you need a candidate profile with a 5-star (Premium Qualified) Profile Quality Score."
   },
   "assessment": {
     "title": "Interview Assessment",

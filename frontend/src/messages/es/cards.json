@@ -12,7 +12,7 @@
     "shortlistFailed": "No se pudo actualizar la preselección",
     "watchInterview": "Ver entrevista",
     "watchHighlights": "Ver mejores jugadas",
-    "profileQuality": "Calidad del perfil:",
+    "profileQuality": "Puntuación de calidad del perfil:",
     "nationality": "Nacionalidad:",
     "viewProfile": "Ver perfil",
     "adding": "Añadiendo...",
@@ -20,7 +20,10 @@
     "shortlisted": "Preseleccionado",
     "shortlist": "Preseleccionar",
     "sending": "Enviando...",
-    "loginMessage": "Inicia sesión para interactuar con los candidatos."
+    "loginMessage": "Inicia sesión para interactuar con los candidatos.",
+    "age": "Edad:",
+    "height": "Altura:",
+    "foot": "Pie:"
   },
   "job": {
     "notAvailable": "No disponible",

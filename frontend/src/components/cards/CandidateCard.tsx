@@ -26,6 +26,8 @@ import userPlaceholder from "@/assets/user-placeholder.png";
 import { QualityStars } from "@/features/profileQuality/QualityStars";
 import { useTranslations } from "next-intl";
 import { useOptionLabel } from "@/i18n/options";
+import { isPlayerRole } from "@/utils/playerRole";
+import { ageFrom, formatHeight } from "@/utils/playerFacts";
 
 function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: number }) {
   const t = useTranslations("cards.candidate");
@@ -33,6 +35,17 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [imgError, setImgError] = useState(false);
   const quality = candidate.profileQuality ?? null;
+
+  // Players only (client): "Age: 21 | Height: 6'0 | Foot: Right". Missing values are left out.
+  const playerFacts: { key: string; label: string; value: string }[] = [];
+  if (isPlayerRole(candidate.role)) {
+    const age = ageFrom(candidate.profile?.dateOfBirth);
+    const height = formatHeight(candidate.profile?.height, (unit) => label("unit", unit));
+    const foot = candidate.profile?.foot;
+    if (age !== null) playerFacts.push({ key: "age", label: t("age"), value: String(age) });
+    if (height) playerFacts.push({ key: "height", label: t("height"), value: height });
+    if (foot) playerFacts.push({ key: "foot", label: t("foot"), value: label("foot", foot) });
+  }
 
   const dispatch = useAppDispatch();
   const shortlistedIds = useAppSelector(
@@ -225,11 +238,23 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
                 {candidate.profile?.placeOfBirth}
               </span>
             </div>
-            {quality !== null && (
-              <div className="flex w-fit flex-col gap-2">
+            {(playerFacts.length > 0 || quality !== null) && (
+              <div className="flex w-fit max-w-full flex-col gap-2">
+              {playerFacts.length > 0 && (
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-600">
+                  {playerFacts.map((fact, i) => (
+                    <React.Fragment key={fact.key}>
+                      {i > 0 && <span className="text-gray-300">|</span>}
+                      <span>{fact.label} {fact.value}</span>
+                    </React.Fragment>
+                  ))}
+                </div>
+              )}
               {quality !== null && (
                 <div
-                  className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-gray-600"
+                  className={`flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-gray-600 ${
+                    playerFacts.length > 0 ? "border-t border-gray-300 pt-2" : ""
+                  }`}
                 >
                   <span className="text-sm text-gray-600">{t("profileQuality")}</span>
                   <QualityStars quality={quality} />

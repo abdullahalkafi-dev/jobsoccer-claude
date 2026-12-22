@@ -1,6 +1,6 @@
 {
-  "title": "Calidad del perfil",
-  "tooltip": "Calidad del perfil: {label}",
+  "title": "Puntuación de calidad del perfil",
+  "tooltip": "Puntuación de calidad del perfil: {label}",
   "starsAria": "{stars} de 5 estrellas",
   "levels": {
     "incomplete": "Incompleto",
@@ -21,11 +21,11 @@
   },
   "premium": {
     "badge": "Premium",
-    "badgeTitle": "Oportunidad premium: los candidatos necesitan una calidad del perfil de 5 estrellas para postularse",
+    "badgeTitle": "Oportunidad premium: los candidatos necesitan una puntuación de calidad del perfil de 5 estrellas para postularse",
     "canApply": "Esta es una oportunidad premium. Tu perfil Premium calificado puede postularse.",
     "title": "Oportunidad premium",
-    "needMore": "Las oportunidades premium están abiertas a candidatos con una calidad del perfil de 5 estrellas (Premium calificado). Te faltan <b>{points, plural, one {# punto} other {# puntos}}</b>. <link>Descubre cómo mejorar tu perfil</link>",
-    "guest": "Todos pueden ver este empleo. Para postularte, necesitas un perfil de candidato con una calidad del perfil de 5 estrellas (Premium calificado)."
+    "needMore": "Las oportunidades premium están abiertas a candidatos con una puntuación de calidad del perfil de 5 estrellas (Premium calificado). Te faltan <b>{points, plural, one {# punto} other {# puntos}}</b>. <link>Descubre cómo mejorar tu perfil</link>",
+    "guest": "Todos pueden ver este empleo. Para postularte, necesitas un perfil de candidato con una puntuación de calidad del perfil de 5 estrellas (Premium calificado)."
   },
   "assessment": {
     "title": "Evaluación de la entrevista",

@@ -17,7 +17,9 @@ export function QualityStars({
 }) {
   const t = useTranslations("quality");
   const iconSize = size === "lg" ? "h-6 w-6" : "h-4 w-4";
-  const label = quality.label ?? (t.has(`levels.${quality.level}`) ? t(`levels.${quality.level}`) : quality.level);
+  // The website's own translation first: the API's word can be in an older language (saved account
+  // language, or data loaded before the visitor switched language).
+  const label = t.has(`levels.${quality.level}`) ? t(`levels.${quality.level}`) : (quality.label ?? quality.level);
 
   return (
     <span className="inline-flex items-center gap-2" title={t("tooltip", { label })}>

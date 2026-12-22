@@ -12,7 +12,7 @@
     "shortlistFailed": "Failed to update shortlist",
     "watchInterview": "Watch Interview",
     "watchHighlights": "Watch Highlights",
-    "profileQuality": "Profile Quality:",
+    "profileQuality": "Profile Quality Score:",
     "nationality": "Nationality:",
     "viewProfile": "View Profile",
     "adding": "Adding...",
@@ -20,7 +20,10 @@
     "shortlisted": "Shortlisted",
     "shortlist": "Shortlist",
     "sending": "Sending...",
-    "loginMessage": "Please log in to interact with candidates."
+    "loginMessage": "Please log in to interact with candidates.",
+    "age": "Age:",
+    "height": "Height:",
+    "foot": "Foot:"
   },
   "job": {
     "notAvailable": "Not available",

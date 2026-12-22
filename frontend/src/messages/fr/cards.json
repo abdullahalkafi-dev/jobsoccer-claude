@@ -12,7 +12,7 @@
     "shortlistFailed": "Échec de la mise à jour de la présélection",
     "watchInterview": "Voir l'entretien",
     "watchHighlights": "Voir les meilleurs moments",
-    "profileQuality": "Qualité du profil :",
+    "profileQuality": "Score de qualité du profil :",
     "nationality": "Nationalité :",
     "viewProfile": "Voir le profil",
     "adding": "Ajout...",
@@ -20,7 +20,10 @@
     "shortlisted": "Présélectionné",
     "shortlist": "Présélectionner",
     "sending": "Envoi...",
-    "loginMessage": "Veuillez vous connecter pour interagir avec les candidats."
+    "loginMessage": "Veuillez vous connecter pour interagir avec les candidats.",
+    "age": "Âge :",
+    "height": "Taille :",
+    "foot": "Pied :"
   },
   "job": {
     "notAvailable": "Non disponible",

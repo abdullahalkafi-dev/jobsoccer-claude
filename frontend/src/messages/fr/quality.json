@@ -1,6 +1,6 @@
 {
-  "title": "Qualité du profil",
-  "tooltip": "Qualité du profil : {label}",
+  "title": "Score de qualité du profil",
+  "tooltip": "Score de qualité du profil : {label}",
   "starsAria": "{stars} étoiles sur 5",
   "levels": {
     "incomplete": "Incomplet",
@@ -21,11 +21,11 @@
   },
   "premium": {
     "badge": "Premium",
-    "badgeTitle": "Offre premium : les candidats doivent avoir une qualité du profil de 5 étoiles pour postuler",
+    "badgeTitle": "Offre premium : les candidats doivent avoir un score de qualité du profil de 5 étoiles pour postuler",
     "canApply": "Il s'agit d'une offre premium. Votre profil Premium qualifié peut postuler.",
     "title": "Offre premium",
-    "needMore": "Les offres premium sont ouvertes aux candidats ayant une qualité du profil de 5 étoiles (Premium qualifié). Il vous manque <b>{points, plural, one {# point} other {# points}}</b>. <link>Découvrez comment améliorer votre profil</link>",
-    "guest": "Tout le monde peut consulter cette offre. Pour postuler, vous avez besoin d'un profil de candidat avec une qualité du profil de 5 étoiles (Premium qualifié)."
+    "needMore": "Les offres premium sont ouvertes aux candidats ayant un score de qualité du profil de 5 étoiles (Premium qualifié). Il vous manque <b>{points, plural, one {# point} other {# points}}</b>. <link>Découvrez comment améliorer votre profil</link>",
+    "guest": "Tout le monde peut consulter cette offre. Pour postuler, vous avez besoin d'un profil de candidat avec un score de qualité du profil de 5 étoiles (Premium qualifié)."
   },
   "assessment": {
     "title": "Évaluation de l'entretien",
