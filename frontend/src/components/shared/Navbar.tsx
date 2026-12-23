@@ -21,6 +21,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import logo from "@/assets/logo_header.png";
+import wordmark from "@/assets/logo_wordmark.png";
 import NotificationModal from "../modals/NotificationModal";
 import LogoutModal from "../modals/LogoutModal";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "../ui/sheet";
@@ -370,13 +371,20 @@ export function Navbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center rounded-full hover:shadow-md transition-shadow"
+            className="flex shrink-0 items-center gap-2 rounded-md hover:opacity-85 transition-opacity"
             aria-label={t("homeAria")}
           >
             <Image
               src={logo}
-              alt={t("logoAlt")}
+              alt=""
               className="w-16 h-auto"
+              priority
+            />
+            {/* Smaller between lg and xl, where the menu links need the room */}
+            <Image
+              src={wordmark}
+              alt={t("logoAlt")}
+              className="w-[132px] sm:w-[150px] lg:w-[116px] xl:w-[150px] h-auto"
               priority
             />
           </Link>
@@ -392,7 +400,7 @@ export function Navbar() {
 
           {/* Desktop Navigation */}
           <nav
-            className="hidden lg:flex items-center justify-center gap-3 xl:gap-8 w-full"
+            className="hidden lg:flex items-center justify-center gap-3 xl:gap-5 2xl:gap-8 w-full"
             aria-label={t("mainNav")}
           >
             {navLinks.map((link) => (
