@@ -43,7 +43,7 @@ const trackProfileView = async (
   const populatedView = await ProfileView.findById(profileView._id)
     .populate({
       path: "viewerId",
-      select: "firstName lastName email role userType profileImage",
+      select: "firstName lastName role userType profileImage",
     })
     .lean();
 
@@ -101,7 +101,7 @@ const getProfileViews = async (
   const views = await ProfileView.find(matchQuery)
     .populate({
       path: "viewerId",
-      select: "firstName lastName email role userType profileImage",
+      select: "firstName lastName role userType profileImage",
     })
     .sort({ createdAt: -1 })
     .skip(skip)

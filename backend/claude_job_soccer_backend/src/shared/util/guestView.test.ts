@@ -5,8 +5,7 @@ import {
   GUEST_ALLOWED_PERSONAL_FIELDS,
   GUEST_HIDDEN_PROFILE_FIELDS,
   ageInYears,
-  hideCredentialNumbersFromGuest,
-  hideFromGuest,
+  toMiniProfile,
 } from "./guestView";
 
 const candidate = () => ({
@@ -29,15 +28,15 @@ const candidate = () => ({
   resume: { fileName: "cv.pdf", url: "/docs/cv.pdf" },
 });
 
-describe("hideFromGuest", () => {
+describe("toMiniProfile", () => {
   it("keeps name, photo and card details for a visitor", () => {
-    const seen = hideFromGuest(candidate());
+    const seen = toMiniProfile(candidate());
     expect(seen).toMatchObject({ firstName: "Ana", lastName: "Silva", profileImage: "/images/ana.webp", role: "Professional Player" });
     expect(seen.profile).toMatchObject({ position: "Striker", country: "Brazil", placeOfBirth: "Recife" });
   });
 
   it("removes contact details, birth date, CV and videos for a visitor", () => {
-    const seen = hideFromGuest(candidate());
+    const seen = toMiniProfile(candidate());
     expect(seen).not.toHaveProperty("email");
     expect(seen.profile).not.toHaveProperty("phoneNumber");
     expect(seen.profile).not.toHaveProperty("dateOfBirth");
@@ -50,7 +49,7 @@ describe("hideFromGuest", () => {
   it("gives a visitor only the mini profile: name, photo, position and country", () => {
     const full = candidate();
     Object.assign(full.profile, { club: "FC Test", league: "Premier", agent: "J. Agent", weight: 75, division: "2", bio: "long text", experience: [{ club: "X" }] });
-    const seen = hideFromGuest(full);
+    const seen = toMiniProfile(full);
     expect(Object.keys(seen.profile).sort()).toEqual(["country", "placeOfBirth", "position", "videos"]);
     expect(seen.profile.videos).toEqual([]);
     expect(JSON.stringify(seen)).not.toMatch(/FC Test|Premier|J\. Agent|long text/);
@@ -59,13 +58,13 @@ describe("hideFromGuest", () => {
   it("shows a visitor a player's age, height and foot, never the birth date", () => {
     const full = candidate();
     Object.assign(full.profile, { height: { size: 5.7, unit: "ft" }, foot: "Right" });
-    const seen = hideFromGuest(full) as any;
+    const seen = toMiniProfile(full) as any;
     expect(seen.profile).toMatchObject({ height: { size: 5.7, unit: "ft" }, foot: "Right", age: ageInYears("2001-02-03") });
     expect(JSON.stringify(seen)).not.toMatch(/2001-02-03|dateOfBirth/);
   });
 
   it("does not show the age of staff", () => {
-    expect(hideFromGuest(candidate()).profile).not.toHaveProperty("age");
+    expect(toMiniProfile(candidate()).profile).not.toHaveProperty("age");
   });
 
   it("counts whole years and refuses impossible dates", () => {
@@ -78,35 +77,20 @@ describe("hideFromGuest", () => {
   });
 
   it("a field nobody classified stays hidden from a visitor", () => {
-    const seen = hideFromGuest({ _id: "u9", profile: { position: "GK", brandNewField: "secret" } });
+    const seen = toMiniProfile({ _id: "u9", profile: { position: "GK", brandNewField: "secret" } });
     expect(seen.profile).toEqual({ position: "GK" });
   });
 
   it("does not change the original object", () => {
     const original = candidate();
-    hideFromGuest(original);
+    toMiniProfile(original);
     expect(original.email).toBe("ana@example.com");
     expect(original.profile.phoneNumber).toBe("+5511999999999");
   });
 
-  it("returns a signed-in viewer's data unchanged", () => {
-    const original = candidate();
-    expect(hideFromGuest(original, "viewer-1")).toBe(original);
-  });
-
   it("handles a candidate without a profile or resume field", () => {
-    expect(hideFromGuest({ _id: "u2", email: "x@y.z", profile: null })).toEqual({ _id: "u2", profile: null });
-    expect(hideFromGuest({ _id: "u3", firstName: "Bo" })).toEqual({ _id: "u3", firstName: "Bo" });
-  });
-});
-
-describe("hideCredentialNumbersFromGuest", () => {
-  const records = [{ name: "UEFA B", credentialId: "A-123", credentialUrl: "https://x/y" }];
-  it("hides the licence number and link from a visitor", () => {
-    expect(hideCredentialNumbersFromGuest(records)).toEqual([{ name: "UEFA B" }]);
-  });
-  it("keeps them for a signed-in viewer", () => {
-    expect(hideCredentialNumbersFromGuest(records, "viewer-1")).toBe(records);
+    expect(toMiniProfile({ _id: "u2", email: "x@y.z", profile: null })).toEqual({ _id: "u2", profile: null });
+    expect(toMiniProfile({ _id: "u3", firstName: "Bo" })).toEqual({ _id: "u3", firstName: "Bo" });
   });
 });
 

@@ -12,20 +12,21 @@ const record = {
 
 describe("hideVerificationDetails", () => {
   it("keeps everything for the owner", () => {
-    expect(hideVerificationDetails([record], "u1", { id: "u1" })[0]).toEqual(record);
+    expect(hideVerificationDetails([record], "u1", { id: "u1" }, true)[0]).toEqual(record);
   });
 
   it("keeps everything for an admin", () => {
-    expect(hideVerificationDetails([record], "u1", { id: "admin-1", userType: "admin" })[0]).toEqual(record);
+    expect(hideVerificationDetails([record], "u1", { id: "admin-1", userType: "admin" }, true)[0]).toEqual(record);
   });
 
-  it("gives a visitor no records at all (mini profile only)", () => {
-    expect(hideVerificationDetails([record], "u1", undefined)).toEqual([]);
+  it("gives a viewer without access no records at all (mini profile only)", () => {
+    expect(hideVerificationDetails([record], "u1", undefined, false)).toEqual([]);
+    expect(hideVerificationDetails([record], "u1", { id: "someone-else", userType: "employer" }, false)).toEqual([]);
   });
 
-  it("shows other signed-in people the status but never the document, reviewer or note", () => {
+  it("shows people with access the status but never the document, reviewer or note", () => {
     for (const viewer of [{ id: "someone-else", userType: "employer" }]) {
-      const visible = hideVerificationDetails([record], "u1", viewer)[0] as Record<string, unknown>;
+      const visible = hideVerificationDetails([record], "u1", viewer, true)[0] as Record<string, unknown>;
       expect(visible.verificationStatus).toBe("approved");
       expect(visible.club).toBe("FC Test");
       expect(visible).not.toHaveProperty("documentUrl");

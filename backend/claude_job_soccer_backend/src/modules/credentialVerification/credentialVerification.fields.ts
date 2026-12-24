@@ -1,5 +1,4 @@
 import { SchemaDefinition } from "mongoose";
-import { hideCredentialNumbersFromGuest, isGuest } from "../../shared/util/guestView";
 
 /**
  * Verification of a record (experience, education, licence) by an admin:
@@ -73,14 +72,20 @@ export const editUpdate = (current: object, changes: object) =>
 /**
  * Other people only see whether a record is verified. The document itself, the
  * reviewer and the rejection note are private to the owner (and admins).
+ * Without access to the full profile (modules/profileAccess) a viewer gets no records at all.
  */
-export const hideVerificationDetails = <T extends object>(records: T[], ownerId: string, viewer?: { id?: string; userType?: string }): T[] =>
+export const hideVerificationDetails = <T extends object>(
+  records: T[],
+  ownerId: string,
+  viewer: { id?: string; userType?: string } | undefined,
+  hasFullAccess: boolean
+): T[] =>
   viewer?.id === ownerId || viewer?.userType === "admin"
     ? records
-    : isGuest(viewer?.id)
-    ? [] // client decision 2026-12-20 (question 7, option B): visitors only see the mini profile
-    : hideCredentialNumbersFromGuest(records.map((record) => {
+    : !hasFullAccess
+    ? [] // client decision 2026-12-20 (question 7, option B): only the mini profile
+    : records.map((record) => {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const { documentUrl, verificationNote, verifiedBy, ...visible } = record as Record<string, unknown>;
         return visible as T;
-      }), viewer?.id);
+      });

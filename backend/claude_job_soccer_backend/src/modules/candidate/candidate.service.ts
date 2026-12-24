@@ -18,7 +18,7 @@ import { Follow } from "../follow/follow.model";
 import { AdminVerification } from "../adminVerification/adminVerification.model";
 import { CandidateResume } from "../candidateResume/candidateResume.model";
 import { personNameCondition, searchWords } from "../../shared/util/searchWords";
-import { hideFromGuest } from "../../shared/util/guestView";
+import { ProfileAccessService, Viewer } from "../profileAccess/profileAccess.service";
 
 const MAX_SEARCH_PAGE_SIZE = 50;
 
@@ -30,13 +30,14 @@ const MAX_SEARCH_PAGE_SIZE = 50;
  * 2. friendRequestStatus - Friend request status and type (sent/received) from user's perspective
  *
  * @param query - Query parameters for filtering
- * @param userId - Optional user ID for authenticated user context
+ * @param viewer - The signed-in user, if any. Decides who comes with the full or the mini profile
  */
 const searchCandidates = async (
   query: Record<string, unknown>,
-  userId?: string,
+  viewer?: Viewer,
   lang: Lang = "en"
 ) => {
+  const userId = viewer?.id;
   const { searchTerm, role, country, page = 1 } = query;
   // One call cannot list every candidate: the page size is capped.
   const limit = Math.min(Math.max(Number(query.limit) || 10, 1), MAX_SEARCH_PAGE_SIZE);
@@ -161,7 +162,7 @@ const searchCandidates = async (
   }
 
   return {
-    result: candidatesWithProfiles.map((candidate) => hideFromGuest(candidate, userId)),
+    result: await ProfileAccessService.viewCandidatesAs(viewer, candidatesWithProfiles),
     meta: {
       page: Number(page),
       limit: Number(limit),
@@ -188,7 +189,8 @@ const FEATURED_PER_CATEGORY = 3;
  * Returns max 3 candidates per category, pinned candidates first, then oldest first
  * When authenticated, includes relationship fields for each candidate
  */
-const getFeaturedCandidates = async (userId?: string, lang: Lang = "en") => {
+const getFeaturedCandidates = async (viewer?: Viewer, lang: Lang = "en") => {
+  const userId = viewer?.id;
   const categories = [
     CandidateRole.PROFESSIONAL_PLAYER,
     CandidateRole.SEMI_PROFESSIONAL_PLAYER,
@@ -312,7 +314,7 @@ const getFeaturedCandidates = async (userId?: string, lang: Lang = "en") => {
 
       // Use a more readable key name
       const categoryKey = category.replace(/\s+/g, "");
-      featuredCandidates[categoryKey] = candidatesWithProfiles.map((candidate) => hideFromGuest(candidate, userId));
+      featuredCandidates[categoryKey] = await ProfileAccessService.viewCandidatesAs(viewer, candidatesWithProfiles);
     })
   );
 
@@ -320,10 +322,11 @@ const getFeaturedCandidates = async (userId?: string, lang: Lang = "en") => {
 };
 
 /**
- * Get candidate by ID with full profile details
+ * Get candidate by ID: the full profile for viewers with access, the mini profile for everyone else
  * When authenticated, includes relationship fields
  */
-const getCandidateById = async (id: string, userId?: string, lang: Lang = "en") => {
+const getCandidateById = async (id: string, viewer?: Viewer, lang: Lang = "en") => {
+  const userId = viewer?.id;
   const user = await User.findById(id).lean();
 
   if (!user) {
@@ -400,7 +403,7 @@ const getCandidateById = async (id: string, userId?: string, lang: Lang = "en") 
     }
   }
 
-  return hideFromGuest({
+  const [seen] = await ProfileAccessService.viewCandidatesAs(viewer, [{
     _id: user._id,
     firstName: user.firstName,
     lastName: user.lastName,
@@ -421,7 +424,8 @@ const getCandidateById = async (id: string, userId?: string, lang: Lang = "en") 
     followerCount,
     isAdminVerified: adminVerification?.status === "approved",
     resume: resume ? { fileName: resume.resumeFileName, url: resume.resumeUrl } : null,
-  }, userId);
+  }]);
+  return seen;
 };
 
 export const CandidateServices = {

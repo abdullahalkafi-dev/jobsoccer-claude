@@ -64,10 +64,8 @@ const removeShortlistedCandidate = catchAsync(
 
 const getShortlistedCandidates = catchAsync(
   async (req: Request, res: Response) => {
-    const shortlistedById = req.user?.id;
-
     const result = await CandidateShortListService.getShortlistedCandidates(
-      shortlistedById!,
+      req.user,
       req.query,
       req.lang
     );

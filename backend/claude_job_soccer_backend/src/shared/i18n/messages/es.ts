@@ -503,6 +503,7 @@ export const es: Record<string, string> = {
   "Employment type must be FullTime or PartTime or Contract": "El tipo de empleo debe ser tiempo completo, tiempo parcial o contrato.",
   "Please use the Continue with LinkedIn button to sign in with LinkedIn": "Usa el botón Continuar con LinkedIn para iniciar sesión con LinkedIn.",
   "You are not allowed to see these resumes": "No tienes permiso para ver estos currículums.",
+  "You can see this after the candidate accepts your access request": "Podrás ver esto cuando el candidato acepte tu solicitud de acceso.",
   "You are not allowed to see this": "No tienes permiso para ver esto.",
   "You are not part of this chat": "No formas parte de este chat.",
   "This chat has no other person": "Este chat no tiene otra persona.",

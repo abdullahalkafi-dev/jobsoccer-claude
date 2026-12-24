@@ -49,7 +49,7 @@ const followEmployer = async (
   const populatedFollow = await Follow.findById(follow._id)
     .populate({
       path: "followingId",
-      select: "email role userType createdAt",
+      select: "firstName lastName role userType createdAt profileImage",
     })
     .lean();
 
@@ -112,7 +112,7 @@ const getFollowing = async (
   const data = await Follow.find(filter)
     .populate({
       path: "followingId",
-      select: "email role userType createdAt",
+      select: "firstName lastName role userType createdAt profileImage",
     })
     .sort({ createdAt: -1 })
     .skip(skip)
@@ -172,7 +172,7 @@ const getFollowers = async (
   const data = await Follow.find(filter)
     .populate({
       path: "followerId",
-      select: "email role userType createdAt",
+      select: "firstName lastName role userType createdAt profileImage",
     })
     .sort({ createdAt: -1 })
     .skip(skip)

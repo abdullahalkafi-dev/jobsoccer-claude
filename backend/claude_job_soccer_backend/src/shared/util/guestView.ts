@@ -1,18 +1,18 @@
 /**
- * What a visitor without an account may see of a candidate.
+ * What a viewer without access may see of a candidate.
  *
- * Client decision (2026-12-17 option B, confirmed 2026-12-20 question 7 option B): a visitor only sees
- * the mini profile: name, photo, position and country. Everything else (contact details, birth date,
- * CV, videos, experience, education, licences, other sports details) needs an account. Player cards also show
- * age, height and foot (client, 2026-12-23): the visitor gets the age in years, never the birth date. Signed-in viewers are not changed
- * here; the privacy modes (category 2) will refine what each signed-in viewer sees.
+ * Client decision (2026-12-17 option B, confirmed 2026-12-20 question 7 option B): without access a viewer
+ * only sees the mini profile: name, photo, position and country. Everything else (contact details, birth date,
+ * CV, videos, experience, education, licences, other sports details) needs the candidate's permission. Player
+ * cards also show age, height and foot (client, 2026-12-23): the age in years, never the birth date.
+ * Who has access is decided in modules/profileAccess; this file only says what is left without it.
  *
  * One rule for every door (search, featured list, candidate page, user page), so a field
  * cannot stay open in one place. The test next to this file checks every candidate model:
  * a new contact-like field fails the test until it is classified here.
  */
 
-/** Fields of the user record a visitor never gets. */
+/** Fields of the user record nobody gets without access. */
 export const GUEST_HIDDEN_USER_FIELDS = ["email"] as const;
 
 /** Fields of a candidate profile a visitor never gets. */
@@ -26,9 +26,6 @@ export const GUEST_VISIBLE_PROFILE_FIELDS = ["_id", "id", "userId", "createdAt",
 
 /** Contact-like profile fields that visitors may see on purpose (shown as a location on the cards). */
 export const GUEST_ALLOWED_PERSONAL_FIELDS = ["placeOfBirth"] as const;
-
-/** Credential fields (licence number and link) hidden from visitors. */
-export const GUEST_HIDDEN_CREDENTIAL_FIELDS = ["credentialId", "credentialUrl"] as const;
 
 type Loose = Record<string, any>;
 
@@ -48,9 +45,7 @@ export const ageInYears = (dateOfBirth: unknown, today: Date = new Date()): numb
 export const isGuest = (viewerId?: string): boolean => !viewerId;
 
 /** A candidate as returned by the candidate and user routes: user fields plus `profile`, `resume`. */
-export const hideFromGuest = <T extends object>(candidate: T, viewerId?: string): T => {
-  if (!isGuest(viewerId)) return candidate;
-
+export const toMiniProfile = <T extends object>(candidate: T): T => {
   const copy: Loose = { ...candidate };
   for (const field of GUEST_HIDDEN_USER_FIELDS) delete copy[field];
 
@@ -67,16 +62,6 @@ export const hideFromGuest = <T extends object>(candidate: T, viewerId?: string)
 
   if ("resume" in copy) copy.resume = null;
   return copy as T;
-};
-
-/** Licence and certificate records: a visitor does not get the licence number or its link. */
-export const hideCredentialNumbersFromGuest = <T extends object>(records: T[], viewerId?: string): T[] => {
-  if (!isGuest(viewerId)) return records;
-  return records.map((record) => {
-    const copy: Loose = { ...record };
-    for (const field of GUEST_HIDDEN_CREDENTIAL_FIELDS) delete copy[field];
-    return copy as T;
-  });
 };
 
 /**

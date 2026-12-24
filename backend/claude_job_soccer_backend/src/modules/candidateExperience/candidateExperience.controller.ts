@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { hideVerificationDetails } from "../credentialVerification/credentialVerification.fields";
+import { ProfileAccessService } from "../profileAccess/profileAccess.service";
 import { StatusCodes } from "http-status-codes";
 import { CandidateExperienceService } from "./candidateExperience.service";
 import catchAsync from "../../shared/util/catchAsync";
@@ -92,7 +93,8 @@ const getAllExperiencesByUser = catchAsync(
     const { userId } = req.params as any;
 
     const records = await CandidateExperienceService.getAllExperiencesByUser(userId);
-    const result = hideVerificationDetails(records as object[], userId, req.user);
+    const hasFullAccess = await ProfileAccessService.canSeeFullProfile(req.user, userId);
+    const result = hideVerificationDetails(records as object[], userId, req.user, hasFullAccess);
 
     sendResponse(res, {
       statusCode: StatusCodes.OK,
@@ -111,7 +113,10 @@ const getExperienceById = catchAsync(async (req: Request, res: Response) => {
   const { experienceId } = req.params as any;
 
   if (!req.user?.id) throw new AppError(StatusCodes.UNAUTHORIZED, "You are not authorized");
-  const result = await CandidateExperienceService.getExperienceById(experienceId);
+  const record = await CandidateExperienceService.getExperienceById(experienceId);
+  const ownerId = String(record.userId);
+  await ProfileAccessService.assertCanSeeFullProfile(req.user, ownerId);
+  const [result] = hideVerificationDetails([record as object], ownerId, req.user, true);
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -135,7 +140,12 @@ const getExperiencesByUsers = catchAsync(async (req: Request, res: Response) => 
     );
   }
 
-  const result = await CandidateExperienceService.getExperiencesByUsers(userIds);
+  // Only the candidates who gave this viewer access
+  const openIds = [...(await ProfileAccessService.candidatesOpenTo(req.user, userIds))];
+  const records = await CandidateExperienceService.getExperiencesByUsers(openIds);
+  const result = Object.fromEntries(
+    Object.entries(records).map(([ownerId, list]) => [ownerId, hideVerificationDetails(list as object[], ownerId, req.user, true)])
+  );
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -153,9 +163,11 @@ const getExperiencesByProfileId = catchAsync(
   async (req: Request, res: Response) => {
     const { profileId } = req.params as any;
 
-    const result = await CandidateExperienceService.getExperiencesByProfileId(
-      profileId
-    );
+    // A profile belongs to one candidate, so every record has the same owner
+    const records = await CandidateExperienceService.getExperiencesByProfileId(profileId);
+    const ownerId = String(records[0]?.userId ?? "");
+    const hasFullAccess = await ProfileAccessService.canSeeFullProfile(req.user, ownerId);
+    const result = hideVerificationDetails(records as object[], ownerId, req.user, hasFullAccess);
 
     sendResponse(res, {
       statusCode: StatusCodes.OK,

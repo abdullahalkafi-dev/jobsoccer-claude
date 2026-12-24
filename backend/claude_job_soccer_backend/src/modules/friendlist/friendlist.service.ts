@@ -20,6 +20,9 @@ import { CandidateShortList } from "../candidateShortList/candidateShortList.mod
 import { Follow } from "../follow/follow.model";
 import { Job } from "../job/job.model";
 import { getCandidateModel } from "../../shared/util/getCandidateModel";
+import { organisationsOf } from "../employer/organisationSearch";
+import { NotificationService } from "../notification/notification.service";
+import { logger } from "../../shared/logger/logger";
 
 /**
  * Get employer model based on role
@@ -42,6 +45,30 @@ const getEmployerModel = (role: EmployerRole): any => {
       return AgentEmployerProfile;
     default:
       throw new AppError(StatusCodes.BAD_REQUEST, "Invalid employer role");
+  }
+};
+
+/** "James Cole (Northside Academy)", or only the name when there is no organisation. */
+const describePerson = async (userId: unknown): Promise<string> => {
+  const [user, organisations] = await Promise.all([
+    User.findById(userId).select("firstName lastName").lean(),
+    organisationsOf([userId]),
+  ]);
+  const name = [user?.firstName, user?.lastName].filter(Boolean).join(" ");
+  const organisation = organisations.get(String(userId))?.name;
+  return organisation ? `${name} (${organisation})` : name;
+};
+
+/** Tells one side of an access request what the other did. A failed notification never stops the request. */
+const notifyAccess = async (
+  type: "access_request_received" | "access_request_accepted",
+  readerId: unknown,
+  personId: unknown
+): Promise<void> => {
+  try {
+    await NotificationService.sendNotificationToUser(String(readerId), "", "", type, { person: await describePerson(personId) });
+  } catch (error) {
+    logger.error(`Access request notification failed (${type})`, error);
   }
 };
 
@@ -111,11 +138,12 @@ const sendFriendRequest = async (
       existingRequest.receiverRole = receiver.role as any;
       existingRequest.status = "pending";
       await existingRequest.save();
+      await notifyAccess("access_request_received", receiverId, senderId);
 
       const populatedRequest = await FriendList.findById(existingRequest._id)
         .populate({
           path: "receiverId",
-          select: "email role userType createdAt",
+          select: "firstName lastName role userType createdAt profileImage",
         })
         .lean();
 
@@ -133,11 +161,13 @@ const sendFriendRequest = async (
     status: "pending",
   });
 
+  await notifyAccess("access_request_received", receiverId, senderId);
+
   // Populate receiver details before returning
   const populatedRequest = await FriendList.findById(friendRequest._id)
     .populate({
       path: "receiverId",
-      select: "email role userType createdAt",
+      select: "firstName lastName role userType createdAt profileImage",
     })
     .lean();
 
@@ -178,16 +208,18 @@ const respondToFriendRequest = async (
   // Update the status
   friendRequest.status = status;
   await friendRequest.save();
+  // Only good news is sent; a declined request is not announced
+  if (status === "accepted") await notifyAccess("access_request_accepted", friendRequest.senderId, friendRequest.receiverId);
 
   // Populate both sender and receiver details
   const populatedRequest = await FriendList.findById(friendRequest._id)
     .populate({
       path: "senderId",
-      select: "email role userType createdAt",
+      select: "firstName lastName role userType createdAt profileImage",
     })
     .populate({
       path: "receiverId",
-      select: "email role userType createdAt",
+      select: "firstName lastName role userType createdAt profileImage",
     })
     .lean();
 
@@ -226,12 +258,19 @@ const getReceivedFriendRequests = async (
   const data = await FriendList.find(filter)
     .populate({
       path: "senderId",
-      select: "email role userType createdAt firstName lastName profileImage",
+      select: "firstName lastName role userType createdAt profileImage",
     })
     .sort({ createdAt: -1 })
     .skip(skip)
     .limit(limit)
     .lean();
+
+  // The candidate decides on the sender's name and position (client, 2026-12-17), so show who is behind the account
+  const organisations = await organisationsOf(data.map((request: any) => request.senderId?._id).filter(Boolean));
+  for (const request of data as any[]) {
+    const organisation = organisations.get(String(request.senderId?._id));
+    if (organisation) request.senderId = { ...request.senderId, organisationName: organisation.name, contact: organisation.contact };
+  }
 
   const totalPages = Math.ceil(total / limit);
 
@@ -278,7 +317,7 @@ const getSentFriendRequests = async (
   const data = await FriendList.find(filter)
     .populate({
       path: "receiverId",
-      select: "email role userType createdAt",
+      select: "firstName lastName role userType createdAt profileImage",
     })
     .sort({ createdAt: -1 })
     .skip(skip)

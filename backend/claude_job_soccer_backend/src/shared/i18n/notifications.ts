@@ -11,7 +11,9 @@ export type TNotificationType =
   | "interview_no_speech"
   | "document_approved"
   | "document_rejected"
-  | "video_unlocked";
+  | "video_unlocked"
+  | "access_request_received"
+  | "access_request_accepted";
 
 type TText = { title: string; description: string };
 
@@ -49,6 +51,16 @@ export const NOTIFICATION_TEXTS: Record<TNotificationType, Record<Lang, TText>> 
     en: { title: "Video unlocked", description: "Your video has been unlocked by JOBSOCCER support. You can upload a new version now." },
     es: { title: "Vídeo desbloqueado", description: "El equipo de soporte de JOBSOCCER ha desbloqueado tu vídeo. Ya puedes subir una nueva versión." },
     fr: { title: "Vidéo déverrouillée", description: "Le support JOBSOCCER a déverrouillé votre vidéo. Vous pouvez maintenant téléverser une nouvelle version." },
+  },
+  access_request_received: {
+    en: { title: "New access request", description: "{person} asks to see your full profile. Accept or decline it in Access Request on your profile." },
+    es: { title: "Nueva solicitud de acceso", description: "{person} solicita ver tu perfil completo. Acéptala o recházala en Solicitudes de acceso, en tu perfil." },
+    fr: { title: "Nouvelle demande d'accès", description: "{person} demande à voir votre profil complet. Acceptez ou refusez dans Demandes d'accès, sur votre profil." },
+  },
+  access_request_accepted: {
+    en: { title: "Access request accepted", description: "{person} accepted your request. You can now see the full profile." },
+    es: { title: "Solicitud de acceso aceptada", description: "{person} ha aceptado tu solicitud. Ya puedes ver el perfil completo." },
+    fr: { title: "Demande d'accès acceptée", description: "{person} a accepté votre demande. Vous pouvez maintenant voir le profil complet." },
   },
 };
 

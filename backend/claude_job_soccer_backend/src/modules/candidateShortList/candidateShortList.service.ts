@@ -8,6 +8,7 @@ import { User } from "../user/user.model";
 import { CandidateRole, EmployerRole, UserType } from "../user/user.interface";
 import { getCandidateModel } from "../../shared/util/getCandidateModel";
 import { toPublicQuality } from "../profileQuality/profileQuality.view";
+import { ProfileAccessService, Viewer } from "../profileAccess/profileAccess.service";
 
 /**
  * Shortlist a candidate
@@ -69,7 +70,7 @@ const shortlistCandidate = async (
     .populate({
       path: "candidateId",
       select:
-        "firstName lastName email role userType createdAt profileImage profileId",
+        "firstName lastName role userType createdAt profileImage profileId",
     })
     .lean();
 
@@ -100,7 +101,7 @@ const removeShortlistedCandidate = async (
  * Get all candidates that a user has shortlisted with pagination
  */
 const getShortlistedCandidates = async (
-  shortlistedById: string,
+  viewer: Viewer & { id: string },
   query: Record<string, any>,
   lang: Lang = "en"
 ): Promise<{
@@ -117,7 +118,7 @@ const getShortlistedCandidates = async (
   const skip = (page - 1) * limit;
 
   const filter: Record<string, any> = {
-    shortlistedById: new Types.ObjectId(shortlistedById),
+    shortlistedById: new Types.ObjectId(viewer.id),
   };
 
   if (query.candidateRole) {
@@ -146,15 +147,16 @@ const getShortlistedCandidates = async (
         ? await getCandidateModel(user.role).findById(user.profileId).lean()
         : null;
       const { profileQuality, ...publicUser } = user;
-      return {
-        ...entry,
-        candidateId: {
+      // Shortlisting is not access: the card shows the mini profile until the candidate accepts
+      const [candidateId] = await ProfileAccessService.viewCandidatesAs(viewer, [
+        {
           ...publicUser,
           profile: profile || {},
           profileQuality: toPublicQuality(profileQuality, lang),
           isShortlisted: true,
         },
-      };
+      ]);
+      return { ...entry, candidateId };
     })
   );
 
@@ -236,7 +238,7 @@ const getCandidateShortlistedBy = async (
     .populate({
       path: "shortlistedById",
       select:
-        "firstName lastName email role userType createdAt profileImage profileId",
+        "firstName lastName role userType createdAt profileImage profileId",
     })
     .sort({ createdAt: -1 })
     .skip(skip)

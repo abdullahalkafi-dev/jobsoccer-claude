@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { hideVerificationDetails } from "../credentialVerification/credentialVerification.fields";
+import { ProfileAccessService } from "../profileAccess/profileAccess.service";
 import { StatusCodes } from "http-status-codes";
 import { CandidateEducationService } from "./candidateEducation.service";
 import catchAsync from "../../shared/util/catchAsync";
@@ -92,7 +93,8 @@ const getAllEducationsByUser = catchAsync(
     const { userId } = req.params as any;
 
     const records = await CandidateEducationService.getAllEducationsByUser(userId);
-    const result = hideVerificationDetails(records as object[], userId, req.user);
+    const hasFullAccess = await ProfileAccessService.canSeeFullProfile(req.user, userId);
+    const result = hideVerificationDetails(records as object[], userId, req.user, hasFullAccess);
 
     sendResponse(res, {
       statusCode: StatusCodes.OK,
@@ -111,7 +113,10 @@ const getEducationById = catchAsync(async (req: Request, res: Response) => {
   const { educationId } = req.params as any;
 
   if (!req.user?.id) throw new AppError(StatusCodes.UNAUTHORIZED, "You are not authorized");
-  const result = await CandidateEducationService.getEducationById(educationId);
+  const record = await CandidateEducationService.getEducationById(educationId);
+  const ownerId = String(record.userId);
+  await ProfileAccessService.assertCanSeeFullProfile(req.user, ownerId);
+  const [result] = hideVerificationDetails([record as object], ownerId, req.user, true);
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -135,7 +140,12 @@ const getEducationsByUsers = catchAsync(async (req: Request, res: Response) => {
     );
   }
 
-  const result = await CandidateEducationService.getEducationsByUsers(userIds);
+  // Only the candidates who gave this viewer access
+  const openIds = [...(await ProfileAccessService.candidatesOpenTo(req.user, userIds))];
+  const records = await CandidateEducationService.getEducationsByUsers(openIds);
+  const result = Object.fromEntries(
+    Object.entries(records).map(([ownerId, list]) => [ownerId, hideVerificationDetails(list as object[], ownerId, req.user, true)])
+  );
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,

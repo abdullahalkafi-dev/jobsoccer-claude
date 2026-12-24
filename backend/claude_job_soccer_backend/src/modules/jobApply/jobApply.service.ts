@@ -9,7 +9,7 @@ import { User } from "../user/user.model";
 import { CandidateEducationService } from "../candidateEducation/candidateEducation.service";
 import { CandidateLicensesAndCertificationService } from "../candidateLicensesAndCertification/candidateLicensesAndCertification.service";
 import { getCandidateModel } from "../../shared/util/getCandidateModel";
-import { FriendList } from "../friendlist/friendlist.model";
+import { ProfileAccessService } from "../profileAccess/profileAccess.service";
 import { CandidateRole, UserType } from "../user/user.interface";
 import { CandidateExperience } from "../candidateExperience/candidateExperience.model";
 import { PREMIUM_MIN_SCORE } from "../profileQuality/profileQuality.interface";
@@ -189,25 +189,6 @@ const getApplicationsByJob = async (
  * Get applicant profile details with necessary info
  * Returns full candidate profile based on their role
  */
-/**
- * Who may open an applicant's full profile: the candidate, an admin, an employer
- * the candidate applied to, or a connection the candidate accepted.
- */
-const canViewApplicant = async (viewer: { id: string; userType: string }, candidateId: string): Promise<boolean> => {
-  if (viewer.userType === UserType.ADMIN || viewer.id === candidateId) return true;
-  const ownJobIds = await Job.find({ "creator.creatorId": viewer.id }).distinct("_id");
-  if (ownJobIds.length && (await JobApply.exists({ candidateId, jobId: { $in: ownJobIds }, isDeleted: false }))) {
-    return true;
-  }
-  return !!(await FriendList.exists({
-    status: "accepted",
-    $or: [
-      { senderId: viewer.id, receiverId: candidateId },
-      { senderId: candidateId, receiverId: viewer.id },
-    ],
-  }));
-};
-
 const getApplicantProfile = async (
   candidateId: string,
   viewer?: { id: string; userType: string }
@@ -216,7 +197,7 @@ const getApplicantProfile = async (
   if (!Types.ObjectId.isValid(candidateId)) {
     throw new AppError(StatusCodes.BAD_REQUEST, "Invalid candidate ID");
   }
-  if (viewer && !(await canViewApplicant(viewer, candidateId))) {
+  if (viewer && !(await ProfileAccessService.canSeeFullProfile(viewer, candidateId))) {
     throw new AppError(StatusCodes.FORBIDDEN, "This candidate has not applied to your jobs or shared their profile with you");
   }
 

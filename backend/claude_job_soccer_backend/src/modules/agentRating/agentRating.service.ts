@@ -99,7 +99,7 @@ const createAgentRating = async (
   const populatedRating = await AgentRating.findById(agentRating._id)
     .populate({
       path: "ratedByUserId",
-      select: "firstName lastName email profileImage role userType",
+      select: "firstName lastName profileImage role userType",
     })
     .lean();
 
@@ -144,7 +144,7 @@ const getAgentRatings = async (
   const ratings = await AgentRating.find({ agentUserId: agentObjectId })
     .populate({
       path: "ratedByUserId",
-      select: "firstName lastName email profileImage role userType",
+      select: "firstName lastName profileImage role userType",
     })
     .sort({ createdAt: -1 })
     .skip(skip)
@@ -217,7 +217,7 @@ const getAgentRatingById = async (ratingId: string): Promise<IAgentRating> => {
     })
     .populate({
       path: "ratedByUserId",
-      select: "firstName lastName email profileImage role userType",
+      select: "firstName lastName profileImage role userType",
     })
     .lean();
 

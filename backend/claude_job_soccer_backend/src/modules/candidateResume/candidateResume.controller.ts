@@ -6,16 +6,11 @@ import sendResponse from "../../shared/util/sendResponse";
 import AppError from "../../errors/AppError";
 import unlinkFile from "../../shared/util/unlinkFile";
 import path from "path";
-import { UserType } from "../user/user.interface";
+import { ProfileAccessService } from "../profileAccess/profileAccess.service";
 
-/** A candidate's CVs may be read by that candidate, by employers and by admins. Nobody else. */
-const assertCanReadResumes = (req: Request, ownerId: string) => {
-  const viewer = req.user;
-  const allowed =
-    String(viewer?.id) === String(ownerId) ||
-    viewer?.userType === UserType.EMPLOYER ||
-    viewer?.userType === UserType.ADMIN;
-  if (!allowed) {
+/** A candidate's CVs are part of the full profile: only people with access may read them. */
+const assertCanReadResumes = async (req: Request, ownerId: string) => {
+  if (!(await ProfileAccessService.canSeeFullProfile(req.user, ownerId))) {
     throw new AppError(StatusCodes.FORBIDDEN, "You are not allowed to see these resumes");
   }
 };
@@ -80,7 +75,7 @@ const addResume = catchAsync(async (req: Request, res: Response) => {
  */
 const getAllResumes = catchAsync(async (req: Request, res: Response) => {
   const { userId } = req.params as any;
-  assertCanReadResumes(req, userId);
+  await assertCanReadResumes(req, userId);
 
   const result = await CandidateResumeService.getAllResumes(userId);
 
@@ -100,7 +95,7 @@ const getResumeById = catchAsync(async (req: Request, res: Response) => {
   const { resumeId } = req.params as any;
 
   const result = await CandidateResumeService.getResumeById(resumeId);
-  assertCanReadResumes(req, String(result.userId));
+  await assertCanReadResumes(req, String(result.userId));
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -116,7 +111,7 @@ const getResumeById = catchAsync(async (req: Request, res: Response) => {
  */
 const getActiveResume = catchAsync(async (req: Request, res: Response) => {
   const { userId } = req.params as any;
-  assertCanReadResumes(req, userId);
+  await assertCanReadResumes(req, userId);
 
   const result = await CandidateResumeService.getActiveResume(userId);
 
@@ -184,9 +179,8 @@ const getActiveResumesByUsers = catchAsync(
       );
     }
 
-    const result = await CandidateResumeService.getActiveResumesByUsers(
-      userIds
-    );
+    const openIds = await ProfileAccessService.candidatesOpenTo(req.user, userIds);
+    const result = await CandidateResumeService.getActiveResumesByUsers([...openIds]);
 
     sendResponse(res, {
       statusCode: StatusCodes.OK,
@@ -211,7 +205,8 @@ const getResumesByUsers = catchAsync(async (req: Request, res: Response) => {
     );
   }
 
-  const result = await CandidateResumeService.getResumesByUsers(userIds);
+  const openIds = await ProfileAccessService.candidatesOpenTo(req.user, userIds);
+  const result = await CandidateResumeService.getResumesByUsers([...openIds]);
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -227,7 +222,7 @@ const getResumesByUsers = catchAsync(async (req: Request, res: Response) => {
  */
 const checkHasResume = catchAsync(async (req: Request, res: Response) => {
   const { userId } = req.params as any;
-  assertCanReadResumes(req, userId);
+  await assertCanReadResumes(req, userId);
 
   const hasResume = await CandidateResumeService.hasResume(userId);
   const count = await CandidateResumeService.getResumeCount(userId);

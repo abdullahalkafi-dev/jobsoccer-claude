@@ -10,8 +10,7 @@ import sendResponse from "../../shared/util/sendResponse";
  * Query params: searchTerm, role, country, page, limit, sortBy
  */
 const searchCandidates = catchAsync(async (req: Request, res: Response) => {
-  const userId = req.user?.id; // Optional - may be undefined for unauthenticated users
-  const result = await CandidateServices.searchCandidates(req.query, userId, req.lang);
+  const result = await CandidateServices.searchCandidates(req.query, req.user, req.lang);
      
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -27,8 +26,7 @@ const searchCandidates = catchAsync(async (req: Request, res: Response) => {
  * Returns max 3 candidates per category
  */
 const getFeaturedCandidates = catchAsync(async (req: Request, res: Response) => {
-    const userId = req.user?.id; // Optional - may be undefined for unauthenticated users
-  const result = await CandidateServices.getFeaturedCandidates(userId, req.lang);
+    const result = await CandidateServices.getFeaturedCandidates(req.user, req.lang);
   
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -42,8 +40,7 @@ const getFeaturedCandidates = catchAsync(async (req: Request, res: Response) => 
  * Get candidate by ID with full profile details
  */
 const getCandidateById = catchAsync(async (req: Request, res: Response) => {
-  const userId = req.user?.id; // Optional - may be undefined for unauthenticated users
-  const result = await CandidateServices.getCandidateById(req.params.id as string, userId, req.lang);
+  const result = await CandidateServices.getCandidateById(req.params.id as string, req.user, req.lang);
   
   sendResponse(res, {
     statusCode: StatusCodes.OK,

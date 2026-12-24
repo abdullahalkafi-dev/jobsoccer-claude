@@ -9,7 +9,9 @@ import redisOperations from "../../shared/redis/redisClient";
 import { ProfileService } from "../profile/profile.service";
 import { qualityFor } from "../profileQuality/profileQuality.view";
 import { hideVerificationDetails } from "../credentialVerification/credentialVerification.fields";
-import { hideEmployerContactFromGuest, hideFromGuest } from "../../shared/util/guestView";
+import { hideEmployerContactFromGuest, toMiniProfile } from "../../shared/util/guestView";
+import { ProfileAccessService, Viewer } from "../profileAccess/profileAccess.service";
+import { UserType } from "./user.interface";
 import { Subscription } from "../subscription/subscription.model";
 import { CandidateEducationService } from "../candidateEducation/candidateEducation.service";
 import { CandidateExperienceService } from "../candidateExperience/candidateExperience.service";
@@ -29,7 +31,8 @@ const getAllUsers = async (query: Record<string, unknown>) => {
 
   return { result, meta };
 };
-const getUserById = async (userId: string, viewerId?: string, lang: Lang = "en") => {
+const getUserById = async (userId: string, viewer?: Viewer, lang: Lang = "en") => {
+  const viewerId = viewer?.id;
   const user = await User.findById(userId).lean();
   if (!user) {
     throw new AppError(StatusCodes.NOT_FOUND, "User not found");
@@ -48,20 +51,23 @@ const getUserById = async (userId: string, viewerId?: string, lang: Lang = "en")
       userId
     );
   // Only the owner sees the score breakdown, tips and consent record; everyone else gets stars and level.
-  const { profileQuality, videoConsent, ...publicUser } = user;
+  // Account data (payment and sign-in references) is for the owner and admins.
+  const { profileQuality, videoConsent, stripeCustomerId, activeSubscriptionId, authId, tokensValidAfter, ...publicUser } = user;
   const isOwner = viewerId === String(user._id);
-  const viewer = { id: viewerId };
+  const seesAccount = isOwner || viewer?.userType === UserType.ADMIN;
+  const hasFullAccess = user.userType !== "candidate" || (await ProfileAccessService.canSeeFullProfile(viewer, user._id));
   const result = {
     ...publicUser,
     profileQuality: qualityFor(profileQuality as any, user._id, viewerId, lang),
     ...(isOwner ? { videoConsent } : {}),
+    ...(seesAccount ? { stripeCustomerId, activeSubscriptionId, authId, tokensValidAfter } : {}),
     profile,
-    educations: hideVerificationDetails(educations as object[], userId, viewer),
-    experiences: hideVerificationDetails(experiences as object[], userId, viewer),
-    certifications: hideVerificationDetails(certifications as object[], userId, viewer),
+    educations: hideVerificationDetails(educations as object[], userId, viewer, hasFullAccess),
+    experiences: hideVerificationDetails(experiences as object[], userId, viewer, hasFullAccess),
+    certifications: hideVerificationDetails(certifications as object[], userId, viewer, hasFullAccess),
   };
-  // Visitors get the card details, not contact details (candidates: also birth date, CV, videos).
-  if (user.userType === "candidate") return hideFromGuest(result, viewerId);
+  // Without access: the mini profile of a candidate, an employer without contact details.
+  if (!hasFullAccess) return toMiniProfile(result);
   if (user.userType === "employer") return hideEmployerContactFromGuest(result, viewerId);
   return result;
 };

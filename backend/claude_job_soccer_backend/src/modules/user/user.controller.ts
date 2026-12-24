@@ -21,7 +21,7 @@ const getAllUsers = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getUserById = catchAsync(async (req: Request, res: Response) => {
-  const user = await UserServices.getUserById(req.params.id as string, req.user?.id, req.lang);
+  const user = await UserServices.getUserById(req.params.id as string, req.user, req.lang);
   sendResponse(res, {
     statusCode: StatusCodes.OK,
     success: true,
