@@ -159,7 +159,7 @@ export function CollegeOrUniversityEmployerProfileForm({
               <FormField label={t("label.location")} error={errors.location?.message}>
                 <Input
                   {...register("location")}
-                  placeholder={t("placeholder.writeYourLocation")}
+                  placeholder={t("placeholder.exLondon")}
                   className="bg-gray-50 border-0"
                 />
               </FormField>
@@ -237,7 +237,7 @@ export function CollegeOrUniversityEmployerProfileForm({
               >
                 <Input
                   {...register("clubContact")}
-                  placeholder={t("placeholder.exJohnDoeDirectorOfAthletics")}
+                  placeholder={t("placeholder.exNamePosition")}
                   className="bg-gray-50 border-0 w-full"
                 />
               </FormField>

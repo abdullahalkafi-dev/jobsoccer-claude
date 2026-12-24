@@ -155,7 +155,7 @@ export function ConsultingCompanyEmployerProfileForm({
               <FormField label={t("label.location")} error={errors.location?.message}>
                 <Input
                   {...register("location")}
-                  placeholder={t("placeholder.writeYourLocation")}
+                  placeholder={t("placeholder.exLondon")}
                   className="bg-gray-50 border-0"
                 />
               </FormField>
@@ -218,7 +218,7 @@ export function ConsultingCompanyEmployerProfileForm({
               >
                 <Input
                   {...register("clubContact")}
-                  placeholder={t("placeholder.exJohnDoeManagingDirector")}
+                  placeholder={t("placeholder.exNamePosition")}
                   className="bg-gray-50 border-0"
                 />
               </FormField>

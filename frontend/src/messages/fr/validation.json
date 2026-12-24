@@ -21,6 +21,7 @@
   "selectRole": "Veuillez sélectionner un rôle",
   "jobTitle": "Le titre du poste est obligatoire",
   "location": "La localisation est obligatoire",
+  "level": "Le niveau est obligatoire",
   "country": "Le pays est obligatoire",
   "deadline": "La date limite est obligatoire",
   "jobOverviewMin": "La présentation du poste doit contenir au moins {min} caractères",

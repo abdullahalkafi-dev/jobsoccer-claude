@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { academyLevelOptions, clubLevelOptions, collegeLevelOptions, countryList, highSchoolLevelOptions, staffLevelOptions } from "@/constants/selectOptions";
+import { clubLevelOptions, collegeLevelOptions, countryList, highSchoolLevelOptions, staffLevelOptions } from "@/constants/selectOptions";
 import { englishValidation, type Translator } from "./translator";
 
 // ---------------------Shared building blocks---------------------
@@ -206,7 +206,7 @@ export const getAcademyEmployerProfileSchema = (t: Translator) =>
     address: req(t, "address"),
     founded: pastDateRule(t, "foundedPast"),
     location: req(t, "location"),
-    level: levelRule(t, academyLevelOptions),
+    level: req(t, "level"),
     website: websiteRule(t),
     socialMedia: optional(),
     phoneNumber: phoneRule(t),
@@ -236,7 +236,7 @@ export const getAmateurClubEmployerProfileSchema = (t: Translator) =>
     address: req(t, "address"),
     founded: pastDateRule(t, "foundedPast"),
     location: req(t, "location"),
-    level: levelRule(t),
+    level: req(t, "level"),
     website: websiteRule(t),
     socialMedia: optional(),
     phoneNumber: phoneRule(t),

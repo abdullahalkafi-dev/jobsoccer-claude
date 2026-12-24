@@ -37,7 +37,7 @@ import {
   getExperienceFormSchema,
   ExperienceFormData,
 } from "@/schemas/experienceValidation";
-import { employmentTypesFor } from "@/utils/playerRole";
+import { employmentTypesFor, isPlayerRole } from "@/utils/playerRole";
 import { EMPLOYMENT_TYPE_LABELS } from "@/constants/employmentTypes";
 import { ExperienceData } from "@/types/experience";
 
@@ -257,7 +257,7 @@ export default function EditExperienceModal({
                   </FormControl>
                   <div className="space-y-1 leading-none">
                     <FormLabel className="text-sm font-normal text-gray-700">
-                      {t("experience.currentlyWorking")}
+                      {t(isPlayerRole(candidateRole) ? "experience.currentlyPlaying" : "experience.currentlyWorking")}
                     </FormLabel>
                   </div>
                 </FormItem>

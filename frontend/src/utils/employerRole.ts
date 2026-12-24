@@ -1,4 +1,4 @@
-import { academyLevelOptions, clubLevelOptions, collegeLevelOptions, highSchoolLevelOptions } from "@/constants/selectOptions";
+import { clubLevelOptions, collegeLevelOptions, highSchoolLevelOptions } from "@/constants/selectOptions";
 
 /**
  * The profile fields each employer role has. Sign-up, the Edit window, the cards and the profile pages
@@ -55,11 +55,13 @@ export const employerNameLabel = (role?: string | null) => (usesCompanyWording(r
 export const employerName = (role: string | null | undefined, profile: object | null | undefined): string =>
   ((profile as Record<string, unknown> | null | undefined)?.[employerNameField(role)] as string) || "";
 
+/** Amateur clubs and academies write their level (for example their league); the other roles choose from a list. */
+export const employerLevelIsText = (role?: string | null): boolean => role === "Amateur Club" || role === "Academy";
+
 export const employerLevelOptions = (role?: string | null): readonly string[] => {
-  if (!employerHasField(role, "level")) return [];
+  if (!employerHasField(role, "level") || employerLevelIsText(role)) return [];
   if (role === "High School") return highSchoolLevelOptions;
   if (role === "College/University") return collegeLevelOptions;
-  if (role === "Academy") return academyLevelOptions;
   return clubLevelOptions;
 };
 

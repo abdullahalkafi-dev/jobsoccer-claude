@@ -21,6 +21,7 @@
   "selectRole": "Selecciona un rol",
   "jobTitle": "El título del empleo es obligatorio",
   "location": "La ubicación es obligatoria",
+  "level": "El nivel es obligatorio",
   "country": "El país es obligatorio",
   "deadline": "La fecha límite es obligatoria",
   "jobOverviewMin": "La descripción general del empleo debe tener al menos {min} caracteres",

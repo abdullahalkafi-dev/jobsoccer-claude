@@ -26,7 +26,6 @@ import {
 import { getAmateurClubEmployerProfileSchema } from "@/schemas/profileValidation";
 import { TAmateurClubEmployerProfile } from "@/types/profile";
 import { countryList } from "@/constants/selectOptions";
-import { employerLevelOptions } from "@/utils/employerRole";
 import { z } from "zod";
 
 type AmateurClubEmployerProfileFormData = z.input<
@@ -162,31 +161,17 @@ export function AmateurClubEmployerProfileForm({
               </FormField>
 
               <FormField label={t("label.level")} error={errors.level?.message}>
-                <Select
-                  onValueChange={(value) =>
-                    setValue("level", value as AmateurClubEmployerProfileFormData["level"], {
-                      shouldValidate: true,
-                    })
-                  }
-                  defaultValue={initialData?.level}
-                >
-                  <SelectTrigger className="bg-gray-50 border-0 w-full">
-                    <SelectValue placeholder={t("placeholder.selectDivision")} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {employerLevelOptions("Amateur Club").map((level) => (
-                      <SelectItem key={level} value={level}>
-                        {label("division", level)}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <Input
+                  {...register("level")}
+                  placeholder={t("placeholder.exPremierLeague")}
+                  className="bg-gray-50 border-0"
+                />
               </FormField>
 
-              <FormField label={t("label.locationTown")} error={errors.location?.message}>
+              <FormField label={t("label.location")} error={errors.location?.message}>
                 <Input
                   {...register("location")}
-                  placeholder={t("placeholder.writeYourLocation")}
+                  placeholder={t("placeholder.exLondon")}
                   className="bg-gray-50 border-0"
                 />
               </FormField>
@@ -234,7 +219,7 @@ export function AmateurClubEmployerProfileForm({
               >
                 <Input
                   {...register("clubContact")}
-                  placeholder={t("placeholder.exJohnDoeDirectorOfSoccer")}
+                  placeholder={t("placeholder.exNamePosition")}
                   className="bg-gray-50 border-0"
                 />
               </FormField>

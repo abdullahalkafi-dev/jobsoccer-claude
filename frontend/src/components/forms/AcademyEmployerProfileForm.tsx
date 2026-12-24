@@ -26,7 +26,6 @@ import {
 import { getAcademyEmployerProfileSchema } from "@/schemas/profileValidation";
 import { TAcademyEmployerProfile } from "@/types/profile";
 import { countryList } from "@/constants/selectOptions";
-import { employerLevelOptions } from "@/utils/employerRole";
 import { z } from "zod";
 
 type AcademyEmployerProfileFormData = z.input<
@@ -136,7 +135,7 @@ export function AcademyEmployerProfileForm({
               <FormField label={t("label.location")} error={errors.location?.message}>
                 <Input
                   {...register("location")}
-                  placeholder={t("placeholder.writeYourLocation")}
+                  placeholder={t("placeholder.exLondon")}
                   className="bg-gray-50 border-0"
                 />
               </FormField>
@@ -176,25 +175,11 @@ export function AcademyEmployerProfileForm({
             {/* Level and Founded */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField label={t("label.level")} error={errors.level?.message}>
-                <Select
-                  onValueChange={(value) =>
-                    setValue("level", value as AcademyEmployerProfileFormData["level"], {
-                      shouldValidate: true,
-                    })
-                  }
-                  defaultValue={initialData?.level}
-                >
-                  <SelectTrigger className="bg-gray-50 border-0 w-full">
-                    <SelectValue placeholder={t("placeholder.selectDivision")} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {employerLevelOptions("Academy").map((level) => (
-                      <SelectItem key={level} value={level}>
-                        {label("division", level)}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <Input
+                  {...register("level")}
+                  placeholder={t("placeholder.exPremierLeague")}
+                  className="bg-gray-50 border-0"
+                />
               </FormField>
 
               <FormField label={t("label.founded")} error={errors.founded?.message}>

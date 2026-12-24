@@ -21,6 +21,7 @@
   "selectRole": "Please select a role",
   "jobTitle": "Job title is required",
   "location": "Location is required",
+  "level": "Level is required",
   "country": "Country is required",
   "deadline": "Deadline is required",
   "jobOverviewMin": "Job overview must be at least {min} characters long",

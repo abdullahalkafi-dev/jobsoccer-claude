@@ -237,7 +237,7 @@ export function ProfessionalClubEmployerProfileForm({
               >
                 <Input
                   {...register("clubContact")}
-                  placeholder={t("placeholder.exJohnDoeManager")}
+                  placeholder={t("placeholder.exNamePosition")}
                   className="bg-gray-50 border-0"
                 />
               </FormField>

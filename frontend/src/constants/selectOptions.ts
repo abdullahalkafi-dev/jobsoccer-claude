@@ -297,7 +297,6 @@ export type TStaffCategory = (typeof staffCategoryOptions)[number];
 
 // Level lists (clubs, schools and school players; client, rounds 5 and 6)
 export const clubLevelOptions = ["Division 1", "Division 2", "Division 3", "Division 4"] as const;
-export const academyLevelOptions = [...clubLevelOptions, "Amateur"] as const;
 export const highSchoolLevelOptions = ["Varsity", "Junior Varsity"] as const;
 export const collegeLevelOptions = ["NCAA D1", "NCAA D2", "NCAA D3", "NAIA", "Junior College"] as const;
 

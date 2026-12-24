@@ -30,7 +30,7 @@ import { FormField } from "@/components/form/fields/FormField";
 import { countryList } from "@/constants/selectOptions";
 import { SocialMediaInput } from "@/components/shared/SocialMediaInput";
 import { PhoneInput } from "@/components/ui/phone-input";
-import { employerHasField, employerLevelOptions, employerNameField, usesCompanyWording, type TEmployerField } from "@/utils/employerRole";
+import { employerHasField, employerLevelIsText, employerLevelOptions, employerNameField, usesCompanyWording, type TEmployerField } from "@/utils/employerRole";
 
 const formSchema = z.object({
   clubName: z.string().optional(),
@@ -66,7 +66,7 @@ const toFormValues = (data: Partial<EmployerProfileFormData> | undefined, role?:
     (Object.keys(formSchema.shape) as TEmployerField[]).map((key) => [key, (employerHasField(role, key) && data?.[key]) || ""]),
   ) as EmployerProfileFormData;
   if (values.founded) values.founded = new Date(values.founded).toISOString().split("T")[0];
-  if (values.level && !employerLevelOptions(role).includes(values.level)) values.level = "";
+  if (values.level && !employerLevelIsText(role) && !employerLevelOptions(role).includes(values.level)) values.level = "";
   return values;
 };
 
@@ -88,8 +88,6 @@ export default function EditEmployerPersonalInformationModal({
   const nameField = employerNameField(role);
   const isCompany = usesCompanyWording(role);
   const nameLabels = NAME_LABELS[isCompany ? "companyName" : nameField];
-  const isAcademy = role === "Academy";
-  const isAmateurClub = role === "Amateur Club";
   const t = useTranslations("modals");
   const label = useOptionLabel();
   const [updateProfile, { isLoading }] = useUpdateProfileMutation();
@@ -211,7 +209,7 @@ export default function EditEmployerPersonalInformationModal({
                 </FormField>}
 
                 {/* Location */}
-                {has("location") && <FormField label={isAmateurClub ? t("employer.locationTown") : t("employer.location")} error={errors.location?.message}>
+                {has("location") && <FormField label={t("employer.location")} error={errors.location?.message}>
                   <Input
                     {...register("location")}
                     placeholder={t("employer.locationPh")}
@@ -231,7 +229,11 @@ export default function EditEmployerPersonalInformationModal({
 
                 {/* Level */}
                 {has("level") && <FormField label={t("employer.level")} error={errors.level?.message}>
-                  <Select
+                  {employerLevelIsText(role) ? <Input
+                    {...register("level")}
+                    placeholder={t("employer.levelPh")}
+                    className="bg-gray-50 border-0"
+                  /> : <Select
                     value={watch("level")}
                     onValueChange={(value) =>
                       setValue("level", value, { shouldValidate: true })
@@ -247,7 +249,7 @@ export default function EditEmployerPersonalInformationModal({
                         </SelectItem>
                       ))}
                     </SelectContent>
-                  </Select>
+                  </Select>}
                 </FormField>}
 
                 {/* Social media */}
@@ -290,7 +292,7 @@ export default function EditEmployerPersonalInformationModal({
                 >
                   <Input
                     {...register("clubContact")}
-                    placeholder={t(isCompany ? "employer.companyContactPh" : isAcademy ? "employer.clubContactPhNamePosition" : "employer.clubContactPh")}
+                    placeholder={t("employer.clubContactPh")}
                     className="bg-gray-50 border-0"
                   />
                 </FormField>}
