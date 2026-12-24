@@ -65,7 +65,7 @@
   },
   "guestLock": {
     "title": "Inicia sesión para ver más",
-    "candidate": "El perfil completo lo ven los miembros con sesión iniciada. Inicia sesión o crea una cuenta gratuita para verlo.",
+    "candidate": "Inicia sesión o crea una cuenta gratuita y pide acceso al candidato. El perfil completo se abre cuando acepte.",
     "employer": "Los datos de contacto son visibles para los miembros con sesión iniciada. Inicia sesión o crea una cuenta gratis para verlos."
   },
   "share": {

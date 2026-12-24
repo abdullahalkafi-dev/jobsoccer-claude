@@ -65,7 +65,7 @@
   },
   "guestLock": {
     "title": "Sign in to see more",
-    "candidate": "The full profile is visible to signed-in members. Sign in, or create a free account, to see it.",
+    "candidate": "Sign in, or create a free account, and ask the candidate for access. The full profile opens when they accept.",
     "employer": "Contact details are visible to signed-in members. Sign in, or create a free account, to see them."
   },
   "share": {

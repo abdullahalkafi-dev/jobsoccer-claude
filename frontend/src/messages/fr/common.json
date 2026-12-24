@@ -65,7 +65,7 @@
   },
   "guestLock": {
     "title": "Connectez-vous pour en voir plus",
-    "candidate": "Le profil complet est visible par les membres connectés. Connectez-vous ou créez un compte gratuit pour le voir.",
+    "candidate": "Connectez-vous ou créez un compte gratuit, puis demandez l'accès au candidat. Le profil complet s'ouvre dès l'acceptation.",
     "employer": "Les coordonnées sont visibles par les membres connectés. Connectez-vous ou créez un compte gratuit pour les voir."
   },
   "share": {
