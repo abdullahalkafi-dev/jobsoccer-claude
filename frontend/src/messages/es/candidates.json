@@ -62,14 +62,8 @@
     "profileQuality": "Puntuación de calidad del perfil",
     "followers": "Seguidores",
     "level": "Nivel",
-    "category": "Categoría"
-  },
-  "accessModal": {
-    "title": "Solicitud de acceso",
-    "description": "Para ver más detalles del usuario, primero debes conectar con él",
-    "cancel": "Cancelar",
-    "sending": "Enviando...",
-    "requestAccess": "Solicitar acceso"
+    "category": "Categoría",
+    "age": "Edad"
   },
   "videoModal": {
     "candidate": "Candidato",
@@ -146,5 +140,14 @@
       "point4Title": "Destaca ante los clubes adecuados",
       "point4Text": "Ofrece a clubes y academias una visión clara de tus métodos y tu estilo."
     }
+  },
+  "accessLocked": {
+    "title": "Perfil completo con permiso",
+    "text": "Ves el perfil breve. Pide acceso a {name}: el perfil completo se abre cuando acepte.",
+    "sent": "Tu solicitud se ha enviado. El perfil completo se abrirá aquí cuando {name} la acepte.",
+    "received": "{name} también ha solicitado ver tu perfil. Si aceptas, ambos podréis ver el perfil completo del otro.",
+    "openRequests": "Abrir mis solicitudes",
+    "requestAccess": "Solicitar acceso",
+    "sending": "Enviando..."
   }
 }

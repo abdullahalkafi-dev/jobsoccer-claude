@@ -20,7 +20,7 @@ export interface Weight {
 export interface Profile {
   _id: string;
   dateOfBirth: string;
-  /** Players only: sent to visitors instead of the birth date. */
+  /** Players only: sent instead of the birth date to viewers without access. */
   age?: number;
   placeOfBirth: string;
   nationality: string;
@@ -57,6 +57,8 @@ export interface ICandidate {
   profileImage: string | null;
   userType: string;
   profile: Profile;
+  /** False: the server sent only the mini profile (the candidate has not accepted an access request). */
+  hasFullAccess?: boolean;
   /** Stars + level only; the number stays private to the candidate. */
   profileQuality?: TPublicQuality | null;
   interviewScore?: number | null;

@@ -6,11 +6,13 @@ interface FriendRequestSender {
   _id: string;
   firstName: string;
   lastName: string;
-  email: string;
   profileImage: string | null;
   role: string;
   userType: string;
   createdAt: string;
+  /** Employers only: the club, school or company, and its contact ("name - position"). */
+  organisationName?: string;
+  contact?: string;
 }
 
 export interface FriendRequest {
@@ -111,7 +113,16 @@ export const friendListApi = baseApi.injectEndpoints({
         method: "PATCH",
         body,
       }),
-      invalidatesTags: ["FriendList"],
+      invalidatesTags: ["FriendList", "Friend"],
+    }),
+
+    // Take back an access that was accepted earlier
+    removeAccess: builder.mutation<UpdateFriendRequestResponse, string>({
+      query: (personId) => ({
+        url: `/friendlist/friends/${personId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["FriendList", "Friend"],
     }),
   }),
 });
@@ -120,4 +131,5 @@ export const {
   useGetReceivedFriendRequestsQuery,
   useGetFriendsListQuery,
   useUpdateFriendRequestMutation,
+  useRemoveAccessMutation,
 } = friendListApi;

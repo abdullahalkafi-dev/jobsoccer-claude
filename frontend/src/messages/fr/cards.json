@@ -3,7 +3,7 @@
     "requestAccess": "Demander l'accès",
     "requestSent": "Demande envoyée",
     "acceptRequest": "Accepter la demande",
-    "friends": "Contacts",
+    "friends": "Accès accordé",
     "requestAgain": "Redemander",
     "friendRequestSent": "Demande envoyée avec succès",
     "friendRequestFailed": "Échec de l'envoi de la demande",
@@ -57,7 +57,14 @@
     "user": "Utilisateur",
     "viewProfile": "Voir le profil",
     "decline": "Refuser",
-    "accept": "Accepter"
+    "accept": "Accepter",
+    "contact": "Contact :",
+    "removeAccess": "Retirer l'accès",
+    "keepAccess": "Garder l'accès",
+    "removeTitle": "Retirer l'accès ?",
+    "removeText": "{name} ne verra plus votre profil complet. Ce qui a déjà été vu ou téléchargé ne peut pas être récupéré.",
+    "accessRemoved": "Accès retiré",
+    "removeFailed": "L'accès n'a pas pu être retiré"
   },
   "employer": {
     "unfollowed": "Vous ne suivez plus cet employeur",

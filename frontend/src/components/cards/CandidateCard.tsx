@@ -10,6 +10,7 @@ import { LoginRequiredModal } from "../modals/LoginRequiredModal";
 import { Avatar, AvatarFallback } from "../ui/avatar";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   useShortlistCandidateMutation,
   useRemoveFromShortlistMutation,
@@ -39,7 +40,7 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
   // Players only (client): "Age: 21 | Height: 6'0 | Foot: Right". Missing values are left out.
   const playerFacts: { key: string; label: string; value: string }[] = [];
   if (isPlayerRole(candidate.role)) {
-    // visitors get the age itself, never the birth date
+    // without access the server sends the age itself, never the birth date
     const age = candidate.profile?.age ?? ageFrom(candidate.profile?.dateOfBirth);
     const height = formatHeight(candidate.profile?.height, (unit) => label("unit", unit));
     const foot = candidate.profile?.foot;
@@ -49,6 +50,7 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
   }
 
   const dispatch = useAppDispatch();
+  const router = useRouter();
   const shortlistedIds = useAppSelector(
     (state) => state.candidateShortlist.shortlistedIds,
   );
@@ -120,18 +122,17 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
 
   const handleRequestAccessLogic = async () => {
     const currentStatus = friendRequestStatus;
+    // This candidate asked first: accept or decline it in the list of requests
+    if (currentStatus?.status === "pending" && currentStatus.type === "received") {
+      router.push("/profile/candidate/requests");
+      return;
+    }
 
     try {
       // Optimistic update based on current status
       if (!currentStatus || currentStatus.status === "rejected") {
         // Sending new request
         setLocalFriendRequestStatus({ status: "pending", type: "sent" });
-      } else if (
-        currentStatus.status === "pending" &&
-        currentStatus.type === "received"
-      ) {
-        // Accepting received request
-        setLocalFriendRequestStatus({ status: "accepted", type: "received" });
       }
 
       await sendFriendRequest(candidate._id).unwrap();

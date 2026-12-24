@@ -27,11 +27,12 @@ export interface RequestCardProps {
       _id: string;
       firstName: string;
       lastName: string;
-      email: string;
       profileImage: string | null;
       role: string;
       userType: string;
       createdAt: string;
+      organisationName?: string;
+      contact?: string;
     };
     senderType: string;
     senderRole: string;

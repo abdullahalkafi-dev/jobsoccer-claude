@@ -40,12 +40,12 @@ const AcceptRequestInterface: React.FC = () => {
   // Handle accepting a request
   const handleAcceptRequest = async (requestId: string) => {
     try {
-      const result = await updateFriendRequest({
+      await updateFriendRequest({
         id: requestId,
         body: { status: "accepted" },
       }).unwrap();
 
-      toast.success(result.message || t("accepted"));
+      toast.success(t("accepted"));
     } catch (error: any) {
       toast.error(error?.data?.message || t("acceptFailed"));
     }
@@ -54,12 +54,12 @@ const AcceptRequestInterface: React.FC = () => {
   // Handle canceling/rejecting a request
   const handleCancelRequest = async (requestId: string) => {
     try {
-      const result = await updateFriendRequest({
+      await updateFriendRequest({
         id: requestId,
         body: { status: "rejected" },
       }).unwrap();
 
-      toast.success(result.message || t("rejected"));
+      toast.success(t("rejected"));
     } catch (error: any) {
       toast.error(error?.data?.message || t("rejectFailed"));
     }

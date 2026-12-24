@@ -6,7 +6,7 @@ import { useOptionLabel } from "@/i18n/options";
 import { useParams } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { BadgeCheck, Mail, XCircle, Lock, UserPlus, UserMinus } from "lucide-react";
+import { BadgeCheck, Mail, XCircle, UserPlus, UserMinus } from "lucide-react";
 import Image from "next/image";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { toast } from "sonner";
@@ -19,7 +19,8 @@ import {
   useUnfollowUserMutation,
 } from "@/redux/features/follow/followApi";
 import { ProfileSkeleton } from "@/components/skeleton/ProfileSkeleton";
-import AccessRequestModal from "@/components/modals/AccessRequestModal";
+import { AccessLockedNotice } from "@/components/profile/AccessLockedNotice";
+import { MiniProfileFacts } from "@/components/profile/MiniProfileFacts";
 import ExperienceSection from "@/components/profile/ExperienceSection";
 import CertificateSection from "@/components/profile/CertificateSection";
 import EducationSection from "@/components/profile/EducationSection";
@@ -46,8 +47,6 @@ export default function UserProfilePage() {
   const currentUser = useAppSelector((state) => state.auth.user);
   const isGuest = !useAppSelector((state) => state.auth.token);
 
-  const [isAccessModalOpen, setIsAccessModalOpen] = useState(true);
-
   // Check if viewing own profile
   const isOwnProfile = currentUser?._id === userId;
 
@@ -58,12 +57,15 @@ export default function UserProfilePage() {
     error: userError,
   } = useGetCandidateByIdQuery(userId, {
     skip: !userId,
+    // The candidate may have accepted or removed the access since the last visit
+    refetchOnMountOrArgChange: true,
   });
 
   // Check friendship status (skip if not logged in to avoid 401 console error)
   const { data: friendshipData, isLoading: isLoadingFriendship } =
     useCheckFriendshipStatusQuery(userId, {
       skip: !userId || !currentUser,
+      refetchOnMountOrArgChange: true,
     });
 
   // Send friend request mutation
@@ -128,21 +130,18 @@ export default function UserProfilePage() {
       );
     }
   };
-  // Full profile and interview assessment only for the candidate, admins and
-  // connections the candidate accepted (access request).
-  // The temporary bypass for the client review is ON again (client round 5, no 45), like on the live site.
-  // To restore the production restriction, set TEMPORARY_BYPASS_ACCESS to false.
-  const TEMPORARY_BYPASS_ACCESS = true;
-
+  // The server decides who gets the full profile (modules/profileAccess) and sends only the mini profile otherwise.
+  const hasAccess = !!user?.hasFullAccess;
+  // The interview evaluation needs an accepted request; an application to a job does not open it
   const areFriends = friendshipData?.data?.areFriends || false;
   const isAdmin = (currentUser?.userType as string) === "admin" || currentUser?.role === "admin";
-  const hasAccess = TEMPORARY_BYPASS_ACCESS || areFriends || isAdmin || isOwnProfile;
+  const seesAssessment = areFriends || isAdmin || isOwnProfile;
 
   // Interview assessment applies to on-field and office staff
   const isOnFieldStaffCandidate =
     userData?.data?.role === "On field staff" || userData?.data?.role === "Office Staff";
   const { data: assessment, isLoading: isLoadingAssessment } = useGetCandidateAssessmentQuery(userId, {
-    skip: !userId || !currentUser || !hasAccess || !isOnFieldStaffCandidate,
+    skip: !userId || !currentUser || !seesAssessment || !isOnFieldStaffCandidate,
   });
 
   // Handle friend request
@@ -322,14 +321,15 @@ export default function UserProfilePage() {
       </div>
 
       {/* Profile Information Section - Conditional Rendering */}
-      <div className={!hasAccess ? "filter blur-sm pointer-events-none" : ""}>
+      <div>
         {isGuest ? (
-          // Visitors only see the mini profile above (client decision 2026-12-20)
+          // Visitors only see the mini profile (client decision 2026-12-20)
           <div className="p-4 sm:p-6 border rounded-lg sm:rounded-2xl shadow">
+            <MiniProfileFacts candidate={user} />
             <GuestLockNotice kind="candidate" />
           </div>
         ) : hasAccess ? (
-          // Full profile view for friends
+          // Full profile
           <div className="p-4 sm:p-6 border rounded-lg sm:rounded-2xl shadow">
             {/* Profile Information Section */}
             <div className="bg-white rounded-lg border shadow border-gray-200 p-4 sm:p-6 mb-4 sm:mb-6">
@@ -575,48 +575,25 @@ export default function UserProfilePage() {
               readOnly={!isOwnProfile}
               candidateRole={user?.role}
             />
-            {isGuest ? (
-              // Videos and CV are kept for signed-in members: say so, do not show an empty list
-              <GuestLockNotice kind="candidate" />
-            ) : (
-              <VideoSection
-                videos={user?.profile?.videos || []}
-                userId={user?._id || ""}
-                readOnly={!isOwnProfile}
-              />
-            )}
+            <VideoSection
+              videos={user?.profile?.videos || []}
+              userId={user?._id || ""}
+              readOnly={!isOwnProfile}
+            />
           </div>
         ) : (
-          // Restricted view placeholder for non-friends
+          // Mini profile only, until the candidate accepts the access request (client decision 2026-12-20)
           <div className="p-4 sm:p-6 border rounded-lg sm:rounded-2xl shadow">
-            <Card className="bg-white border-gray-200">
-              <CardContent className="p-6 sm:p-12 text-center">
-                <div className="max-w-md mx-auto">
-                  <Lock className="w-12 h-12 sm:w-16 sm:h-16 text-gray-400 mx-auto mb-4 sm:mb-6" />
-                  <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-2 sm:mb-3">
-                    {t("profileInformation")}
-                  </h3>
-                  <div className="space-y-4">
-                    <div className="h-4 bg-gray-200 rounded w-3/4 mx-auto"></div>
-                    <div className="h-4 bg-gray-200 rounded w-full"></div>
-                    <div className="h-4 bg-gray-200 rounded w-5/6 mx-auto"></div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            <MiniProfileFacts candidate={user} />
+            <AccessLockedNotice
+              name={displayName}
+              status={friendshipData?.data?.status ?? "not_friends"}
+              onRequestAccess={handleRequestAccess}
+              isSending={isSendingRequest}
+            />
           </div>
         )}
       </div>
-
-      {/* Access Request Modal - Show automatically for non-friends */}
-      {!hasAccess && (
-        <AccessRequestModal
-          isOpen={isAccessModalOpen}
-          onClose={() => setIsAccessModalOpen(false)}
-          onRequestAccess={handleRequestAccess}
-          isLoading={isSendingRequest}
-        />
-      )}
     </div>
   );
 }

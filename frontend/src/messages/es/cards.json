@@ -3,7 +3,7 @@
     "requestAccess": "Solicitar acceso",
     "requestSent": "Solicitud enviada",
     "acceptRequest": "Aceptar solicitud",
-    "friends": "Contactos",
+    "friends": "Acceso concedido",
     "requestAgain": "Solicitar de nuevo",
     "friendRequestSent": "Solicitud enviada correctamente",
     "friendRequestFailed": "No se pudo enviar la solicitud",
@@ -57,7 +57,14 @@
     "user": "Usuario",
     "viewProfile": "Ver perfil",
     "decline": "Rechazar",
-    "accept": "Aceptar"
+    "accept": "Aceptar",
+    "contact": "Contacto:",
+    "removeAccess": "Quitar acceso",
+    "keepAccess": "Mantener acceso",
+    "removeTitle": "¿Quitar el acceso?",
+    "removeText": "{name} ya no verá tu perfil completo. Lo que ya haya visto o descargado no se puede recuperar.",
+    "accessRemoved": "Acceso retirado",
+    "removeFailed": "No se pudo quitar el acceso"
   },
   "employer": {
     "unfollowed": "Has dejado de seguir",

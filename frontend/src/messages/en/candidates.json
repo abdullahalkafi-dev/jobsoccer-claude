@@ -32,8 +32,8 @@
     "followed": "Followed successfully",
     "unfollowFailed": "Failed to unfollow candidate",
     "followFailed": "Failed to follow candidate",
-    "friendRequestSent": "Friend request sent successfully",
-    "friendRequestFailed": "Failed to send friend request",
+    "friendRequestSent": "Access request sent",
+    "friendRequestFailed": "The access request could not be sent",
     "user": "User",
     "notFoundTitle": "User Not Found",
     "notFoundText": "The user profile you're looking for doesn't exist or has been removed.",
@@ -62,14 +62,8 @@
     "profileQuality": "Profile Quality Score",
     "followers": "Followers",
     "level": "Level",
-    "category": "Category"
-  },
-  "accessModal": {
-    "title": "Access Request",
-    "description": "To view more details about the user, you need to connect with them first",
-    "cancel": "Cancel",
-    "sending": "Sending...",
-    "requestAccess": "Request Access"
+    "category": "Category",
+    "age": "Age"
   },
   "videoModal": {
     "candidate": "Candidate",
@@ -80,18 +74,18 @@
     "now": "Now"
   },
   "requests": {
-    "accepted": "Friend request accepted successfully",
-    "acceptFailed": "Failed to accept friend request",
-    "rejected": "Friend request rejected successfully",
-    "rejectFailed": "Failed to reject friend request",
+    "accepted": "Access request accepted",
+    "acceptFailed": "The request could not be accepted",
+    "rejected": "Access request declined",
+    "rejectFailed": "The request could not be declined",
     "title": "Access Request",
     "tabRequest": "Request",
     "tabAccepted": "Accepted",
     "loadingRequests": "Loading requests...",
     "loadRequestsFailed": "Failed to load requests",
     "noPending": "No pending requests",
-    "loadingFriends": "Loading friends...",
-    "loadFriendsFailed": "Failed to load friends",
+    "loadingFriends": "Loading accepted requests...",
+    "loadFriendsFailed": "Accepted requests could not be loaded",
     "noAccepted": "No accepted requests"
   },
   "hero": {
@@ -146,5 +140,14 @@
       "point4Title": "Stand out to the right clubs",
       "point4Text": "Give clubs and academies a clear view of your coaching methods and style."
     }
+  },
+  "accessLocked": {
+    "title": "Full profile on request",
+    "text": "You see the short profile. Ask {name} for access: the full profile opens when they accept.",
+    "sent": "Your request was sent. The full profile opens here when {name} accepts it.",
+    "received": "{name} asked to see your profile too. When you accept, you can see each other's full profile.",
+    "openRequests": "Open my requests",
+    "requestAccess": "Request Access",
+    "sending": "Sending..."
   }
 }

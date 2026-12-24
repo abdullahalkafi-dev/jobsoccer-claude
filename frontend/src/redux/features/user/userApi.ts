@@ -102,7 +102,7 @@ const userApi = baseApi.injectEndpoints({
         method: "POST",
         body: { receiverId },
       }),
-      invalidatesTags: ["Friend"],
+      invalidatesTags: ["Friend", { type: "Candidate", id: "LIST" }],
     }),
   }),
 });
