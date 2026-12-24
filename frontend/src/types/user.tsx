@@ -20,6 +20,8 @@ export interface Weight {
 export interface Profile {
   _id: string;
   dateOfBirth: string;
+  /** Players only: sent to visitors instead of the birth date. */
+  age?: number;
   placeOfBirth: string;
   nationality: string;
   phoneNumber: string;

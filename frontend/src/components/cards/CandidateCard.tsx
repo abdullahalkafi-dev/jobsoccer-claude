@@ -39,7 +39,8 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
   // Players only (client): "Age: 21 | Height: 6'0 | Foot: Right". Missing values are left out.
   const playerFacts: { key: string; label: string; value: string }[] = [];
   if (isPlayerRole(candidate.role)) {
-    const age = ageFrom(candidate.profile?.dateOfBirth);
+    // visitors get the age itself, never the birth date
+    const age = candidate.profile?.age ?? ageFrom(candidate.profile?.dateOfBirth);
     const height = formatHeight(candidate.profile?.height, (unit) => label("unit", unit));
     const foot = candidate.profile?.foot;
     if (age !== null) playerFacts.push({ key: "age", label: t("age"), value: String(age) });

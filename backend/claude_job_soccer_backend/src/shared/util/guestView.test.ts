@@ -4,6 +4,7 @@ import { getCandidateModel } from "./getCandidateModel";
 import {
   GUEST_ALLOWED_PERSONAL_FIELDS,
   GUEST_HIDDEN_PROFILE_FIELDS,
+  ageInYears,
   hideCredentialNumbersFromGuest,
   hideFromGuest,
 } from "./guestView";
@@ -48,11 +49,32 @@ describe("hideFromGuest", () => {
 
   it("gives a visitor only the mini profile: name, photo, position and country", () => {
     const full = candidate();
-    Object.assign(full.profile, { club: "FC Test", league: "Premier", agent: "J. Agent", height: 180, weight: 75, division: "2", bio: "long text", experience: [{ club: "X" }] });
+    Object.assign(full.profile, { club: "FC Test", league: "Premier", agent: "J. Agent", weight: 75, division: "2", bio: "long text", experience: [{ club: "X" }] });
     const seen = hideFromGuest(full);
     expect(Object.keys(seen.profile).sort()).toEqual(["country", "placeOfBirth", "position", "videos"]);
     expect(seen.profile.videos).toEqual([]);
     expect(JSON.stringify(seen)).not.toMatch(/FC Test|Premier|J\. Agent|long text/);
+  });
+
+  it("shows a visitor a player's age, height and foot, never the birth date", () => {
+    const full = candidate();
+    Object.assign(full.profile, { height: { size: 5.7, unit: "ft" }, foot: "Right" });
+    const seen = hideFromGuest(full) as any;
+    expect(seen.profile).toMatchObject({ height: { size: 5.7, unit: "ft" }, foot: "Right", age: ageInYears("2001-02-03") });
+    expect(JSON.stringify(seen)).not.toMatch(/2001-02-03|dateOfBirth/);
+  });
+
+  it("does not show the age of staff", () => {
+    expect(hideFromGuest(candidate()).profile).not.toHaveProperty("age");
+  });
+
+  it("counts whole years and refuses impossible dates", () => {
+    const today = new Date("2026-12-24T12:00:00Z");
+    expect(ageInYears("2001-12-24", today)).toBe(25);
+    expect(ageInYears("2001-12-25", today)).toBe(24);
+    expect(ageInYears(undefined, today)).toBeNull();
+    expect(ageInYears("not a date", today)).toBeNull();
+    expect(ageInYears("2030-01-01", today)).toBeNull();
   });
 
   it("a field nobody classified stays hidden from a visitor", () => {

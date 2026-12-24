@@ -3,7 +3,8 @@
  *
  * Client decision (2026-12-17 option B, confirmed 2026-12-20 question 7 option B): a visitor only sees
  * the mini profile: name, photo, position and country. Everything else (contact details, birth date,
- * CV, videos, experience, education, licences, sports details) needs an account. Signed-in viewers are not changed
+ * CV, videos, experience, education, licences, other sports details) needs an account. Player cards also show
+ * age, height and foot (client, 2026-12-23): the visitor gets the age in years, never the birth date. Signed-in viewers are not changed
  * here; the privacy modes (category 2) will refine what each signed-in viewer sees.
  *
  * One rule for every door (search, featured list, candidate page, user page), so a field
@@ -21,7 +22,7 @@ export const GUEST_HIDDEN_PROFILE_FIELDS = ["phoneNumber", "dateOfBirth", "socia
  * The only profile fields a visitor gets (the mini profile). A field not on this list is hidden, so a
  * new field is private until someone decides to show it. Ids and dates are kept for the page to work.
  */
-export const GUEST_VISIBLE_PROFILE_FIELDS = ["_id", "id", "userId", "createdAt", "updatedAt", "position", "country", "nationality", "placeOfBirth"] as const;
+export const GUEST_VISIBLE_PROFILE_FIELDS = ["_id", "id", "userId", "createdAt", "updatedAt", "position", "country", "nationality", "placeOfBirth", "height", "foot"] as const;
 
 /** Contact-like profile fields that visitors may see on purpose (shown as a location on the cards). */
 export const GUEST_ALLOWED_PERSONAL_FIELDS = ["placeOfBirth"] as const;
@@ -30,6 +31,19 @@ export const GUEST_ALLOWED_PERSONAL_FIELDS = ["placeOfBirth"] as const;
 export const GUEST_HIDDEN_CREDENTIAL_FIELDS = ["credentialId", "credentialUrl"] as const;
 
 type Loose = Record<string, any>;
+
+/** Whole years since the birth date, or null when it is missing or not a real age. */
+export const ageInYears = (dateOfBirth: unknown, today: Date = new Date()): number | null => {
+  if (!dateOfBirth) return null;
+  const born = new Date(dateOfBirth as string | Date);
+  if (Number.isNaN(born.getTime())) return null;
+  let age = today.getUTCFullYear() - born.getUTCFullYear();
+  const beforeBirthday =
+    today.getUTCMonth() < born.getUTCMonth() ||
+    (today.getUTCMonth() === born.getUTCMonth() && today.getUTCDate() < born.getUTCDate());
+  if (beforeBirthday) age -= 1;
+  return age >= 0 && age < 100 ? age : null;
+};
 
 export const isGuest = (viewerId?: string): boolean => !viewerId;
 
@@ -44,6 +58,9 @@ export const hideFromGuest = <T extends object>(candidate: T, viewerId?: string)
     const full: Loose = copy.profile;
     const profile: Loose = {};
     for (const field of GUEST_VISIBLE_PROFILE_FIELDS) if (field in full) profile[field] = full[field];
+    // Only players have a preferred foot; staff ages stay private
+    const age = "foot" in full ? ageInYears(full.dateOfBirth) : null;
+    if (age !== null) profile.age = age;
     if ("videos" in full) profile.videos = [];
     copy.profile = profile;
   }

@@ -65,7 +65,7 @@
   },
   "guestLock": {
     "title": "Connectez-vous pour en voir plus",
-    "candidate": "Le profil complet (informations sportives, expérience, formation, licences, vidéos, CV et coordonnées) est visible par les membres connectés. Connectez-vous ou créez un compte gratuit pour le voir.",
+    "candidate": "Le profil complet est visible par les membres connectés. Connectez-vous ou créez un compte gratuit pour le voir.",
     "employer": "Les coordonnées sont visibles par les membres connectés. Connectez-vous ou créez un compte gratuit pour les voir."
   },
   "share": {
