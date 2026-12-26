@@ -42,6 +42,7 @@ describe("toMiniProfile", () => {
     expect(seen.profile).not.toHaveProperty("dateOfBirth");
     expect(seen.profile).not.toHaveProperty("socialMedia");
     expect(seen.profile.videos).toEqual([]);
+    expect((seen.profile as any).hasVideo).toBe(true);
     expect(seen.resume).toBeNull();
     expect(JSON.stringify(seen)).not.toMatch(/ana@example|5511999|2001-02-03|cv\.pdf|a\.mp4|instagram/);
   });
@@ -50,9 +51,14 @@ describe("toMiniProfile", () => {
     const full = candidate();
     Object.assign(full.profile, { club: "FC Test", league: "Premier", agent: "J. Agent", weight: 75, division: "2", bio: "long text", experience: [{ club: "X" }] });
     const seen = toMiniProfile(full);
-    expect(Object.keys(seen.profile).sort()).toEqual(["country", "placeOfBirth", "position", "videos"]);
+    expect(Object.keys(seen.profile).sort()).toEqual(["country", "hasVideo", "placeOfBirth", "position", "videos"]);
     expect(seen.profile.videos).toEqual([]);
     expect(JSON.stringify(seen)).not.toMatch(/FC Test|Premier|J\. Agent|long text/);
+  });
+
+  it("says when there is no video", () => {
+    const seen = toMiniProfile({ _id: "u4", profile: { videos: [] } }) as any;
+    expect(seen.profile.hasVideo).toBe(false);
   });
 
   it("shows a visitor a player's age, height and foot, never the birth date", () => {

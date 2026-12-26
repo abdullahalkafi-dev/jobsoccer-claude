@@ -56,7 +56,11 @@ export const toMiniProfile = <T extends object>(candidate: T): T => {
     // Only players have a preferred foot; staff ages stay private
     const age = "foot" in full ? ageInYears(full.dateOfBirth) : null;
     if (age !== null) profile.age = age;
-    if ("videos" in full) profile.videos = [];
+    // Only that a video exists, so the card can point to "Request Access"; never the video itself
+    if ("videos" in full) {
+      profile.hasVideo = Array.isArray(full.videos) && full.videos.length > 0;
+      profile.videos = [];
+    }
     copy.profile = profile;
   }
 

@@ -44,6 +44,8 @@ export interface Profile {
   gpa: string;
   country: string;
   videos: Video[];
+  /** Mini profile only: a video exists, but it opens after access is accepted. */
+  hasVideo?: boolean;
   createdAt: string;
   updatedAt: string;
 }

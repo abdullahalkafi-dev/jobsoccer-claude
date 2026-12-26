@@ -180,6 +180,16 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
   };
 
   const videoCount = candidate?.profile?.videos?.length ?? 0;
+  // Without access the video is not sent, only that there is one: the button leads to the profile,
+  // where the viewer can request access
+  const videoLocked = !videoCount && !!candidate?.profile?.hasVideo;
+  const handleWatchVideo = () => {
+    if (videoCount) {
+      setIsVideoModalOpen(true);
+      return;
+    }
+    checkAuth(() => router.push(`/candidates/${candidate._id}`));
+  };
   const isStaffRole =
     candidate.role === "On field staff" || candidate.role === "Office Staff";
   const watchLabel = isStaffRole ? t("watchInterview") : t("watchHighlights");
@@ -240,56 +250,51 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
                 {candidate.profile?.placeOfBirth}
               </span>
             </div>
-            {(playerFacts.length > 0 || quality !== null) && (
-              <div className="flex w-fit max-w-full flex-col gap-2">
-              {playerFacts.length > 0 && (
-                // Each value carries a divider on its left; the row is shifted left by one divider and
-                // clipped, so a value that wraps to a new line (narrow cards) starts without a divider.
-                <div className="overflow-hidden text-sm text-gray-600">
-                  <div className="-ml-[9px] flex flex-wrap gap-y-1">
-                    {playerFacts.map((fact) => (
-                      <span key={fact.key} className="whitespace-nowrap border-l border-gray-300 px-2 leading-5">
-                        {fact.label} {fact.value}
-                      </span>
-                    ))}
-                  </div>
+            <div className="flex w-fit max-w-full flex-col gap-2">
+            {playerFacts.length > 0 && (
+              // Each value carries a divider on its left; the row is shifted left by one divider and
+              // clipped, so a value that wraps to a new line (narrow cards) starts without a divider.
+              <div className="overflow-hidden text-sm text-gray-600">
+                <div className="-ml-[9px] flex flex-wrap gap-y-1">
+                  {playerFacts.map((fact) => (
+                    <span key={fact.key} className="whitespace-nowrap border-l border-gray-300 px-2 leading-5">
+                      {fact.label} {fact.value}
+                    </span>
+                  ))}
                 </div>
-              )}
+              </div>
+            )}
+            {/* Nationality stands above the score (client) */}
+            <div
+              className={`flex flex-col gap-2 ${
+                playerFacts.length > 0 ? "border-t border-gray-300 pt-2" : ""
+              }`}
+            >
+              <span className="text-sm text-gray-900">
+                <span className="font-medium">{t("nationality")}</span>{" "}
+                {label("country", candidate.profile?.nationality)}
+              </span>
               {quality !== null && (
-                <div
-                  className={`flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-gray-600 ${
-                    playerFacts.length > 0 ? "border-t border-gray-300 pt-2" : ""
-                  }`}
-                >
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-gray-600">
                   <span className="text-sm text-gray-600">{t("profileQuality")}</span>
                   <QualityStars quality={quality} />
                 </div>
               )}
-              </div>
-            )}
-          </div>
-
-          {/* Nationality */}
-          <div className="mb-3 flex flex-col">
-            <span className="text-sm text-gray-600">
-              <span className="font-medium">{t("nationality")}</span>{" "}
-              {label("country", candidate.profile?.nationality)}
-            </span>
-
-
+            </div>
+            </div>
           </div>
 
           <Link
             href={`/candidates/${candidate._id}`}
-            className="flex mb-3 items-center gap-1 text-sm text-gray-600 hover:text-gray-900 transition-colors"
+            className="flex mb-3 items-center gap-1 text-sm text-gray-900 hover:text-black transition-colors"
           >
             <SquarePen className="w-4 h-4" />
             {t("viewProfile")}
           </Link>
           <button
-            onClick={() => setIsVideoModalOpen(true)}
-            disabled={!videoCount}
-            className="flex mb-6 items-center gap-1 text-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            onClick={handleWatchVideo}
+            disabled={!videoCount && !videoLocked}
+            className="flex mb-6 items-center gap-1 text-sm enabled:text-gray-900 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <FaPlayCircle className="w-4 h-4 text-red-500 hover:text-red-600" />
             {watchLabel} {videoCount ? `(${videoCount})` : ""}
