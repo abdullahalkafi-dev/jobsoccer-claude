@@ -23,7 +23,9 @@
     "loginMessage": "Please log in to interact with candidates.",
     "age": "Age:",
     "height": "Height:",
-    "foot": "Foot:"
+    "foot": "Foot:",
+    "watchMethodology": "Watch Methodology",
+    "verified": "Verified"
   },
   "job": {
     "notAvailable": "Not available",
@@ -84,5 +86,14 @@
     "loginMessage": "Please log in to interact with employers.",
     "jobPosts": "Job Posts",
     "followersShort": "Followers"
+  },
+  "availability": {
+    "title": "Availability",
+    "available": "Available",
+    "paused": "Paused",
+    "availableText": "Actively looking for new career opportunities.",
+    "pausedText": "Not actively looking for a job but open to receiving offers.",
+    "saved": "Availability updated",
+    "saveFailed": "Your availability could not be saved"
   }
 }

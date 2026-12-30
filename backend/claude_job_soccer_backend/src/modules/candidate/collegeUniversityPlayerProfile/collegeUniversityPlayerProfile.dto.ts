@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { highlightsLinkField } from "../../../shared/util/highlightsLink";
 import { COLLEGE_LEVELS } from "../../../shared/constant/level.constant";
 
 const createCollegeUniversityPlayerProfileDto = z.object({
@@ -38,6 +39,7 @@ const createCollegeUniversityPlayerProfileDto = z.object({
     ]),
     agent: z.string().trim().min(1, "Agent is required").optional(),
     socialMedia: z.string().trim().min(1, "Social media is required").optional(),
+    highlightsLink: highlightsLinkField,
     weight: z.object({
         size: z.number().positive("Weight must be positive"),
         unit: z.enum(["kg", "lb"]),

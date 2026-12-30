@@ -340,7 +340,8 @@
     "u11": "U11",
     "u12": "U12",
     "u13": "U13",
-    "amateur_adult": "Adulto aficionado"
+    "amateur_adult": "Adulto aficionado",
+    "semi_professional": "Semiprofesional"
   },
   "foot": {
     "right": "Derecho",
@@ -364,7 +365,8 @@
     "ncaa_d2": "NCAA D2",
     "ncaa_d3": "NCAA D3",
     "naia": "NAIA",
-    "junior_college": "Junior College"
+    "junior_college": "Junior College",
+    "semi_professional": "Semiprofesional"
   },
   "jobType": {
     "fulltime": "Tiempo completo",

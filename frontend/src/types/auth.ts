@@ -34,4 +34,5 @@ export type TUser = {
   profileQuality?: TProfileQuality | TPublicQuality | null;
   /** Candidates: latest AI interview assessment, 0-100. */
   interviewScore?: number | null;
+  availabilityStatus?: "available" | "paused";
 };

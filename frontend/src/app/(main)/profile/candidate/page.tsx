@@ -24,6 +24,7 @@ import {
   useUpdateProfileImageMutation,
   useUpdateBannerImageMutation,
 } from "@/redux/features/user/userApi";
+import { AvailabilitySetting } from "@/components/profile/AvailabilitySetting";
 import { useRequestAdminVerificationMutation } from "@/redux/features/adminVerification/adminVerificationApi";
 import UploadResumeModal from "@/components/modals/UploadResumeModal";
 import { useGetUserResumeQuery } from "@/redux/features/resume/resumeApi";
@@ -288,7 +289,7 @@ export default function MyProfilePage() {
           <h2 className="text-3xl font-bold text-gray-900 flex items-center gap-2">
             {displayName}
             {verificationStatus?.status === "approved" && (
-              <BadgeCheck className="h-6 w-6 text-blue-500" />
+              <BadgeCheck className="h-6 w-6 text-yellow-500" />
             )}
           </h2>
 
@@ -326,6 +327,10 @@ export default function MyProfilePage() {
             </Button>
           </div>
         </div>
+      </div>
+
+      <div className="mb-6 px-4">
+        <AvailabilitySetting status={currentUser?.availabilityStatus} />
       </div>
 
       {/* Profile strength: score, next step and a link to the full breakdown */}
@@ -529,6 +534,22 @@ export default function MyProfilePage() {
                 <p className="text-blue-600 font-medium cursor-pointer hover:underline break-all">
                   {currentUser.profile.socialMedia}
                 </p>
+              </div>
+            )}
+
+            {currentUser?.profile?.highlightsLink && (
+              <div>
+                <label className="text-sm text-gray-500 mb-1 block">
+                  {t("fields.highlightsLink")}
+                </label>
+                <a
+                  href={currentUser.profile.highlightsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 font-medium hover:underline break-all"
+                >
+                  {currentUser.profile.highlightsLink}
+                </a>
               </div>
             )}
 

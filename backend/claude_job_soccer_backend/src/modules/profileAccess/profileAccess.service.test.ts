@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { AdminVerification } from "../adminVerification/adminVerification.model";
 import { FriendList } from "../friendlist/friendlist.model";
 import { Job } from "../job/job.model";
 import { JobApply } from "../jobApply/jobApply.model";
+import { User } from "../user/user.model";
 import { ProfileAccessService } from "./profileAccess.service";
 
 const id = (n: number) => String(n).padStart(24, "0");
@@ -14,6 +16,8 @@ beforeEach(() => {
   connections = [{ senderId: employer, receiverId: accepted }];
   applicants = [applied];
   vi.spyOn(FriendList, "find").mockImplementation((() => ({ select: () => ({ lean: async () => connections }) })) as any);
+  vi.spyOn(AdminVerification, "find").mockReturnValue({ distinct: async () => [accepted] } as any);
+  vi.spyOn(User, "find").mockReturnValue({ distinct: async () => [stranger] } as any);
   vi.spyOn(Job, "find").mockReturnValue({ distinct: async () => [id(90)] } as any);
   vi.spyOn(JobApply, "find").mockImplementation((() => ({ distinct: async () => applicants })) as any);
 });
@@ -67,9 +71,15 @@ describe("who sees a candidate's full profile", () => {
 });
 
 describe("viewCandidatesAs", () => {
+  it("adds the badge and Available / Paused to every card", async () => {
+    const [verified, paused] = await viewCandidatesAs(undefined, [candidate(accepted), candidate(stranger)]);
+    expect(verified).toMatchObject({ isAdminVerified: true, availabilityStatus: "available" });
+    expect(paused).toMatchObject({ isAdminVerified: false, availabilityStatus: "paused" });
+  });
+
   it("sends the full profile or the mini profile, and says which", async () => {
     const [open, closed] = await viewCandidatesAs({ id: employer, userType: "employer" }, [candidate(accepted), candidate(stranger)]);
-    expect(open).toEqual({ ...candidate(accepted), hasFullAccess: true });
+    expect(open).toEqual({ ...candidate(accepted), hasFullAccess: true, isAdminVerified: true, availabilityStatus: "available" });
     expect(closed).toMatchObject({ firstName: "Ana", hasFullAccess: false, resume: null, profile: { position: "Striker", country: "Brazil", videos: [] } });
     expect(JSON.stringify(closed)).not.toMatch(/ana@example|FC Secret|\+55|2001-02-03|a\.mp4|cv\.pdf/);
   });

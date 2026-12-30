@@ -142,7 +142,8 @@
     "highSchoolName": "High School Name",
     "collegeOrUniversityName": "College/University Name",
     "companyName": "Company Name",
-    "companyContact": "Company Contact"
+    "companyContact": "Company Contact",
+    "highlightsLink": "Highlights link"
   },
   "page": {
     "fallbackUser": "User",

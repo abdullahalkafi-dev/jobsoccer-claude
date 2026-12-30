@@ -142,7 +142,8 @@
     "highSchoolName": "Nom du lycée",
     "collegeOrUniversityName": "Nom de l'université",
     "companyName": "Nom de l'entreprise",
-    "companyContact": "Contact de l'entreprise"
+    "companyContact": "Contact de l'entreprise",
+    "highlightsLink": "Lien vers les temps forts"
   },
   "page": {
     "fallbackUser": "Utilisateur",

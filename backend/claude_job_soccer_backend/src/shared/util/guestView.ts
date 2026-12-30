@@ -12,6 +12,8 @@
  * a new contact-like field fails the test until it is classified here.
  */
 
+import { PREVIEW_SECONDS } from "../../modules/video/video.constant";
+
 /** Fields of the user record nobody gets without access. */
 export const GUEST_HIDDEN_USER_FIELDS = ["email"] as const;
 
@@ -29,6 +31,25 @@ export const GUEST_ALLOWED_PERSONAL_FIELDS = ["placeOfBirth"] as const;
 
 type Loose = Record<string, any>;
 
+/** The 60-second previews of a candidate's videos, as ordinary video entries without the full file. */
+const previewsOf = (videos: Loose[]): Loose[] =>
+  videos
+    .filter((video) => video?.previewUrl)
+    .map((video) => {
+      const captions = video.previewCaptions;
+      return {
+        _id: video._id,
+        kind: video.kind,
+        title: video.title,
+        url: video.previewUrl,
+        durationSeconds: Math.min(Number(video.durationSeconds) || PREVIEW_SECONDS, PREVIEW_SECONDS),
+        uploadedAt: video.uploadedAt,
+        captionsUrl: captions?.en,
+        captions: captions ? { en: captions.en, es: captions.es, fr: captions.fr } : undefined,
+        isPreview: true,
+      };
+    });
+
 /** Whole years since the birth date, or null when it is missing or not a real age. */
 export const ageInYears = (dateOfBirth: unknown, today: Date = new Date()): number | null => {
   if (!dateOfBirth) return null;
@@ -45,7 +66,7 @@ export const ageInYears = (dateOfBirth: unknown, today: Date = new Date()): numb
 export const isGuest = (viewerId?: string): boolean => !viewerId;
 
 /** A candidate as returned by the candidate and user routes: user fields plus `profile`, `resume`. */
-export const toMiniProfile = <T extends object>(candidate: T): T => {
+export const toMiniProfile = <T extends object>(candidate: T, options: { previews?: boolean } = {}): T => {
   const copy: Loose = { ...candidate };
   for (const field of GUEST_HIDDEN_USER_FIELDS) delete copy[field];
 
@@ -56,10 +77,14 @@ export const toMiniProfile = <T extends object>(candidate: T): T => {
     // Only players have a preferred foot; staff ages stay private
     const age = "foot" in full ? ageInYears(full.dateOfBirth) : null;
     if (age !== null) profile.age = age;
-    // Only that a video exists, so the card can point to "Request Access"; never the video itself
+    // Never the full video. A signed-in user gets the first minute (client, 29 Dec 2026), but not of a
+    // candidate under 18, or whose age is unknown
     if ("videos" in full) {
-      profile.hasVideo = Array.isArray(full.videos) && full.videos.length > 0;
-      profile.videos = [];
+      const videos: Loose[] = Array.isArray(full.videos) ? full.videos : [];
+      const adult = (ageInYears(full.dateOfBirth) ?? 0) >= 18;
+      profile.hasVideo = videos.length > 0;
+      profile.videoKinds = [...new Set(videos.map((video) => video?.kind).filter(Boolean))];
+      profile.videos = options.previews && adult ? previewsOf(videos) : [];
     }
     copy.profile = profile;
   }

@@ -23,7 +23,9 @@
     "loginMessage": "Veuillez vous connecter pour interagir avec les candidats.",
     "age": "Âge :",
     "height": "Taille :",
-    "foot": "Pied :"
+    "foot": "Pied :",
+    "watchMethodology": "Voir la méthodologie",
+    "verified": "Vérifié"
   },
   "job": {
     "notAvailable": "Non disponible",
@@ -84,5 +86,14 @@
     "loginMessage": "Veuillez vous connecter pour interagir avec les employeurs.",
     "jobPosts": "Offres",
     "followersShort": "Abonnés"
+  },
+  "availability": {
+    "title": "Disponibilité",
+    "available": "Disponible",
+    "paused": "En pause",
+    "availableText": "Recherche activement de nouvelles opportunités de carrière.",
+    "pausedText": "Ne cherche pas activement un emploi mais reste ouvert aux offres.",
+    "saved": "Disponibilité mise à jour",
+    "saveFailed": "Votre disponibilité n'a pas pu être enregistrée"
   }
 }

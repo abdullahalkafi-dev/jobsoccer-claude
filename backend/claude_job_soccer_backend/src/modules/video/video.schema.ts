@@ -17,5 +17,7 @@ export const profileVideoSchema = new Schema<TProfileVideo>({
   /** Caption files per language (en is also kept in captionsUrl). Older videos have none of these. */
   captions: { type: new Schema({ en: String, es: String, fr: String }, { _id: false }), default: undefined },
   uploadedAt: { type: Date, default: Date.now },
+  previewUrl: { type: String, trim: true },
+  previewCaptions: { type: new Schema({ en: String, es: String, fr: String }, { _id: false }), default: undefined },
   lockedUntil: { type: Date, default: null },
 });

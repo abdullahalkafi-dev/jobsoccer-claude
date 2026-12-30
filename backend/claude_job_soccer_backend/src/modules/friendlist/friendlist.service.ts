@@ -1,5 +1,6 @@
 import { Types } from "mongoose";
 import { FriendList } from "./friendlist.model";
+import { ProfileAccessService } from "../profileAccess/profileAccess.service";
 import { TFriendList } from "./friendlist.interface";
 import AppError from "../../errors/AppError";
 import { StatusCodes } from "http-status-codes";
@@ -563,6 +564,8 @@ const getFriends = async (
     );
   }
 
+  const cardFacts = await ProfileAccessService.cardFactsOf(candidateIds);
+
   // Transform data to match employer/candidate search response format
   const data = friendRequests
     .map((request: any) => {
@@ -593,6 +596,8 @@ const getFriends = async (
           profile,
           isShortlisted: shortlistMap.get(userIdStr) || false,
           friendRequestStatus: friendRequestMap.get(userIdStr) || null,
+          isAdminVerified: cardFacts.verified.has(userIdStr),
+          availabilityStatus: cardFacts.paused.has(userIdStr) ? ("paused" as const) : ("available" as const),
         };
       } else if (user.userType === "employer") {
         return {

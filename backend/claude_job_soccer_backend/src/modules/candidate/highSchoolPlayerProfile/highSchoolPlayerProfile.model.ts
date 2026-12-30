@@ -41,6 +41,7 @@ export type THighSchoolPlayerProfile = {
   satOrAct?: string;
   weight: { size: number; unit: string };
   socialMedia?: string;
+  highlightsLink?: string;
   foot: TFoot;
   level?: string;
   schoolName: string;
@@ -73,6 +74,7 @@ const highSchoolPlayerProfileSchema = new Schema<THighSchoolPlayerProfile>(
       unit: { type: String, required: true, enum: ["kg", "lb"] },
     },
     socialMedia: { type: String, required: false, trim: true },
+    highlightsLink: { type: String, required: false, trim: true },
     foot: {
       type: String,
       enum: Object.values(TFoot),

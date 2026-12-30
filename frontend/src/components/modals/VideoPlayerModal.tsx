@@ -258,6 +258,9 @@ export default function VideoPlayerModal({
               <p className="text-gray-400 text-xs sm:text-sm mt-1 truncate">
                 {currentVideo?.title || t("videoN", { number: currentIndex + 1 })}
               </p>
+              {currentVideo?.isPreview && (
+                <p className="text-yellow-300 text-xs sm:text-sm mt-1">{t("preview")}</p>
+              )}
             </div>
             <Button
               onClick={onClose}

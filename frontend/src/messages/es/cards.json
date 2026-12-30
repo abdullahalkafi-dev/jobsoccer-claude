@@ -23,7 +23,9 @@
     "loginMessage": "Inicia sesión para interactuar con los candidatos.",
     "age": "Edad:",
     "height": "Altura:",
-    "foot": "Pie:"
+    "foot": "Pie:",
+    "watchMethodology": "Ver metodología",
+    "verified": "Verificado"
   },
   "job": {
     "notAvailable": "No disponible",
@@ -84,5 +86,14 @@
     "loginMessage": "Inicia sesión para interactuar con los empleadores.",
     "jobPosts": "Ofertas",
     "followersShort": "Seguidores"
+  },
+  "availability": {
+    "title": "Disponibilidad",
+    "available": "Disponible",
+    "paused": "En pausa",
+    "availableText": "Busca activamente nuevas oportunidades profesionales.",
+    "pausedText": "No busca trabajo activamente, pero está abierto a recibir ofertas.",
+    "saved": "Disponibilidad actualizada",
+    "saveFailed": "No se pudo guardar tu disponibilidad"
   }
 }

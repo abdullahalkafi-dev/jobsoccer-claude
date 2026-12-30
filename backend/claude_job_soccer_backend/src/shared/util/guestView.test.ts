@@ -28,6 +28,37 @@ const candidate = () => ({
   resume: { fileName: "cv.pdf", url: "/docs/cv.pdf" },
 });
 
+describe("the 60-second preview", () => {
+  const withPreview = (dateOfBirth?: string) => {
+    const full = candidate();
+    Object.assign(full.profile, {
+      dateOfBirth,
+      videos: [{ _id: "v1", kind: "Highlights", url: "videos/full.mp4", durationSeconds: 170, previewUrl: "videos/preview-1.mp4", captionsUrl: "captions/full.vtt", previewCaptions: { en: "captions/preview-1.en.vtt" } }],
+    });
+    return full;
+  };
+
+  it("a signed-in user gets the first minute of an adult's video, never the full file", () => {
+    const seen = toMiniProfile(withPreview("2001-02-03"), { previews: true }) as any;
+    expect(seen.profile.videos).toEqual([expect.objectContaining({ url: "videos/preview-1.mp4", durationSeconds: 60, isPreview: true, captionsUrl: "captions/preview-1.en.vtt" })]);
+    expect(seen.profile.videoKinds).toEqual(["Highlights"]);
+    expect(JSON.stringify(seen)).not.toMatch(/full\.mp4|full\.vtt/);
+  });
+
+  it("a visitor gets none", () => {
+    expect((toMiniProfile(withPreview("2001-02-03")) as any).profile.videos).toEqual([]);
+  });
+
+  it("none for a candidate under 18 or of unknown age", () => {
+    const recent = `${new Date().getUTCFullYear() - 15}-01-01`;
+    for (const born of [recent, undefined]) {
+      const seen = toMiniProfile(withPreview(born), { previews: true }) as any;
+      expect(seen.profile.videos).toEqual([]);
+      expect(seen.profile.hasVideo).toBe(true);
+    }
+  });
+});
+
 describe("toMiniProfile", () => {
   it("keeps name, photo and card details for a visitor", () => {
     const seen = toMiniProfile(candidate());
@@ -51,7 +82,7 @@ describe("toMiniProfile", () => {
     const full = candidate();
     Object.assign(full.profile, { club: "FC Test", league: "Premier", agent: "J. Agent", weight: 75, division: "2", bio: "long text", experience: [{ club: "X" }] });
     const seen = toMiniProfile(full);
-    expect(Object.keys(seen.profile).sort()).toEqual(["country", "hasVideo", "placeOfBirth", "position", "videos"]);
+    expect(Object.keys(seen.profile).sort()).toEqual(["country", "hasVideo", "placeOfBirth", "position", "videoKinds", "videos"]);
     expect(seen.profile.videos).toEqual([]);
     expect(JSON.stringify(seen)).not.toMatch(/FC Test|Premier|J\. Agent|long text/);
   });

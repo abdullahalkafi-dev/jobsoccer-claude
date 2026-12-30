@@ -12,6 +12,8 @@ export type TAppEvents = {
   "profile.changed": { userId: string; reason: string };
   /** A video was stored on the profile. */
   "video.uploaded": { userId: string; videoId: string; kind: string };
+  /** Captions were saved on a video. */
+  "video.captions": { userId: string; videoId: string };
   /** A video was removed from the profile. */
   "video.deleted": { userId: string; kind: string };
 };

@@ -285,12 +285,13 @@ export type TAmaturePlayerNationalTeamCategory =
   (typeof amaturePlayerNationalTeamCategoryOptions)[number];
 
 // On-field staff level: the level of the club or organisation (client, round 6; was called "Category")
-export const staffLevelOptions = ["Professional", "Amateur"] as const;
+export const staffLevelOptions = ["Professional", "Semi-Professional", "Amateur"] as const;
 
 // On-field staff category: the age group they work with (client, round 6)
 export const staffCategoryOptions = [
   "U8", "U9", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19",
   "Amateur Adult",
+  "Semi-Professional",
   "Professional",
 ] as const;
 export type TStaffCategory = (typeof staffCategoryOptions)[number];

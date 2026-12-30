@@ -56,82 +56,77 @@ type TMethodologyGuide = { title: string; headline: string; details?: string };
 const SHOWCASE =
   "Showcase your professional approach, working methods, and expertise through a video that helps employers understand how you apply your knowledge in real-world situations.";
 
+// One text for every on-field position (client, 29 Dec 2026)
+const ON_FIELD_HEADLINE =
+  "Showcase your coaching philosophy, playing style, and approach to team management. Use on-field training footage, a tactical board, or a video presentation to demonstrate how you organize training sessions, implement tactical strategies, and develop players to achieve individual and team objectives.";
+
 const ON_FIELD_METHODOLOGY: Record<OnFieldStaffPosition, TMethodologyGuide> = {
   [OnFieldStaffPosition.HEAD_COACH]: {
     title: "Coaching Methodology Video",
-    headline:
-      "Showcase your coaching philosophy, playing style, and approach to team management. Demonstrate how you plan and organize training sessions, implement tactical strategies, and develop players to achieve individual and team objectives.",
+    headline: ON_FIELD_HEADLINE,
   },
   [OnFieldStaffPosition.ASSISTANT_COACH]: {
     title: "Coaching Methodology Video",
-    headline:
-      "Showcase your approach to supporting the Head Coach during training sessions and matches. Demonstrate how you assist with organizing drills, providing player feedback, and contributing to individual and team development.",
+    headline: ON_FIELD_HEADLINE,
   },
   [OnFieldStaffPosition.GOALKEEPER_COACH]: {
     title: "Goalkeeper Coaching Methodology Video",
-    headline: SHOWCASE,
+    headline: ON_FIELD_HEADLINE,
     details:
       "Show one goalkeeper session: the objective, the exercises, your coaching points, and how you link it to the team's game model and to match situations.",
   },
   [OnFieldStaffPosition.MENTAL_COACH]: {
     title: "Mental Coaching Methodology Video",
-    headline: SHOWCASE,
+    headline: ON_FIELD_HEADLINE,
     details:
       "Explain how you work with a player or team: how you identify needs, the tools you use, how you measure progress, and how you protect privacy and wellbeing. No real names or medical details.",
   },
   [OnFieldStaffPosition.VIDEO_ANALYST]: {
     title: "Video Analysis Methodology Video",
-    headline: SHOWCASE,
+    headline: ON_FIELD_HEADLINE,
     details:
       "Show a short example of your analysis: what you code and why, how you select clips, and how you present findings to coaches and players in a useful way.",
   },
   [OnFieldStaffPosition.ATTACKING_COACH]: {
     title: "Training Methodology Video",
-    headline:
-      "Demonstrate your coaching methods, practical exercises, and how you help players improve their performance.",
+    headline: ON_FIELD_HEADLINE,
     details:
       "Show one specialist session for your area: the objective, the setup, your coaching points, how you adapt it to different players, and how it connects to the team's game model.",
   },
   [OnFieldStaffPosition.DEFENSIVE_COACH]: {
     title: "Training Methodology Video",
-    headline:
-      "Demonstrate your coaching methods, practical exercises, and how you help players improve their performance.",
+    headline: ON_FIELD_HEADLINE,
     details:
       "Show one specialist session for your area: the objective, the setup, your coaching points, how you adapt it to different players, and how it connects to the team's game model.",
   },
   [OnFieldStaffPosition.TECHNICAL_DEVELOPMENT_COACH]: {
     title: "Training Methodology Video",
-    headline:
-      "Demonstrate your coaching methods, practical exercises, and how you help players improve their performance.",
+    headline: ON_FIELD_HEADLINE,
     details:
       "Show one specialist session for your area: the objective, the setup, your coaching points, how you adapt it to different players, and how it connects to the team's game model.",
   },
   [OnFieldStaffPosition.SCOUT]: {
     title: "Scouting Methodology Video",
-    headline:
-      "Showcase your approach to identifying, observing, and evaluating players. Demonstrate your scouting criteria, analysis methods, and how you assess player potential and suitability for a club's playing philosophy and recruitment objectives.",
+    headline: ON_FIELD_HEADLINE,
     details:
       "Explain your scouting process from start to finish: how you find players, what you assess, how many times you watch them, how you write a report, and how you make a recommendation. A sample report (without real names) or a board presentation would also be welcome.",
   },
   // One methodology video for the Technical Director, covering both topics from the client's text.
   [OnFieldStaffPosition.TECHNICAL_DIRECTOR]: {
     title: "Club Philosophy & Recruitment Methodology Video",
-    headline:
-      "Showcase your approach to defining and implementing a club's football philosophy, playing style, and technical methodology, and to identifying, evaluating, and recruiting players. Demonstrate how you align coaching staff, player development, recruitment, and team performance with the club's long-term vision.",
+    headline: ON_FIELD_HEADLINE,
     details:
       "Present the club philosophy you would build or have built: playing identity, development pathway, and how coaches across all teams apply it. Then explain how you recruit players: identifying needs, the scouting process, criteria, decision-making with staff, and how you judge whether a signing worked.",
   },
   [OnFieldStaffPosition.ACADEMY_DIRECTOR]: {
     title: "Youth Development Methodology Video",
-    headline:
-      "Showcase your approach to structuring and managing youth development programs. Demonstrate your methodology for player progression, coach development, and building a consistent development pathway across all age groups.",
+    headline: ON_FIELD_HEADLINE,
     details:
       "Present your youth development model: the age-group pathway, priorities at each stage, how you track progress, player welfare and safeguarding, and how players move up to the first team.",
   },
   [OnFieldStaffPosition.DIRECTOR_OF_COACHING]: {
     title: "Coaching Recruitment Methodology Video",
-    headline:
-      "Showcase your approach to identifying, evaluating, and recruiting coaches. Demonstrate your selection criteria, assessment methods, and how you ensure coaches align with the club's philosophy and development objectives.",
+    headline: ON_FIELD_HEADLINE,
     details:
       "Explain how you recruit and develop coaches: the profile you look for, the selection process, how you check qualifications and safeguarding, and how you support and evaluate coaches once hired.",
   },

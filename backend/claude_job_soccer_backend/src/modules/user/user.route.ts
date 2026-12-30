@@ -48,6 +48,13 @@ router.patch(
  *   - id: string (required) - The ID of the user
  * Response: User object with profile details
  */
+router.patch(
+  "/availability",
+  auth(UserType.CANDIDATE),
+  validateRequest(UserValidation.updateAvailability),
+  UserController.updateAvailability
+);
+
 router.get("/:id",optionalAuth, UserController.getUserById);
 
 /**

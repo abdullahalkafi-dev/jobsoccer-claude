@@ -225,6 +225,7 @@
     "updated": "Perfil actualizado correctamente",
     "updateFailed": "No se pudo actualizar el perfil",
     "level": "Nivel",
-    "selectLevel": "Selecciona un nivel"
+    "selectLevel": "Selecciona un nivel",
+    "highlightsLink": "Enlace a las jugadas destacadas (YouTube u otro)"
   }
 }

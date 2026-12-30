@@ -225,6 +225,7 @@
     "updated": "Profile updated successfully",
     "updateFailed": "Failed to update profile",
     "level": "Level",
-    "selectLevel": "Select level"
+    "selectLevel": "Select level",
+    "highlightsLink": "Highlights link (YouTube or other)"
   }
 }

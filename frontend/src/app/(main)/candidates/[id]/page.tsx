@@ -21,6 +21,7 @@ import {
 import { ProfileSkeleton } from "@/components/skeleton/ProfileSkeleton";
 import { AccessLockedNotice } from "@/components/profile/AccessLockedNotice";
 import { MiniProfileFacts } from "@/components/profile/MiniProfileFacts";
+import { AvailabilityBadge } from "@/components/profile/AvailabilityBadge";
 import ExperienceSection from "@/components/profile/ExperienceSection";
 import CertificateSection from "@/components/profile/CertificateSection";
 import EducationSection from "@/components/profile/EducationSection";
@@ -244,7 +245,7 @@ export default function UserProfilePage() {
           <h2 className="text-2xl sm:text-2xl md:text-3xl font-bold text-gray-900 flex flex-wrap items-center gap-2">
             {displayName}
             {verificationStatus?.status === "approved" && (
-              <BadgeCheck className="h-5 w-5 sm:h-6 sm:w-6 text-blue-500 shrink-0" />
+              <BadgeCheck className="h-5 w-5 sm:h-6 sm:w-6 text-yellow-500 shrink-0" />
             )}
           </h2>
 
@@ -258,7 +259,8 @@ export default function UserProfilePage() {
             </div>
           )}
 
-          <div className="flex gap-2 flex-wrap mt-3 sm:mt-4">
+          <div className="flex gap-2 flex-wrap items-center mt-3 sm:mt-4">
+                {user?.userType === "candidate" && <AvailabilityBadge status={user.availabilityStatus} className="text-sm" />}
                 {displayRole && (
                 <Badge className="bg-yellow-300 border-yellow-200 px-3 sm:px-4 h-9 rounded-md text-xs sm:text-sm">
                   {displayRole}
@@ -268,7 +270,7 @@ export default function UserProfilePage() {
                 <ResumeDownloadButton userId={userId} enabled={!!currentUser} />
               )}
               {!hasAccess && verificationStatus?.status === "approved" && (
-                <Badge className="bg-blue-50 text-blue-700 border-blue-200 px-2 sm:px-3 py-1 rounded-full flex items-center gap-1 text-xs sm:text-sm">
+                <Badge className="bg-yellow-50 text-yellow-800 border-yellow-300 px-2 sm:px-3 py-1 rounded-full flex items-center gap-1 text-xs sm:text-sm">
                   <BadgeCheck className="h-3 w-3 sm:h-4 sm:w-4 shrink-0" />
                   {t("verified")}
                 </Badge>
@@ -537,6 +539,22 @@ export default function UserProfilePage() {
                   </div>
                 )}
 
+                {user?.profile?.highlightsLink && (
+                  <div>
+                    <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
+                      {t("highlightsLink")}
+                    </label>
+                    <a
+                      href={user.profile.highlightsLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 font-medium text-sm sm:text-base hover:underline break-all"
+                    >
+                      {user.profile.highlightsLink}
+                    </a>
+                  </div>
+                )}
+
                 {/* Followers Count */}
                 <div>
                   <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
@@ -585,6 +603,14 @@ export default function UserProfilePage() {
           // Mini profile only, until the candidate accepts the access request (client decision 2026-12-20)
           <div className="p-4 sm:p-6 border rounded-lg sm:rounded-2xl shadow">
             <MiniProfileFacts candidate={user} />
+            {/* The first minute only; the server sends no preview of candidates under 18 */}
+            {!!user?.profile?.videos?.length && (
+              <div className="mb-4">
+                <h3 className="text-base font-semibold text-gray-900">{t("previewTitle")}</h3>
+                <p className="mb-2 text-sm text-gray-600">{t("previewText")}</p>
+                <VideoSection videos={user.profile.videos} userId={user._id} readOnly />
+              </div>
+            )}
             <AccessLockedNotice
               name={displayName}
               status={friendshipData?.data?.status ?? "not_friends"}

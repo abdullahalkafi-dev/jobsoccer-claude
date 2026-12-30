@@ -56,6 +56,7 @@ export type TProfessionalPlayerProfile = {
   weight: { size: number; unit: string };
   nationalTeamGames?: string;
   socialMedia?: string;
+  highlightsLink?: string;
   foot: TFoot;
   teamsJoined: string;
   contractExpires: string;
@@ -103,6 +104,7 @@ export const professionalPlayerProfileSchema = new Schema<TProfessionalPlayerPro
         },
         nationalTeamGames: { type: String, required: false, trim: true },
         socialMedia: { type: String, required: false, trim: true },
+        highlightsLink: { type: String, required: false, trim: true },
         foot: {
             type: String,
             enum: Object.values(TFoot),

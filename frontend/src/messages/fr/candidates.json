@@ -63,7 +63,11 @@
     "followers": "Abonnés",
     "level": "Niveau",
     "category": "Catégorie",
-    "age": "Âge"
+    "age": "Âge",
+    "city": "Ville",
+    "previewTitle": "Aperçu vidéo",
+    "previewText": "Les 60 premières secondes. Demandez l'accès pour voir la vidéo complète.",
+    "highlightsLink": "Lien vers les temps forts"
   },
   "videoModal": {
     "candidate": "Candidat",
@@ -71,7 +75,8 @@
     "videoN": "Vidéo {number}",
     "previous": "Vidéo précédente",
     "next": "Vidéo suivante",
-    "now": "En cours"
+    "now": "En cours",
+    "preview": "Aperçu : les 60 premières secondes. Demandez l'accès pour voir la vidéo complète."
   },
   "requests": {
     "accepted": "Demande acceptée avec succès",

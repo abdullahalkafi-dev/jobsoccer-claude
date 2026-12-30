@@ -6,6 +6,7 @@ import { logger } from "./shared/logger/logger";
 import { seedSuperAdmin } from "./shared/db/seedSuperAdmin";
 import { startAiBackgroundWork } from "./shared/ai/aiWorker";
 import { registerAiEvaluationListeners } from "./modules/aiEvaluation/aiEvaluation.listeners";
+import { registerPreviewListeners } from "./modules/video/video.preview";
 import { ProfileQualityService } from "./modules/profileQuality/profileQuality.service";
 import { assertSafeEnvironment } from "./shared/safety/envGuard";
 import { UPLOAD_REQUEST_TIMEOUT_MS } from "./modules/video/video.constant";
@@ -39,6 +40,7 @@ async function main() {
 
     // Events -> queues (a request only emits; workers do the slow part)
     registerAiEvaluationListeners();
+    registerPreviewListeners();
     ProfileQualityService.registerListeners();
 
     // Background workers (interview assessments, captions, job matching, profile quality)

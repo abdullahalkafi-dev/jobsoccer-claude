@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { Card, CardContent } from "../ui/card";
-import { Bookmark, Lock, MapPin, SquarePen } from "lucide-react";
+import { BadgeCheck, Bookmark, Lock, MapPin, SquarePen } from "lucide-react";
 import { FaPlayCircle } from "react-icons/fa";
 import { Button } from "../ui/button";
 import { StartChatButton } from "../messaging/StartChatButton";
-import { ICandidate } from "@/types/user";
+import { ICandidate, Video } from "@/types/user";
+import { AvailabilityBadge } from "../profile/AvailabilityBadge";
 import { useAuthCheck } from "@/hooks/useAuthCheck";
 import { LoginRequiredModal } from "../modals/LoginRequiredModal";
 import { Avatar, AvatarFallback } from "../ui/avatar";
@@ -33,7 +34,7 @@ import { ageFrom, formatHeight } from "@/utils/playerFacts";
 function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: number }) {
   const t = useTranslations("cards.candidate");
   const label = useOptionLabel();
-  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+  const [openVideos, setOpenVideos] = useState<Video[] | null>(null);
   const [imgError, setImgError] = useState(false);
   const quality = candidate.profileQuality ?? null;
 
@@ -179,20 +180,42 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
     }
   };
 
-  const videoCount = candidate?.profile?.videos?.length ?? 0;
-  // Without access the video is not sent, only that there is one: the button leads to the profile,
-  // where the viewer can request access
-  const videoLocked = !videoCount && !!candidate?.profile?.hasVideo;
-  const handleWatchVideo = () => {
-    if (videoCount) {
-      setIsVideoModalOpen(true);
-      return;
-    }
-    checkAuth(() => router.push(`/candidates/${candidate._id}`));
-  };
+  // With access the card has the full videos; without it, the 60-second previews (or nothing)
+  const videos: Video[] = candidate?.profile?.videos ?? [];
+  const kinds: string[] = candidate?.profile?.videoKinds ?? [];
   const isStaffRole =
     candidate.role === "On field staff" || candidate.role === "Office Staff";
-  const watchLabel = isStaffRole ? t("watchInterview") : t("watchHighlights");
+
+  const videoButton = (key: string, text: string, list: Video[], exists: boolean, count: boolean) => {
+    // A video exists but there is nothing to play here: the button leads to the profile
+    const locked = !list.length && exists;
+    return (
+      <button
+        key={key}
+        type="button"
+        onClick={() => {
+          if (list.length) setOpenVideos(list);
+          else checkAuth(() => router.push(`/candidates/${candidate._id}`));
+        }}
+        disabled={!list.length && !locked}
+        className="flex items-center gap-1 text-sm text-left enabled:text-gray-900 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        <FaPlayCircle className="w-4 h-4 shrink-0 text-red-500 hover:text-red-600" />
+        {text} {count && list.length ? `(${list.length})` : ""}
+      </button>
+    );
+  };
+
+  const ofKind = (kind: string) => videos.filter((video) => video.kind === kind);
+  const has = (kind: string) => kinds.includes(kind) || ofKind(kind).length > 0;
+  const videoButtons = isStaffRole
+    ? [
+        videoButton("interview", t("watchInterview"), ofKind("Interview"), has("Interview"), false),
+        // On-field staff always show it; office staff only when they uploaded one (it is optional)
+        (candidate.role === "On field staff" || has("Methodology")) &&
+          videoButton("methodology", t("watchMethodology"), ofKind("Methodology"), has("Methodology"), false),
+      ]
+    : [videoButton("highlights", t("watchHighlights"), videos, !!candidate?.profile?.hasVideo || videos.length > 0, true)];
 
   return (
     <div className="h-full">
@@ -232,13 +255,17 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
                 href={`/candidates/${candidate._id}`}
                 className="hover:underline"
               >
-                <h4 className=" text-sm xl:text-base font-semibold text-gray-900">
+                <h4 className="flex items-center gap-1 text-sm xl:text-base font-semibold text-gray-900">
                   {candidate.firstName + " " + candidate.lastName}
+                  {candidate.isAdminVerified && (
+                    <BadgeCheck className="h-4 w-4 shrink-0 text-yellow-500" aria-label={t("verified")} />
+                  )}
                 </h4>
               </Link>
               <p className="text-xs text-gray-500 capitalize">
                 {label("position", candidate.profile.position)}
               </p>
+              <AvailabilityBadge status={candidate.availabilityStatus} className="mt-1" />
             </div>
           </div>
 
@@ -291,14 +318,7 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
             <SquarePen className="w-4 h-4" />
             {t("viewProfile")}
           </Link>
-          <button
-            onClick={handleWatchVideo}
-            disabled={!videoCount && !videoLocked}
-            className="flex mb-6 items-center gap-1 text-sm enabled:text-gray-900 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <FaPlayCircle className="w-4 h-4 text-red-500 hover:text-red-600" />
-            {watchLabel} {videoCount ? `(${videoCount})` : ""}
-          </button>
+          <div className="flex flex-col items-start gap-3 mb-6">{videoButtons}</div>
 
           {/* Spacer to push footer to bottom */}
           <div className="flex-1"></div>
@@ -358,11 +378,11 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
       </Card>
 
       {/* Video Player Modal */}
-      {candidate?.profile?.videos?.length > 0 && (
+      {openVideos && (
         <VideoPlayerModal
-          isOpen={isVideoModalOpen}
-          onClose={() => setIsVideoModalOpen(false)}
-          videos={candidate.profile.videos}
+          isOpen
+          onClose={() => setOpenVideos(null)}
+          videos={openVideos}
           candidateName={`${candidate.firstName} ${candidate.lastName}`}
         />
       )}

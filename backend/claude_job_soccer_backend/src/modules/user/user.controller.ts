@@ -89,6 +89,16 @@ const updateUserRole = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const updateAvailability = catchAsync(async (req: Request, res: Response) => {
+  const result = await UserServices.updateAvailability(req.user.id, req.body.status);
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    success: true,
+    message: "Availability updated",
+    data: result,
+  });
+});
+
 const updateLanguage = catchAsync(async (req: Request, res: Response) => {
   const result = await UserServices.updateLanguage(req.user.id, req.body.language);
   sendResponse(res, {
@@ -118,5 +128,6 @@ export const UserController = {
   updateUserActivationStatus,
   updateUserRole,
   updateLanguage,
+  updateAvailability,
   getMe,
 };

@@ -178,6 +178,8 @@ const uploadVideo = async (input: {
       lockedUntil: lockedUntilFor(slot),
       captionsUrl: undefined,
       captions: undefined,
+      previewUrl: undefined,
+      previewCaptions: undefined,
     };
 
     stage("saving");
@@ -263,6 +265,7 @@ const setCaptions = async (userId: string, videoId: string, captionsUrl: string)
   if (!user?.profileId || !entry) return;
   await entry.model.updateOne({ _id: user.profileId, "videos._id": videoId }, { $set: { "videos.$.captionsUrl": captionsUrl } });
   await invalidateMeCache(userId);
+  appEvents.emit("video.captions", { userId, videoId });
   emitToUser(userId, "video:updated", { videoId, status: "captions-ready" });
 };
 

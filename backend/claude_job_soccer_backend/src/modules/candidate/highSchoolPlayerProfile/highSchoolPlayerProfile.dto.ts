@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { highlightsLinkField } from "../../../shared/util/highlightsLink";
 import { HIGH_SCHOOL_LEVELS } from "../../../shared/constant/level.constant";
 
 const createHighSchoolPlayerProfileDto = z.object({
@@ -43,6 +44,7 @@ const createHighSchoolPlayerProfileDto = z.object({
         unit: z.enum(["kg", "lb"]),
     }),
     socialMedia: z.string().trim().min(1, "Social media is required").optional(),
+    highlightsLink: highlightsLinkField,
     foot: z.enum(["Right", "Left", "Both"]),
     level: z.enum(HIGH_SCHOOL_LEVELS, { error: "Level is required" }),
     schoolName: z.string().trim().min(1, "School name is required"),

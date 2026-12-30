@@ -87,6 +87,10 @@ const updateLanguage = z.object({
     .strict(),
 });
 
+const updateAvailability = z.object({
+  body: z.object({ status: z.enum(["available", "paused"], "Choose Available or Paused") }).strict(),
+});
+
 const updateUserActivationStatus = z.object({
   body: z
     .object({
@@ -109,6 +113,7 @@ export const UserValidation = {
   createUser,
   updateUser,
   updateLanguage,
+  updateAvailability,
   updateUserActivationStatus,
   updateUserRole,
 };

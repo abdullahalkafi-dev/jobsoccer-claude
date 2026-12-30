@@ -4,6 +4,9 @@
  * requirements endpoint (which the frontend renders) can never disagree.
  */
 
+/** How much of a video a signed-in user without access may watch. */
+export const PREVIEW_SECONDS = 60;
+
 /** What a video is for. Stored on every video; replaces the old 10 "type" names. */
 export enum VideoKind {
   INTERVIEW = "Interview",
@@ -55,6 +58,9 @@ export type TProfileVideo = {
   /** Public paths of the caption tracks per language (WebVTT); en mirrors captionsUrl. */
   captions?: Partial<Record<"en" | "es" | "fr", string>>;
   uploadedAt?: Date;
+  /** The first minute as its own file, and its captions (see video.preview). */
+  previewUrl?: string;
+  previewCaptions?: Partial<Record<"en" | "es" | "fr", string>>;
   /** Replacing the video is blocked until this date (admin can unlock early). */
   lockedUntil?: Date | null;
 };

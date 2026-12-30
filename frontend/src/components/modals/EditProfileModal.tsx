@@ -61,6 +61,7 @@ const formSchema = z.object({
   country: z.string().optional(),
   agent: z.string().optional(),
   socialMedia: z.string().optional(),
+  highlightsLink: z.string().optional(),
   contractExpires: z.string().optional(),
   division: z.string().optional(),
   nationalTeamCategory: z.array(z.string()).optional(),
@@ -114,6 +115,7 @@ const toFormValues = (data: TInitialData | undefined, role: string): PersonalInf
     country: text("country"),
     agent: text("agent"),
     socialMedia: text("socialMedia"),
+    highlightsLink: text("highlightsLink"),
     contractExpires: text("contractExpires"),
     division: text("division"),
     nationalTeamCategory: toList(data?.nationalTeamCategory),
@@ -198,6 +200,9 @@ export default function EditProfileModal({
       if (weightData.size || weightData.unit) {
         profileData.weight = weightData;
       }
+
+      // Sent even when empty, so a player can remove the link
+      if (isPlayer) profileData.highlightsLink = data.highlightsLink?.trim() ?? "";
 
       // Append the data object as JSON string to FormData
       formData.append("data", JSON.stringify(profileData));
@@ -573,6 +578,17 @@ export default function EditProfileModal({
                     className="bg-gray-50 border-0"
                   />
                 </FormField>
+
+                {isPlayer && (
+                  <FormField label={t("profile.highlightsLink")} error={errors.highlightsLink?.message}>
+                    <Input
+                      {...register("highlightsLink")}
+                      type="url"
+                      placeholder="https://www.youtube.com/watch?v=..."
+                      className="bg-gray-50 border-0"
+                    />
+                  </FormField>
+                )}
 
                 {/* Professional Player specific fields */}
                 {isProfessionalPlayer && (

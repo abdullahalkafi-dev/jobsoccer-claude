@@ -67,7 +67,7 @@ const getUserById = async (userId: string, viewer?: Viewer, lang: Lang = "en") =
     certifications: hideVerificationDetails(certifications as object[], userId, viewer, hasFullAccess),
   };
   // Without access: the mini profile of a candidate, an employer without contact details.
-  if (!hasFullAccess) return toMiniProfile(result);
+  if (!hasFullAccess) return toMiniProfile(result, { previews: !!viewerId });
   if (user.userType === "employer") return hideEmployerContactFromGuest(result, viewerId);
   return result;
 };
@@ -136,6 +136,16 @@ const updateLanguage = async (userId: string, language: Lang) => {
   rememberUserLang(userId, language);
   await redisOperations.del(`user:${userId}:me`); // the cached /me includes the language
   return { language: user.language };
+};
+
+/** A candidate says whether they are actively looking. Shown on their card and profile. */
+const updateAvailability = async (userId: string, status: "available" | "paused") => {
+  const user = await User.findByIdAndUpdate(userId, { $set: { availabilityStatus: status } }, { new: true }).select("availabilityStatus").lean();
+  if (!user) {
+    throw new AppError(StatusCodes.NOT_FOUND, "User not found");
+  }
+  await redisOperations.del(`user:${userId}:me`); // the cached /me includes the status
+  return { availabilityStatus: user.availabilityStatus };
 };
 
 const getMe = async (userId: string): Promise<any> => {
@@ -223,5 +233,6 @@ export const UserServices = {
   updateUserActivationStatus,
   updateUserRole,
   updateLanguage,
+  updateAvailability,
   getMe,
 };

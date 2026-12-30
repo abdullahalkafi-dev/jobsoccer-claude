@@ -208,7 +208,7 @@ export default function EmployerDetailsPage() {
             <h2 className="text-2xl sm:text-2xl md:text-3xl font-bold text-gray-900 flex items-center gap-2">
               {displayName}
               {verificationStatus?.status === "approved" && (
-                <BadgeCheck className="h-5 w-5 sm:h-6 sm:w-6 text-blue-500 shrink-0" />
+                <BadgeCheck className="h-5 w-5 sm:h-6 sm:w-6 text-yellow-500 shrink-0" />
               )}
             </h2>
 

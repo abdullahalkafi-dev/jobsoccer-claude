@@ -1,6 +1,7 @@
 import { logger } from "../logger/logger";
 import { aiConfig } from "./ai.config";
 import { startWorker } from "./queue/aiQueue";
+import { createPreview } from "../../modules/video/video.preview";
 import { AiEvaluationService } from "../../modules/aiEvaluation/aiEvaluation.service";
 import { JobMatchService } from "../../modules/jobApply/jobMatch.service";
 import { ProfileQualityService } from "../../modules/profileQuality/profileQuality.service";
@@ -15,6 +16,11 @@ import { ProfileQualityService } from "../../modules/profileQuality/profileQuali
 export const startAiBackgroundWork = async (): Promise<void> => {
   startWorker("profileQuality", async (job) => {
     await ProfileQualityService.recalculate(job.data.id);
+  });
+
+  // Video previews need no AI, so this worker always runs too
+  startWorker("videoPreview", async (job) => {
+    await createPreview(job.data.userId!, job.data.id);
   });
 
   const enabled = process.env.AI_WORKER_ENABLED ? process.env.AI_WORKER_ENABLED === "true" : aiConfig.evalEnabled;

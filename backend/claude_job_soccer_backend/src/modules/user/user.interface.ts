@@ -47,6 +47,7 @@ export type TBaseUser = {
   profileQuality?: TProfileQuality;
   /** Candidates only: latest interview assessment, 0-100 (copy of the AiEvaluation result for cards and search). */
   interviewScore?: number | null;
+  availabilityStatus?: "available" | "paused";
   videoConsent?: TVideoConsent;
   /** Language of the user (en, es, fr); default en. */
   language?: Lang;

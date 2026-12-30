@@ -74,6 +74,8 @@ const userSchema = new Schema<TBaseUser>(
     // Candidates only. Calculated by the profileQuality module (rules + AI), never edited by hand.
     profileQuality: { type: Schema.Types.Mixed, default: undefined },
     interviewScore: { type: Number, default: null },
+    // Candidates: "paused" = not actively looking, still open to offers (client, 29 Dec 2026)
+    availabilityStatus: { type: String, enum: ["available", "paused"], default: "available" },
     videoConsent: {
       aiAt: { type: Date },
       playersAt: { type: Date },

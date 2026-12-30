@@ -392,6 +392,7 @@ export const fr: Record<string, string> = {
   "User role updated successfully": "Rôle de l'utilisateur mis à jour avec succès.",
   "User update failed": "Impossible de mettre à jour l'utilisateur.",
   "Language updated": "Langue mise à jour.",
+  "Availability updated": "Disponibilité mise à jour.",
 
   // ---- video
   "Please choose a video file (form field \"video\").": "Choisissez un fichier vidéo (champ « video »).",

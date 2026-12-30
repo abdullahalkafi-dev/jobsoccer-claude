@@ -13,7 +13,7 @@ import { aiConfig } from "../ai.config";
  * transcription never delays a 2-second profile score.
  */
 
-export type TQueueKey = "interview" | "captions" | "jobMatch" | "profileQuality";
+export type TQueueKey = "interview" | "captions" | "jobMatch" | "profileQuality" | "videoPreview";
 
 type TQueueDefinition = {
   name: string;
@@ -26,6 +26,8 @@ const QUEUES: Record<TQueueKey, TQueueDefinition> = {
   interview: { name: "ai-interview", concurrency: () => aiConfig.concurrency.interview, attempts: 3, backoffMs: 30_000 },
   captions: { name: "ai-captions", concurrency: () => aiConfig.concurrency.captions, attempts: 3, backoffMs: 30_000 },
   jobMatch: { name: "ai-job-match", concurrency: () => aiConfig.concurrency.jobMatch, attempts: 3, backoffMs: 30_000 },
+  // One at a time: ffmpeg re-encoding is the heaviest thing on the server
+  videoPreview: { name: "video-preview", concurrency: () => 1, attempts: 3, backoffMs: 30_000 },
   profileQuality: { name: "ai-profile-quality", concurrency: () => aiConfig.concurrency.profileQuality, attempts: 2, backoffMs: 10_000 },
 };
 

@@ -142,7 +142,8 @@
     "highSchoolName": "Nombre del instituto",
     "collegeOrUniversityName": "Nombre de la universidad",
     "companyName": "Nombre de la empresa",
-    "companyContact": "Contacto de la empresa"
+    "companyContact": "Contacto de la empresa",
+    "highlightsLink": "Enlace a las jugadas destacadas"
   },
   "page": {
     "fallbackUser": "Usuario",

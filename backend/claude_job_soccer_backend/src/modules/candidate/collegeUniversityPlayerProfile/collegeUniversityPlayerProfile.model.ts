@@ -39,6 +39,7 @@ export type TCollegeUniversityPlayerProfile = {
   position: PlayerPosition; // need update
   agent?: string;
   socialMedia?: string;
+  highlightsLink?: string;
   weight: { size: number; unit: string };
   collegeOrUniversity: string;
   foot: TFoot;
@@ -69,6 +70,7 @@ const collegeOrUniversitySchema = new Schema<TCollegeUniversityPlayerProfile>(
     },
     agent: { type: String, required: false, trim: true },
     socialMedia: { type: String, required: false, trim: true },
+    highlightsLink: { type: String, required: false, trim: true },
     weight: {
       size: { type: Number, required: true },
       unit: { type: String, required: true, enum: ["kg", "lb"] },

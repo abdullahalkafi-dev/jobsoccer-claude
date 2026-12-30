@@ -51,6 +51,7 @@ export type TAmateurPlayerProfile = {
   position: PlayerPosition;
   agent?: string;
   socialMedia?: string;
+  highlightsLink?: string;
   country: (typeof countryList)[number];
   availability: string;
   weight: { size: number; unit: string };
@@ -98,6 +99,7 @@ const amateurPlayerProfileSchema = new Schema<TAmateurPlayerProfile>(
       unit: { type: String, required: true, enum: ["kg", "lb"] },
     },
     socialMedia: { type: String, required: false, trim: true },
+    highlightsLink: { type: String, required: false, trim: true },
     foot: {
       type: String,
       enum: Object.values(TFoot),

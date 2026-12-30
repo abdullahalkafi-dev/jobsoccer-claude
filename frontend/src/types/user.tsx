@@ -5,6 +5,11 @@ export interface Video {
   title: string;
   uploadedAt: string;
   _id: string;
+  kind?: "Interview" | "Methodology" | "Highlights";
+  /** The first 60 seconds only, for a viewer without access. */
+  isPreview?: boolean;
+  captionsUrl?: string;
+  captions?: Partial<Record<"en" | "es" | "fr", string>> | null;
 }
 
 export interface Height {
@@ -46,6 +51,8 @@ export interface Profile {
   videos: Video[];
   /** Mini profile only: a video exists, but it opens after access is accepted. */
   hasVideo?: boolean;
+  videoKinds?: string[];
+  highlightsLink?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -61,6 +68,8 @@ export interface ICandidate {
   profile: Profile;
   /** False: the server sent only the mini profile (the candidate has not accepted an access request). */
   hasFullAccess?: boolean;
+  isAdminVerified?: boolean;
+  availabilityStatus?: "available" | "paused";
   /** Stars + level only; the number stays private to the candidate. */
   profileQuality?: TPublicQuality | null;
   interviewScore?: number | null;

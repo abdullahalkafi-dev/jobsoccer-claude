@@ -63,7 +63,11 @@
     "followers": "Followers",
     "level": "Level",
     "category": "Category",
-    "age": "Age"
+    "age": "Age",
+    "city": "City",
+    "previewTitle": "Video preview",
+    "previewText": "The first 60 seconds. Request access to watch the full video.",
+    "highlightsLink": "Highlights link"
   },
   "videoModal": {
     "candidate": "Candidate",
@@ -71,7 +75,8 @@
     "videoN": "Video {number}",
     "previous": "Previous video",
     "next": "Next video",
-    "now": "Now"
+    "now": "Now",
+    "preview": "Preview: the first 60 seconds. Request access to watch the full video."
   },
   "requests": {
     "accepted": "Access request accepted",

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { highlightsLinkField } from "../../../shared/util/highlightsLink";
 
 const createAmateurPlayerProfileDto = z.object({
   dateOfBirth: z
@@ -49,6 +50,7 @@ const createAmateurPlayerProfileDto = z.object({
     unit: z.enum(["kg", "lb"]),
   }),
   socialMedia: z.string().trim().min(1, "Social media is required").optional(),
+  highlightsLink: highlightsLinkField,
   foot: z.enum(["Right", "Left", "Both"]),
   league: z.string().trim().min(1, "League is required"),
 });

@@ -23,6 +23,15 @@ const userApi = baseApi.injectEndpoints({
       invalidatesTags: [{ type: "User" }],
     }),
 
+    updateAvailability: builder.mutation({
+      query: (status: "available" | "paused") => ({
+        url: "/user/availability",
+        method: "PATCH",
+        body: { status },
+      }),
+      invalidatesTags: [{ type: "User" }],
+    }),
+
     // UPDATE PROFILE IMAGE
     updateProfileImage: builder.mutation({
       query: (formData: FormData) => ({
@@ -115,4 +124,5 @@ export const {
   useGetUserByIdQuery,
   useCheckFriendshipStatusQuery,
   useSendFriendRequestMutation,
+  useUpdateAvailabilityMutation,
 } = userApi;

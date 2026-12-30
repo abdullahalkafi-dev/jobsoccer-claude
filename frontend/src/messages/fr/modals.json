@@ -225,6 +225,7 @@
     "updated": "Profil mis à jour avec succès",
     "updateFailed": "Échec de la mise à jour du profil",
     "level": "Niveau",
-    "selectLevel": "Sélectionnez un niveau"
+    "selectLevel": "Sélectionnez un niveau",
+    "highlightsLink": "Lien vers les temps forts (YouTube ou autre)"
   }
 }

@@ -63,7 +63,11 @@
     "followers": "Seguidores",
     "level": "Nivel",
     "category": "Categoría",
-    "age": "Edad"
+    "age": "Edad",
+    "city": "Ciudad",
+    "previewTitle": "Vista previa del vídeo",
+    "previewText": "Los primeros 60 segundos. Solicita acceso para ver el vídeo completo.",
+    "highlightsLink": "Enlace a las jugadas destacadas"
   },
   "videoModal": {
     "candidate": "Candidato",
@@ -71,7 +75,8 @@
     "videoN": "Video {number}",
     "previous": "Video anterior",
     "next": "Video siguiente",
-    "now": "Ahora"
+    "now": "Ahora",
+    "preview": "Vista previa: los primeros 60 segundos. Solicita acceso para ver el vídeo completo."
   },
   "requests": {
     "accepted": "Solicitud aceptada correctamente",
