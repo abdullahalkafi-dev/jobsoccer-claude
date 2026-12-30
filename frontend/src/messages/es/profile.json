@@ -46,7 +46,12 @@
     "emptyOwner": "Los vídeos aparecerán aquí cuando los subas",
     "kindVideo": "Vídeo: {kind}",
     "video": "Vídeo",
-    "noSupport": "Tu navegador no admite la etiqueta de vídeo."
+    "noSupport": "Tu navegador no admite la etiqueta de vídeo.",
+    "kinds": {
+      "Interview": "entrevista",
+      "Methodology": "metodología",
+      "Highlights": "jugadas destacadas"
+    }
   },
   "certificates": {
     "title": "Licencias y certificaciones",

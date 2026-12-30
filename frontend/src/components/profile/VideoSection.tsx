@@ -65,7 +65,7 @@ export default function VideoSection({
               return (
                 <div key={video._id} className="relative group flex flex-col justify-between">
                   <CardTitle className="my-2">
-                    {video?.kind ? t("kindVideo", { kind: video.kind }) : t("video")}
+                    {video?.kind ? t("kindVideo", { kind: t.has(`kinds.${video.kind}`) ? t(`kinds.${video.kind}`) : video.kind }) : t("video")}
                   </CardTitle>
                   <div className="relative aspect-video bg-gray-900 rounded-lg overflow-hidden">
                     {/* Video Player */}

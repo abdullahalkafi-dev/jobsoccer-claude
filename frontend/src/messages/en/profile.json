@@ -46,7 +46,12 @@
     "emptyOwner": "Videos will appear here once uploaded",
     "kindVideo": "{kind} Video",
     "video": "Video",
-    "noSupport": "Your browser does not support the video tag."
+    "noSupport": "Your browser does not support the video tag.",
+    "kinds": {
+      "Interview": "Interview",
+      "Methodology": "Methodology",
+      "Highlights": "Highlights"
+    }
   },
   "certificates": {
     "title": "Licenses and Certifications",

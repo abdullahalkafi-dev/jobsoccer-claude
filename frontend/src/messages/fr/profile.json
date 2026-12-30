@@ -46,7 +46,12 @@
     "emptyOwner": "Les vidéos apparaîtront ici une fois téléversées",
     "kindVideo": "Vidéo : {kind}",
     "video": "Vidéo",
-    "noSupport": "Votre navigateur ne prend pas en charge la balise vidéo."
+    "noSupport": "Votre navigateur ne prend pas en charge la balise vidéo.",
+    "kinds": {
+      "Interview": "entretien",
+      "Methodology": "méthodologie",
+      "Highlights": "temps forts"
+    }
   },
   "certificates": {
     "title": "Licences et certifications",
