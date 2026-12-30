@@ -26,6 +26,8 @@ export const buildPreviewArgs = (input: string, output: string): string[] => [
   "-i", input,
   "-t", String(PREVIEW_SECONDS),
   "-vf", "scale=w='min(1280,iw)':h='min(1280,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2",
+  // Two threads: the server also serves the sites
+  "-threads", "2",
   "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-pix_fmt", "yuv420p",
   "-c:a", "aac", "-b:a", "96k",
   "-map_metadata", "-1",
@@ -44,6 +46,9 @@ export const trimVtt = (vtt: string, maxSeconds: number = PREVIEW_SECONDS): stri
   });
   return ["WEBVTT", ...kept.map((block) => block.trim())].join("\n\n") + "\n";
 };
+
+/** Old records hold the full server address ("http://host:8000/videos/x.mov"); the file is "videos/x.mov". */
+export const storedKey = (url: string): string => url.replace(/^https?:\/\/[^/]+\//i, "");
 
 const uploadsPath = (key: string): string => path.join(storageConfig.localRoot, key);
 
@@ -71,13 +76,14 @@ const trimCaptionFile = async (source: string, name: string): Promise<string | u
  * Make (or complete) the preview of one video: the clip when there is none yet, and the captions that
  * exist by now. Safe to run again. Does nothing when the video was replaced or removed meanwhile.
  */
-export const createPreview = async (userId: string, videoId: string): Promise<boolean> => {
+export const createPreview = async (userId: string, videoRef: string): Promise<boolean> => {
   const user = await User.findById(userId).lean();
   if (!user?.profileId) return false;
   const entry = getProfileEntry(user.userType, user.role);
   if (!entry) return false;
   const profile: any = await entry.model.findById(user.profileId).lean();
-  const video: TProfileVideo | undefined = profile?.videos?.find((v: any) => String(v._id) === videoId);
+  // By id, or by file for old records that were saved without one
+  const video: TProfileVideo | undefined = profile?.videos?.find((v: any) => (v._id && String(v._id) === videoRef) || v.url === videoRef);
   if (!video?.url) return false;
 
   const changes: Record<string, unknown> = {};
@@ -85,7 +91,7 @@ export const createPreview = async (userId: string, videoId: string): Promise<bo
   if (!name) {
     name = `preview-${randomUUID()}`;
     const key = `videos/${name}.mp4`;
-    const source = await getLocalCopy(video.url);
+    const source = await getLocalCopy(storedKey(video.url));
     try {
       await execFileAsync("ffmpeg", buildPreviewArgs(source.path, uploadsPath(key)), { timeout: 10 * 60 * 1000 });
     } catch (error) {
@@ -109,7 +115,7 @@ export const createPreview = async (userId: string, videoId: string): Promise<bo
   if (Object.keys(changes).length === 0) return false;
   // Matched on the file as well: a video replaced while ffmpeg ran must not get the old preview
   const result = await entry.model.updateOne(
-    { _id: user.profileId, videos: { $elemMatch: { _id: videoId, url: video.url } } },
+    { _id: user.profileId, videos: { $elemMatch: { url: video.url } } },
     { $set: changes }
   );
   return result.modifiedCount > 0;

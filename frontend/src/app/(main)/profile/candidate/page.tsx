@@ -296,9 +296,9 @@ export default function MyProfilePage() {
           {/* Contact Information */}
           <div className="flex flex-wrap gap-4 mt-2 mb-4 text-gray-600">
             {currentUser?.email && (
-              <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4" />
-                <span className="text-sm">{currentUser.email}</span>
+              <div className="flex min-w-0 items-center gap-2">
+                <Mail className="h-4 w-4 shrink-0" />
+                <span className="text-sm break-all">{currentUser.email}</span>
               </div>
             )}
           </div>

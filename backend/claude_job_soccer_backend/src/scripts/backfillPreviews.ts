@@ -33,10 +33,10 @@ const main = async () => {
         continue;
       }
       try {
-        if (await createPreview(String(user._id), String(video._id))) made += 1;
+        if (await createPreview(String(user._id), video._id ? String(video._id) : video.url)) made += 1;
       } catch (error: any) {
         failed += 1;
-        console.error(`Preview failed for video ${video._id}: ${error.message?.split("\n")[0]}`);
+        console.error(`Preview failed for ${video.url}: ${error.message?.split("\n")[0]}`);
       }
     }
   }
