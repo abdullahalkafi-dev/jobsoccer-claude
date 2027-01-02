@@ -282,10 +282,10 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
               // Age, height and foot stay on one line (client): the text shrinks with narrow cards.
               // Each value carries a divider on its left and the row is shifted left by one divider
               // and clipped, so if a value ever wraps it starts without a divider.
-              <div className="overflow-hidden text-[length:min(0.875rem,5cqw)] text-gray-600">
-                <div className="-ml-[calc(0.4em+1px)] flex flex-wrap gap-y-1">
+              <div className="overflow-hidden text-[length:min(0.875rem,5.4cqw)] text-gray-600">
+                <div className="-ml-[calc(0.3em+1px)] flex flex-wrap gap-y-1">
                   {playerFacts.map((fact) => (
-                    <span key={fact.key} className="whitespace-nowrap border-l border-gray-300 px-[0.4em] leading-5">
+                    <span key={fact.key} className="whitespace-nowrap border-l border-gray-300 px-[0.3em] leading-5">
                       {fact.label} {fact.value}
                     </span>
                   ))}
