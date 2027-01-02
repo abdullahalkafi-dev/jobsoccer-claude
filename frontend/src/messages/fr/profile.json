@@ -41,6 +41,7 @@
     "button": "CV"
   },
   "videos": {
+    "subtitles": "Les vidéos d'entretien et de méthodologie peuvent être dans n'importe quelle langue. Elles sont sous-titrées en anglais.",
     "emptyTitle": "Aucune vidéo pour le moment",
     "emptyReadOnly": "Cet utilisateur n'a pas encore téléversé de vidéo.",
     "emptyOwner": "Les vidéos apparaîtront ici une fois téléversées",

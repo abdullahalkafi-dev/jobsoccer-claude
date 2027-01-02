@@ -58,6 +58,10 @@ export default function VideoSection({
             </p>
           </div>
         ) : (
+          <>
+          {videos.some((video) => video.kind !== "Highlights") && (
+            <p className="mb-2 text-sm text-gray-600">{t("subtitles")}</p>
+          )}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {videos.map((video) => {
               const videoUrl = getVideoUrl(video);
@@ -95,6 +99,7 @@ export default function VideoSection({
               );
             })}
           </div>
+          </>
         )}
       </CardContent>
     </Card>

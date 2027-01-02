@@ -147,8 +147,8 @@
     }
   },
   "accessLocked": {
-    "title": "Perfil completo con permiso",
-    "text": "Ves el perfil breve. Pide acceso a {name}: el perfil completo se abre cuando acepte.",
+    "title": "Perfil completo disponible bajo solicitud",
+    "text": "Está viendo un perfil limitado. Solicite acceso para ver el perfil profesional completo de {name}. El acceso se concederá cuando el candidato apruebe su solicitud.",
     "sent": "Tu solicitud se ha enviado. El perfil completo se abrirá aquí cuando {name} la acepte.",
     "received": "{name} también ha solicitado ver tu perfil. Si aceptas, ambos podréis ver el perfil completo del otro.",
     "openRequests": "Abrir mis solicitudes",

@@ -147,8 +147,8 @@
     }
   },
   "accessLocked": {
-    "title": "Profil complet sur demande",
-    "text": "Vous voyez le profil court. Demandez l'accès à {name} : le profil complet s'ouvre dès l'acceptation.",
+    "title": "Profil complet disponible sur demande",
+    "text": "Vous consultez actuellement un profil limité. Demandez l'accès pour voir le profil professionnel complet de {name}. L'accès sera accordé dès que le candidat aura approuvé votre demande.",
     "sent": "Votre demande a été envoyée. Le profil complet s'ouvrira ici lorsque {name} l'aura acceptée.",
     "received": "{name} a aussi demandé à voir votre profil. Si vous acceptez, chacun verra le profil complet de l'autre.",
     "openRequests": "Ouvrir mes demandes",

@@ -7,6 +7,7 @@ const POINTS = [1, 2, 3, 4] as const;
 
 const Guide = ({ kind, image }: { kind: "interview" | "methodology"; image: StaticImageData }) => {
   const t = useTranslations(`candidates.videoGuide.${kind}`);
+  const tVideos = useTranslations("profile.videos");
 
   return (
     <section className="grid grid-cols-1 md:grid-cols-[3fr_2fr] xl:grid-cols-[1fr_420px] overflow-hidden rounded-2xl border border-gray-200 bg-white">
@@ -25,6 +26,7 @@ const Guide = ({ kind, image }: { kind: "interview" | "methodology"; image: Stat
               </li>
             ))}
           </ul>
+          <p className="mt-5 text-sm font-medium text-gray-700">{tVideos("subtitles")}</p>
         </div>
       </div>
       <div className="relative min-h-80 md:min-h-96">

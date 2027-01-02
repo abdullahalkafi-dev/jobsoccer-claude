@@ -393,14 +393,29 @@ export default function MyProfilePage() {
               </div>
             )}
 
-            {currentUser?.profile?.nationality && (
-              <div>
-                <label className="text-sm text-gray-500 mb-1 block">
-                  {t("fields.nationality")}
-                </label>
-                <p className="text-gray-900 font-medium">
-                  {currentUser.profile.nationality}
-                </p>
+            {/* Country stands under Nationality (client) */}
+            {(currentUser?.profile?.nationality || currentUser?.profile?.country) && (
+              <div className="space-y-4">
+                {currentUser?.profile?.nationality && (
+                  <div>
+                    <label className="text-sm text-gray-500 mb-1 block">
+                      {t("fields.nationality")}
+                    </label>
+                    <p className="text-gray-900 font-medium">
+                      {currentUser.profile.nationality}
+                    </p>
+                  </div>
+                )}
+                {currentUser?.profile?.country && (
+                  <div>
+                    <label className="text-sm text-gray-500 mb-1 block">
+                      {t("fields.country")}
+                    </label>
+                    <p className="text-gray-900 font-medium">
+                      {label("country", currentUser.profile.country)}
+                    </p>
+                  </div>
+                )}
               </div>
             )}
 
@@ -500,17 +515,6 @@ export default function MyProfilePage() {
                 </label>
                 <p className="text-gray-900 font-medium">
                   {label("division", currentUser.profile.level)}
-                </p>
-              </div>
-            )}
-
-            {currentUser?.profile?.country && (
-              <div>
-                <label className="text-sm text-gray-500 mb-1 block">
-                  {t("fields.country")}
-                </label>
-                <p className="text-gray-900 font-medium">
-                  {label("country", currentUser.profile.country)}
                 </p>
               </div>
             )}

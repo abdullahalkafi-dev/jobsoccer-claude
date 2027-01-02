@@ -41,6 +41,7 @@
     "button": "Resume"
   },
   "videos": {
+    "subtitles": "Interview and methodology videos can be in any language. They have English subtitles.",
     "emptyTitle": "No videos yet",
     "emptyReadOnly": "This user hasn't uploaded any videos yet.",
     "emptyOwner": "Videos will appear here once uploaded",

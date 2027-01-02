@@ -10,7 +10,7 @@
     "removedFromShortlist": "Removed from shortlist",
     "addedToShortlist": "Added to shortlist",
     "shortlistFailed": "Failed to update shortlist",
-    "watchInterview": "Watch Interview",
+    "watchInterview": "Watch Interview Video",
     "watchHighlights": "Watch Highlights",
     "profileQuality": "Profile Quality Score:",
     "nationality": "Nationality:",
@@ -24,7 +24,7 @@
     "age": "Age:",
     "height": "Height:",
     "foot": "Foot:",
-    "watchMethodology": "Watch Methodology",
+    "watchMethodology": "Watch Methodology Video",
     "verified": "Verified"
   },
   "job": {

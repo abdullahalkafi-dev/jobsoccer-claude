@@ -270,7 +270,7 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
           </div>
 
           {/* Location */}
-          <div className="flex flex-col gap-2 mb-3">
+          <div className="@container flex flex-col gap-2 mb-3">
             <div className="flex gap-1">
               <MapPin className="w-4 h-4 text-gray-400" />
               <span className="text-sm text-gray-600">
@@ -279,12 +279,13 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
             </div>
             <div className="flex w-fit max-w-full flex-col gap-2">
             {playerFacts.length > 0 && (
-              // Each value carries a divider on its left; the row is shifted left by one divider and
-              // clipped, so a value that wraps to a new line (narrow cards) starts without a divider.
-              <div className="overflow-hidden text-sm text-gray-600">
-                <div className="-ml-[9px] flex flex-wrap gap-y-1">
+              // Age, height and foot stay on one line (client): the text shrinks with narrow cards.
+              // Each value carries a divider on its left and the row is shifted left by one divider
+              // and clipped, so if a value ever wraps it starts without a divider.
+              <div className="overflow-hidden text-[length:min(0.875rem,5cqw)] text-gray-600">
+                <div className="-ml-[calc(0.4em+1px)] flex flex-wrap gap-y-1">
                   {playerFacts.map((fact) => (
-                    <span key={fact.key} className="whitespace-nowrap border-l border-gray-300 px-2 leading-5">
+                    <span key={fact.key} className="whitespace-nowrap border-l border-gray-300 px-[0.4em] leading-5">
                       {fact.label} {fact.value}
                     </span>
                   ))}

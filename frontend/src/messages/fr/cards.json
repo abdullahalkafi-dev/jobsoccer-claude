@@ -10,7 +10,7 @@
     "removedFromShortlist": "Retiré de la présélection",
     "addedToShortlist": "Ajouté à la présélection",
     "shortlistFailed": "Échec de la mise à jour de la présélection",
-    "watchInterview": "Voir l'entretien",
+    "watchInterview": "Voir la vidéo d'entretien",
     "watchHighlights": "Voir les meilleurs moments",
     "profileQuality": "Score de qualité du profil :",
     "nationality": "Nationalité :",
@@ -24,7 +24,7 @@
     "age": "Âge :",
     "height": "Taille :",
     "foot": "Pied :",
-    "watchMethodology": "Voir la méthodologie",
+    "watchMethodology": "Voir la vidéo de méthodologie",
     "verified": "Vérifié"
   },
   "job": {

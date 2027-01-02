@@ -12,6 +12,7 @@ type TStep = { id: number; label: string; completed?: boolean; active?: boolean 
 
 const Body = () => {
   const t = useTranslations("video");
+  const tVideos = useTranslations("profile.videos");
   const f = useFormats();
   const { data: status, isLoading, isError } = useGetVideoStatusQuery();
 
@@ -29,6 +30,7 @@ const Body = () => {
           {t(status.missing.length > 1 ? "step.stillNeededMany" : "step.stillNeeded", { kinds: f.list(status.missing.map((kind) => t(`kind.${kind}`))) })}
         </p>
       )}
+      <p className="text-sm text-gray-600">{tVideos("subtitles")}</p>
       <ConsentChecklist status={status} />
       {status.plan.slots.map((slot) => (
         <VideoSlotCard

@@ -354,14 +354,29 @@ export default function UserProfilePage() {
                   </div>
                 )}
 
-                {user?.profile?.nationality && (
-                  <div>
-                    <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
-                      {t("nationality")}
-                    </label>
-                    <p className="text-gray-900 font-medium text-sm sm:text-base">
-                      {label("country", user.profile.nationality)}
-                    </p>
+                {/* Country stands under Nationality (client) */}
+                {(user?.profile?.nationality || user?.profile?.country) && (
+                  <div className="space-y-4">
+                    {user?.profile?.nationality && (
+                      <div>
+                        <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
+                          {t("nationality")}
+                        </label>
+                        <p className="text-gray-900 font-medium text-sm sm:text-base">
+                          {label("country", user.profile.nationality)}
+                        </p>
+                      </div>
+                    )}
+                    {user?.profile?.country && (
+                      <div>
+                        <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
+                          {t("country")}
+                        </label>
+                        <p className="text-gray-900 font-medium text-sm sm:text-base">
+                          {label("country", user.profile.country)}
+                        </p>
+                      </div>
+                    )}
                   </div>
                 )}
                 {user?.profile?.gender && (
@@ -459,17 +474,6 @@ export default function UserProfilePage() {
                     </label>
                     <p className="text-gray-900 font-medium text-sm sm:text-base">
                       {label("category", user.profile.category)}
-                    </p>
-                  </div>
-                )}
-
-                {user?.profile?.country && (
-                  <div>
-                    <label className="text-xs sm:text-sm text-gray-500 mb-1 block">
-                      {t("country")}
-                    </label>
-                    <p className="text-gray-900 font-medium text-sm sm:text-base">
-                      {label("country", user.profile.country)}
                     </p>
                   </div>
                 )}

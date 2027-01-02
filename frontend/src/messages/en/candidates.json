@@ -147,8 +147,8 @@
     }
   },
   "accessLocked": {
-    "title": "Full profile on request",
-    "text": "You see the short profile. Ask {name} for access: the full profile opens when they accept.",
+    "title": "Full Profile Available Upon Request",
+    "text": "You are currently viewing a limited profile. Request access to view {name}'s full professional profile. Access will be granted once the candidate approves your request.",
     "sent": "Your request was sent. The full profile opens here when {name} accepts it.",
     "received": "{name} asked to see your profile too. When you accept, you can see each other's full profile.",
     "openRequests": "Open my requests",
