@@ -41,7 +41,7 @@
     "button": "Currículum"
   },
   "videos": {
-    "subtitles": "Los videos de entrevista y de metodología pueden estar en cualquier idioma. Llevan subtítulos en inglés.",
+    "subtitles": "Los videos de entrevista y de metodología pueden estar en cualquier idioma. Los subtítulos en inglés se añaden automáticamente después de subirlos.",
     "emptyTitle": "Aún no hay vídeos",
     "emptyReadOnly": "Este usuario aún no ha subido ningún vídeo.",
     "emptyOwner": "Los vídeos aparecerán aquí cuando los subas",
