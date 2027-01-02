@@ -12,6 +12,7 @@ import winstonLogger from "./shared/logger/winstonExpressLogger";
 // import { logger } from "./shared/logger/logger";
 import { stripeWebhook } from "./modules/subscription/subscription.webhook";
 import { serveFromStorage } from "./shared/middlewares/storedFileServer";
+import { contentTypeFor } from "./shared/storage/fileStorage";
 import { languageMiddleware } from "./shared/i18n/languageMiddleware";
 import { resolveLang, translateMessage } from "./shared/i18n";
 
@@ -93,7 +94,11 @@ if (process.env.NODE_ENV !== "production") {
 //file retrieval - Static files with CORS headers
 // Local disk first; files that only exist in MinIO/S3 get a signed redirect
 app.use("/images", cors(corsOptions), express.static("uploads/images"), serveFromStorage("images"));
-app.use("/videos", cors(corsOptions), express.static("uploads/videos"), serveFromStorage("videos"));
+// The file server's own guess for .mp4 is "application/mp4", which Safari may refuse to play
+const videoHeaders = {
+  setHeaders: (res: Response, filePath: string) => res.setHeader("Content-Type", contentTypeFor(filePath)),
+};
+app.use("/videos", cors(corsOptions), express.static("uploads/videos", videoHeaders), serveFromStorage("videos"));
 app.use("/docs", cors(corsOptions), express.static("uploads/docs"), serveFromStorage("docs"));
 // English captions (WebVTT) of uploaded videos
 app.use("/captions", cors(corsOptions), express.static("uploads/captions"), serveFromStorage("captions"));
