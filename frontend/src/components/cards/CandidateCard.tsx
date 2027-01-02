@@ -220,7 +220,7 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
   return (
     <div className="h-full">
       <Card className="bg-linear-to-br from-white to-[#FDF9E3] border-0 shadow-sm hover:shadow-md transition-shadow h-full flex flex-col">
-        <CardContent className="p-6 flex-1 flex flex-col">
+        <CardContent className="p-6 md:max-lg:px-3 flex-1 flex flex-col">
           {/* Profile Header */}
           <div className="flex items-center gap-3 mb-4">
             {candidate?.profileImage ? (
@@ -282,7 +282,7 @@ function CandidateCard({ candidate, index }: { candidate: ICandidate; index?: nu
               // Age, height and foot stay on one line (client): the text shrinks with narrow cards.
               // Each value carries a divider on its left and the row is shifted left by one divider
               // and clipped, so if a value ever wraps it starts without a divider.
-              <div className="overflow-hidden text-[length:min(0.875rem,5.4cqw)] text-gray-600">
+              <div className="overflow-hidden text-[length:min(0.875rem,4.8cqw)] text-gray-600">
                 <div className="-ml-[calc(0.3em+1px)] flex flex-wrap gap-y-1">
                   {playerFacts.map((fact) => (
                     <span key={fact.key} className="whitespace-nowrap border-l border-gray-300 px-[0.3em] leading-5">
